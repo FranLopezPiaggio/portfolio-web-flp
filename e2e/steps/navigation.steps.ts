@@ -1,6 +1,7 @@
+import { expect } from '@playwright/test';
 import { createBdd } from 'playwright-bdd';
 
-const { Given, When } = createBdd();
+const { Given, Then, When } = createBdd();
 
 When('hago clic en el enlace {string} de la navegación principal', async ({ page }, label: string) => {
   await page
@@ -18,7 +19,19 @@ When('hago clic en el indicador {string}', async ({ page }, label: string) => {
 });
 
 Given('un viewport móvil', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({ width: 375, height: 812 });
+});
+
+Given('un viewport desktop', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+});
+
+Then('la página no tiene scroll horizontal', async ({ page }) => {
+  const scrollX = await page.evaluate(() => {
+    window.scrollTo(240, window.scrollY);
+    return window.scrollX;
+  });
+  expect(scrollX).toBe(0);
 });
 
 When('abro el menú móvil', async ({ page }) => {

@@ -3,6 +3,7 @@
 import { useState, useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion, AnimatePresence } from 'motion/react';
 import { METHODOLOGY_STEPS } from '@/modules/methodology/data/steps';
+import { SlideIn } from '@/shared/motion';
 import { ScrollSection } from '@/shared/ui';
 
 export function MethodologySection() {
@@ -20,12 +21,14 @@ export function MethodologySection() {
 
   return (
     <ScrollSection id="metodologia">
-      <div className="max-w-xl">
-        <p className="text-sm font-medium text-[#9A9AA3]">Metodología</p>
-        <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-          Cómo trabajamos, paso a paso
-        </h2>
-      </div>
+      <SlideIn direction="left">
+        <div className="max-w-xl">
+          <p className="text-sm font-medium text-[#9A9AA3]">Metodología</p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            Cómo trabajamos, paso a paso
+          </h2>
+        </div>
+      </SlideIn>
 
       <div
         ref={timelineRef}

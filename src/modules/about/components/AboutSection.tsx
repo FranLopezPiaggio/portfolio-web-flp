@@ -1,9 +1,11 @@
 import { AGENCY_PRINCIPLES } from '@/modules/about/data/principles';
+import { SlideIn } from '@/shared/motion';
 import { ScrollSection } from '@/shared/ui';
 
 export function AboutSection() {
   return (
     <ScrollSection id="nosotros">
+      <SlideIn direction="left">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
           <p className="text-sm font-medium text-[#9A9AA3]">Presentación</p>
@@ -20,7 +22,9 @@ export function AboutSection() {
           </p>
         </div>
       </div>
+      </SlideIn>
 
+      <SlideIn direction="right">
       <div className="mt-24 grid grid-cols-1 border-t border-b border-white/[0.08] md:grid-cols-2 md:divide-x md:divide-white/[0.08]">
         <div className="py-12 md:pr-14">
           <p className="font-mono text-xs text-[#8E8E98]">Visión</p>
@@ -44,7 +48,9 @@ export function AboutSection() {
           </p>
         </div>
       </div>
+      </SlideIn>
 
+      <SlideIn direction="left" delay={0.1}>
       <div className="mt-24 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <p className="text-sm font-medium text-[#9A9AA3]">Quiénes somos</p>
@@ -74,6 +80,7 @@ export function AboutSection() {
           </div>
         </div>
       </div>
+      </SlideIn>
     </ScrollSection>
   );
 }

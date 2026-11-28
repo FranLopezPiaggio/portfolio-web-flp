@@ -8,6 +8,7 @@ import {
   type ProjectCategory,
   type ProjectItem,
 } from '@/modules/projects/data/projects';
+import { SlideIn } from '@/shared/motion';
 import { ScrollSection } from '@/shared/ui';
 import { ProjectCapturePlayer } from './ProjectCapturePlayer';
 
@@ -35,6 +36,7 @@ export function ProjectsSection() {
 
   return (
     <ScrollSection id="proyectos">
+      <SlideIn direction="left">
       <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-xl">
           <p className="text-sm font-medium text-[#9A9AA3]">Proyectos</p>
@@ -67,6 +69,7 @@ export function ProjectsSection() {
           })}
         </div>
       </div>
+      </SlideIn>
 
       <div className="mt-20 divide-y divide-white/[0.08] border-t border-white/[0.08]">
         <AnimatePresence mode="popLayout">

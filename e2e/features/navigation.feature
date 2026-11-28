@@ -20,3 +20,9 @@ Característica: Navegación por secciones
     Cuando abro el menú móvil
     Y hago clic en el enlace "Contacto" de la navegación móvil
     Entonces la sección "contacto" está en el viewport
+
+  Escenario: Sin scroll horizontal en móvil y desktop
+    Dado un viewport móvil
+    Entonces la página no tiene scroll horizontal
+    Dado un viewport desktop
+    Entonces la página no tiene scroll horizontal

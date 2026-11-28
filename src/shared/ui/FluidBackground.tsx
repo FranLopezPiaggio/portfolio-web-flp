@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
 
@@ -197,7 +198,7 @@ export function FluidBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#060607]"
+      className="pointer-events-none fixed inset-0 -z-10 select-none overflow-hidden overflow-x-clip bg-[#060607]"
     >
       {/* Generated fluid architectural artwork with scroll parallax and slow drift */}
       {!imageFailed ? (
@@ -207,14 +208,16 @@ export function FluidBackground() {
               ? { opacity: 0.4 }
               : { y: imageY, scale: imageScale, opacity: imageOpacity }
           }
-          className="absolute inset-0 will-change-transform"
+          className="absolute inset-x-0 top-0 h-[118vh] will-change-transform"
         >
-          <img
+          <Image
             src={BG_IMAGE_SRC}
             alt=""
-            referrerPolicy="no-referrer"
+            fill
+            priority
+            sizes="100vw"
             onError={() => setImageFailed(true)}
-            className="h-[118vh] w-full object-cover object-center animate-fluid-drift"
+            className="object-cover object-center animate-fluid-drift"
           />
         </motion.div>
       ) : (

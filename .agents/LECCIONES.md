@@ -41,3 +41,15 @@
 - Verificar los exports reales en `node_modules/<pkg>/dist/index.d.ts` antes de escribir steps con una versión mayor nueva.
 - Steps cucumber-style: `async ({ page }, arg: string) => ...`.
 - Correr `npx playwright install chromium` tras actualizar `@playwright/test`; CI siempre con `npx playwright install --with-deps chromium`.
+
+## 2026-11-27 · Scroll motion / parallax · lección
+
+**Qué pasó:** Se aplicó la guía `.agents/gu_a_de_implementaci_n_scroll_motion_para_agentes_ai.md`: `MotionProvider`, `SlideIn`, `ParallaxSection` y `GlobalParallaxBackground` en `shared/motion/`; el Navbar dejó el `addEventListener('scroll')` + `useState` por `useMotionValueEvent` sobre `useScroll`; el background pasó a `next/image` y `body` a `overflow-x: clip`.
+
+**Por qué:** Los wrappers cliente permiten animar sin convertir `page.tsx`/`layout.tsx` en client, y las MotionValue evitan re-renders por scroll; `overflow-x: hidden` rompe `sticky`.
+
+**Regla nueva:**
+- Animación en wrappers pequeños con `children`; el contenido de negocio sigue siendo Server Component.
+- Estado derivado del scroll vía `useMotionValueEvent(scrollY, 'change', ...)`, con guard para no re-renderizar si no cruzó el umbral.
+- Todo contenedor de elementos animados lleva `overflow-x-clip`; verificar con un escenario Gherkin que `window.scrollX` siga en 0 a 375px y 1440px.
+

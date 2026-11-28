@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { DM_Sans, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import { MotionProvider } from '@/shared/motion/MotionProvider';
 import './globals.css';
 
 const dmSans = DM_Sans({
@@ -43,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`dark scroll-smooth ${dmSans.variable} ${jetbrainsMono.variable} ${plusJakarta.variable}`}
     >
       <body className="bg-[#060607] text-[#F4F4F6] antialiased selection:bg-[#3B82F6]/30 selection:text-white">
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

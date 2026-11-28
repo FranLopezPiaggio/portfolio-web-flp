@@ -1,7 +1,13 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { motion, useScroll, useSpring, AnimatePresence } from 'motion/react';
+import { useState } from 'react';
+import {
+  motion,
+  useScroll,
+  useSpring,
+  useMotionValueEvent,
+  AnimatePresence,
+} from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { NAV_ITEMS } from '@/modules/navigation/data/navItems';
 import type { SectionId } from '@/shared/types/section';
@@ -14,19 +20,17 @@ interface NavbarProps {
 export function Navbar({ activeSection, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { scrollYProgress } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 240,
     damping: 32,
     restDelta: 0.001,
   });
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    const next = y > 16;
+    setScrolled((prev) => (prev === next ? prev : next));
+  });
 
   const handleLinkClick = (sectionId: SectionId) => {
     setMobileOpen(false);
