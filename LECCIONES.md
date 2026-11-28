@@ -20,3 +20,13 @@
 **Regla nueva:**
 - Crear el `index.ts` del módulo en la misma tarea en que se cambian sus imports externos.
 - Al estrechar un tipo en una interfaz de props, revisar también los handlers internos del componente.
+
+## 2026-11-27 · F5 formulario con Zod · lección
+
+**Qué pasó:** Se reemplazó la validación manual del formulario por `contactSchema.safeParse(form)` conservando los tres mensajes originales en español y el `aria-invalid` por campo.
+
+**Por qué:** En Zod 4, `.trim()` se aplica antes que `.min()`/`.regex()`, y `issue.path[0]` permite mapear cada issue al campo sin tocar la UI.
+
+**Regla nueva:**
+- Los esquemas Zod viven en el módulo (`validation.ts`), no dentro del componente; el componente solo consume `validateContact`.
+- Al migrar validación manual, comparar los mensajes de error uno a uno para no cambiar la UX.

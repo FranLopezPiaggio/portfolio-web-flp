@@ -3,31 +3,15 @@
 import { useState, type FormEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Check, AlertCircle, ArrowRight } from 'lucide-react';
+import {
+  PROJECT_TYPES,
+  validateContact,
+  type ContactFormErrors,
+  type ContactFormValues,
+} from '@/modules/contact/validation';
 import { ScrollSection } from '@/shared/ui';
 
-const PROJECT_TYPES = [
-  'Plataforma web / SaaS',
-  'Arquitectura cloud',
-  'Integración / legado',
-  'Equipo dedicado',
-] as const;
-
-type ProjectType = (typeof PROJECT_TYPES)[number];
-
-interface FormState {
-  name: string;
-  email: string;
-  projectType: ProjectType;
-  message: string;
-}
-
-interface FormErrors {
-  name?: string;
-  email?: string;
-  message?: string;
-}
-
-const INITIAL_FORM: FormState = {
+const INITIAL_FORM: ContactFormValues = {
   name: '',
   email: '',
   projectType: 'Plataforma web / SaaS',
@@ -35,28 +19,13 @@ const INITIAL_FORM: FormState = {
 };
 
 export function ContactSection() {
-  const [form, setForm] = useState<FormState>(INITIAL_FORM);
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [submittedData, setSubmittedData] = useState<FormState | null>(null);
-
-  const validate = (): FormErrors => {
-    const nextErrors: FormErrors = {};
-    if (form.name.trim().length < 2) {
-      nextErrors.name = 'Ingrese su nombre.';
-    }
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    if (!emailPattern.test(form.email.trim())) {
-      nextErrors.email = 'Ingrese un correo válido.';
-    }
-    if (form.message.trim().length < 10) {
-      nextErrors.message = 'Cuéntenos brevemente qué necesita construir.';
-    }
-    return nextErrors;
-  };
+  const [form, setForm] = useState<ContactFormValues>(INITIAL_FORM);
+  const [errors, setErrors] = useState<ContactFormErrors>({});
+  const [submittedData, setSubmittedData] = useState<ContactFormValues | null>(null);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const validationErrors = validate();
+    const validationErrors = validateContact(form);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
