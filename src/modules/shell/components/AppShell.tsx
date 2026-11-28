@@ -1,0 +1,33 @@
+'use client';
+
+import type { ReactNode } from 'react';
+import { Hero } from '@/modules/hero';
+import { Footer, Navbar, NAV_ITEMS, SectionIndicator } from '@/modules/navigation';
+import { useActiveSection } from '@/shared/lib/useActiveSection';
+import { useSectionNavigation } from '@/shared/lib/useSectionNavigation';
+import { ScrollFrameCanvas } from '@/shared/motion';
+import { FluidBackground } from '@/shared/ui';
+import type { SectionId } from '@/shared/types/section';
+
+const ALL_SECTIONS: SectionId[] = ['inicio', ...NAV_ITEMS.map((item) => item.id)];
+
+export function AppShell({ children }: { children: ReactNode }) {
+  const activeSection = useActiveSection(ALL_SECTIONS);
+  const scrollToSection = useSectionNavigation();
+
+  return (
+    <div className="relative min-h-screen overflow-x-clip text-[#F4F4F6]">
+      <ScrollFrameCanvas frameCount={72} className="opacity-70" />
+      <FluidBackground />
+      <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
+      <SectionIndicator activeSection={activeSection} onNavigate={scrollToSection} />
+
+      <main>
+        <Hero onNavigate={scrollToSection} />
+        {children}
+      </main>
+
+      <Footer onNavigate={scrollToSection} />
+    </div>
+  );
+}

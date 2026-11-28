@@ -21,6 +21,9 @@ Característica: Navegación por secciones
     Y hago clic en el enlace "Contacto" de la navegación móvil
     Entonces la sección "contacto" está en el viewport
 
+  Escenario: Fondo por secuencia de frames
+    Entonces el canvas de frames está presente
+
   Escenario: Sin scroll horizontal en móvil y desktop
     Dado un viewport móvil
     Entonces la página no tiene scroll horizontal

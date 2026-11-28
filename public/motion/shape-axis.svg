@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
-  <circle cx="200" cy="200" r="150" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="1" />
-  <circle cx="200" cy="200" r="92" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1" />
-  <path d="M20 200H380M200 20V380" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1" />
-  <path d="M60 340L340 60" stroke="#3B82F6" stroke-opacity="0.28" stroke-width="1" />
-  <circle cx="200" cy="200" r="6" fill="#3B82F6" fill-opacity="0.5" />
-</svg>

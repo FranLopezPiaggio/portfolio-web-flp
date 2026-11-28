@@ -53,3 +53,15 @@
 - Estado derivado del scroll vía `useMotionValueEvent(scrollY, 'change', ...)`, con guard para no re-renderizar si no cruzó el umbral.
 - Todo contenedor de elementos animados lleva `overflow-x-clip`; verificar con un escenario Gherkin que `window.scrollX` siga en 0 a 375px y 1440px.
 
+## 2026-11-28 · Fondo por frames (enfoque B) · lección
+
+**Qué pasó:** Se adoptó `ScrollFrameCanvas` con 72 frames WebP generados desde un JPG estático mediante `zoompan`; `page.tsx` volvió a ser Server Component pasando las secciones como `children` de un `AppShell` client; `FluidBackground` quedó como overlays estáticos.
+
+**Por qué:** La spec pide elegir un solo enfoque de fondo y prohíbe `<video>` con `currentTime`; el ffmpeg local no trae `libwebp`, así que la conversión se hizo con Pillow. Los frames como `children` del shell permiten mantener RSC para el contenido de negocio.
+
+**Regla nueva:**
+- Antes de generar frames, chequear `ffmpeg -encoders | grep webp`; si falta, exportar PNG y convertir con Pillow (`quality=78, method=5`).
+- Verificar que el frame 1 y el último difieren (`ImageChops.difference(...).getbbox()`) para confirmar que el zoompan funcionó.
+- Un shell cliente con `children` mantiene `page.tsx` como Server Component; los hooks de navegación viven solo en el shell.
+
+

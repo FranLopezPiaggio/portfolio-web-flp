@@ -4,14 +4,14 @@ import { ParallaxSection, SlideIn, type ParallaxItem } from '@/shared/motion';
 const parallaxItems: ParallaxItem[] = [
   {
     id: 'axis-left',
-    src: '/motion/shape-axis.svg',
+    src: '/motion/shape-axis.webp',
     className: '-left-16 top-10 h-64 w-64 opacity-40 md:h-80 md:w-80',
     yRange: ['-12%', '18%'],
     rotateRange: [-10, 12],
   },
   {
     id: 'grid-right',
-    src: '/motion/shape-grid.svg',
+    src: '/motion/shape-grid.webp',
     className: '-right-20 bottom-0 h-72 w-72 opacity-30 md:h-96 md:w-96',
     yRange: ['18%', '-20%'],
     rotateRange: [8, -8],
