@@ -7,6 +7,7 @@ out/
 tsconfig.tsbuildinfo
 test-results/
 playwright-report/
+.features-gen/
 .DS_Store
 *.log
 .env*

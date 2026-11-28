@@ -30,3 +30,14 @@
 **Regla nueva:**
 - Los esquemas Zod viven en el módulo (`validation.ts`), no dentro del componente; el componente solo consume `validateContact`.
 - Al migrar validación manual, comparar los mensajes de error uno a uno para no cambiar la UX.
+
+## 2026-11-27 · F6 Gherkin con playwright-bdd · lección
+
+**Qué pasó:** `playwright-bdd@9` ya no exporta `Given/When/Then` ni `defineBDDConfig`: usa `createBdd()` y `defineBddConfig`, con CLI `bddgen`. Los placeholders `{string}` llegan como argumentos posicionales después de los fixtures, no dentro de ellos. Además Playwright 1.65 necesita chromium 1255 y el caché tenía 1243.
+
+**Por qué:** La librería cambió su API mayor y los browsers de Playwright versionan junto al paquete; los ejemplos anteriores a v9 inducen a error.
+
+**Regla nueva:**
+- Verificar los exports reales en `node_modules/<pkg>/dist/index.d.ts` antes de escribir steps con una versión mayor nueva.
+- Steps cucumber-style: `async ({ page }, arg: string) => ...`.
+- Correr `npx playwright install chromium` tras actualizar `@playwright/test`; CI siempre con `npx playwright install --with-deps chromium`.
