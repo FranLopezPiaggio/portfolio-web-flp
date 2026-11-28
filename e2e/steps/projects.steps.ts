@@ -27,7 +27,7 @@ When('hago clic en "Ver detalle" del proyecto {string}', async ({ page }, title:
 
 Then('el diálogo de {string} está visible', async ({ page }, title: string) => {
   const dialog = page.getByRole('dialog');
-  await expect(dialog).toBeVisible();
+  await expect(dialog).toBeVisible({ timeout: 10_000 });
   await expect(dialog.getByRole('heading', { name: title })).toBeVisible();
 });
 

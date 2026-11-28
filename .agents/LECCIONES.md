@@ -64,4 +64,16 @@
 - Verificar que el frame 1 y el último difieren (`ImageChops.difference(...).getbbox()`) para confirmar que el zoompan funcionó.
 - Un shell cliente con `children` mantiene `page.tsx` como Server Component; los hooks de navegación viven solo en el shell.
 
+## 2026-11-28 · Parallax con imagen vertical · lección
+
+**Qué pasó:** Se reemplazaron los frames por un pan vertical sobre `dunebwbg.jpg` (736×1308): banda 16:9 de 736×414 desplazada de y=0 a y=894 y escalada a 1280×720. El scrim se cambió a blanco-gris arriba / negro abajo y se quitó el `opacity-70` del canvas.
+
+**Por qué:** Una imagen vertical en un canvas fijo `object-fit: cover` deja franjas vacías; recortar una banda ancha preserva la proporción y el recorrido claro→oscuro se lee como cámara que baja. El scrim anterior apagaba el cielo claro.
+
+**Regla nueva:**
+- Para fuentes verticales, generar frames recortando una banda 16:9 y desplazarla; no estirar la imagen al viewport.
+- Si el nav cambia (items/labels), actualizar los escenarios Gherkin que referencian esos nombres antes de culpar al código de animación.
+- Los e2e con background pesado pueden flakear bajo 4 workers: dar timeout amplio a aserciones de modal.
+
+
 

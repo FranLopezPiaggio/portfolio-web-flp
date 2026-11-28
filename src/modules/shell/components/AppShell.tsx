@@ -17,7 +17,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="relative min-h-screen overflow-x-clip text-[#F4F4F6]">
-      <ScrollFrameCanvas frameCount={72} className="opacity-70" />
+      <ScrollFrameCanvas frameCount={72} />
       <FluidBackground />
       <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
       <SectionIndicator activeSection={activeSection} onNavigate={scrollToSection} />
