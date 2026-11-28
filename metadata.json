@@ -1,0 +1,8 @@
+{
+  "name": "Kadro",
+  "description": "Agencia de desarrollo de software a medida especializada en soluciones escalables, plataformas web de alta concurrencia y arquitectura cloud.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
