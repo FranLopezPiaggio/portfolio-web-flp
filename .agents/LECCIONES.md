@@ -85,6 +85,18 @@
 - Para fondos fijos, usar `z-0`/`z-[1]` en canvas y scrim, y `relative z-10` en `main` y `footer`; no depender de `-z-*`.
 - Verificar backgrounds con evidencia de pixeles: `getImageData()` del canvas **y** `getComputedStyle`/screenshot de la página. Si el canvas pinta pero la página no, es un problema de stacking, no de assets.
 
+## 2026-11-28 · Acento y CTA Hablemos · lección
+
+**Qué pasó:** Se expuso `--color-accent` en `@theme` de Tailwind v4 (`bg-accent`, `outline-accent`) y se reemplazaron los hex hardcodeados solo en CTA y focus; se quitó `Contacto` de `NAV_ITEMS` y se sumó un `<a>` flotante a `wa.me` con el SVG local.
+
+**Por qué:** En Tailwind v4, una variable CSS en `:root` no genera utilities; tienen que declararse bajo `@theme`. El SVG trae sus propios colores verde/blanco, así que va con `unoptimized` sobre un círculo oscuro con borde accent, no sobre fondo azul (chocaría).
+
+**Regla nueva:**
+- Tokens de color en `@theme` con prefijo `--color-*`; los hex sueltos quedan solo donde el diseño lo pide.
+- SVG local con `next/image`: `unoptimized` + contenedor acorde a sus colores propios.
+- Al sacar un item de `NAV_ITEMS`, revisar indicador lateral, footer y escenarios Gherkin que lo referencian.
+
+
 
 
 

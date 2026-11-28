@@ -10,6 +10,10 @@ When('hago clic en el enlace {string} de la navegación principal', async ({ pag
     .click();
 });
 
+When('hago clic en el botón {string} del navbar', async ({ page }, label: string) => {
+  await page.locator('header').getByRole('button', { name: label, exact: true }).first().click();
+});
+
 When('hago clic en el botón {string} del hero', async ({ page }, label: string) => {
   await page.locator('#inicio').getByRole('button', { name: label }).click();
 });

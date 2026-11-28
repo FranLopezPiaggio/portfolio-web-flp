@@ -1,6 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { WhatsAppFloat } from '@/modules/contact';
 import { Hero } from '@/modules/hero';
 import { Footer, Navbar, NAV_ITEMS, SectionIndicator } from '@/modules/navigation';
 import { useActiveSection } from '@/shared/lib/useActiveSection';
@@ -30,6 +31,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="relative z-10">
         <Footer onNavigate={scrollToSection} />
       </div>
+      <WhatsAppFloat />
     </div>
   );
 }

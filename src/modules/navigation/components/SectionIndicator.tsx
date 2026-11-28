@@ -28,7 +28,7 @@ export function SectionIndicator({ activeSection, onNavigate }: SectionIndicator
             type="button"
             onClick={() => onNavigate(sectionId)}
             aria-label={`Ir a ${label}`}
-            className="group flex items-center gap-2.5 py-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+            className="group flex items-center gap-2.5 py-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <span
               className={`text-[11px] font-medium transition-opacity duration-150 ${

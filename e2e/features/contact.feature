@@ -19,6 +19,9 @@ Característica: Formulario de contacto
     Y envío el formulario de contacto
     Entonces veo "Mensaje recibido"
 
+  Escenario: Botón flotante de WhatsApp
+    Entonces el enlace de WhatsApp apunta a wa.me
+
   Escenario: Enviar otra consulta
     Cuando completo el formulario con "Martín Álvarez", "martin@empresa.com" y un desafío válido
     Y envío el formulario de contacto

@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 import {
   motion,
   useScroll,
   useSpring,
   useMotionValueEvent,
   AnimatePresence,
-} from 'motion/react';
-import { Menu, X } from 'lucide-react';
-import { NAV_ITEMS } from '@/modules/navigation/data/navItems';
-import type { SectionId } from '@/shared/types/section';
+} from "motion/react";
+import { Menu, X } from "lucide-react";
+import { NAV_ITEMS } from "@/modules/navigation/data/navItems";
+import type { SectionId } from "@/shared/types/section";
 
 interface NavbarProps {
   activeSection: SectionId;
@@ -27,7 +27,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
     restDelta: 0.001,
   });
 
-  useMotionValueEvent(scrollY, 'change', (y) => {
+  useMotionValueEvent(scrollY, "change", (y) => {
     const next = y > 16;
     setScrolled((prev) => (prev === next ? prev : next));
   });
@@ -41,8 +41,8 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
     <header
       className={`fixed top-0 right-0 left-0 z-50 transition-colors duration-200 ${
         scrolled
-          ? 'border-b border-white/[0.09] bg-[#060607]/72 backdrop-blur-xl'
-          : 'border-b border-white/[0.05] bg-[#060607]/40 backdrop-blur-md'
+          ? "border-b border-white/[0.09] bg-[#060607]/72 backdrop-blur-xl"
+          : "border-b border-white/[0.05] bg-[#060607]/40 backdrop-blur-md"
       }`}
     >
       {/* Strict 3-zone Top Bar Contract */}
@@ -52,15 +52,18 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
           href="#inicio"
           onClick={(e) => {
             e.preventDefault();
-            handleLinkClick('inicio');
+            handleLinkClick("inicio");
           }}
-          className="font-display text-lg font-semibold tracking-tight text-white whitespace-nowrap shrink-0 transition-opacity duration-150 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B82F6]"
+          className="font-display text-lg font-semibold tracking-tight text-white whitespace-nowrap shrink-0 transition-opacity duration-150 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
-          Kadro
+          flp-dev
         </a>
 
         {/* Zone 2: 5 concise single-line navigation links */}
-        <nav aria-label="Navegación principal" className="hidden md:flex items-center gap-7">
+        <nav
+          aria-label="Navegación principal"
+          className="hidden md:flex items-center gap-7"
+        >
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -71,15 +74,15 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
                   e.preventDefault();
                   handleLinkClick(item.id);
                 }}
-                className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B82F6] ${
-                  isActive ? 'text-white' : 'text-[#A1A1AA] hover:text-white'
+                className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
+                  isActive ? "text-white" : "text-[#A1A1AA] hover:text-white"
                 }`}
               >
                 {item.label}
                 <span
                   aria-hidden="true"
                   className={`absolute right-0 -bottom-[21px] left-0 h-px transition-opacity duration-200 ${
-                    isActive ? 'bg-white opacity-100' : 'bg-white/40 opacity-0'
+                    isActive ? "bg-white opacity-100" : "bg-white/40 opacity-0"
                   }`}
                 />
               </a>
@@ -91,20 +94,24 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
-            onClick={() => handleLinkClick('contacto')}
-            className="hidden sm:inline-flex min-h-[40px] items-center justify-center rounded-md bg-white px-4 py-2 text-xs font-semibold text-[#060607] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#E4E4E7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6] cursor-pointer"
+            onClick={() => handleLinkClick("contacto")}
+            className="hidden sm:inline-flex min-h-[40px] items-center justify-center rounded-md bg-accent px-4 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
           >
-            Iniciar proyecto
+            Hablemos
           </button>
 
           <button
             type="button"
-            aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
             className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/[0.1] bg-white/[0.03] text-[#F4F4F6] md:hidden transition-colors duration-150 hover:bg-white/[0.08] cursor-pointer"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
           </button>
         </div>
       </div>
@@ -139,7 +146,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
                       handleLinkClick(item.id);
                     }}
                     className={`flex min-h-[44px] items-center border-b border-white/[0.06] text-base font-medium transition-colors ${
-                      isActive ? 'text-white' : 'text-[#A1A1AA]'
+                      isActive ? "text-white" : "text-[#A1A1AA]"
                     }`}
                   >
                     {item.label}
@@ -148,10 +155,10 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
               })}
               <button
                 type="button"
-                onClick={() => handleLinkClick('contacto')}
-                className="mt-4 flex min-h-[44px] w-full items-center justify-center rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-[#060607] whitespace-nowrap cursor-pointer"
+                onClick={() => handleLinkClick("contacto")}
+                className="mt-4 flex min-h-[44px] w-full items-center justify-center rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-white whitespace-nowrap cursor-pointer"
               >
-                Iniciar proyecto
+                Hablemos
               </button>
             </div>
           </motion.nav>

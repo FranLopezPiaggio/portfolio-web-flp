@@ -12,13 +12,17 @@ Característica: Navegación por secciones
     Entonces la sección "contacto" está en el viewport
 
   Escenario: Navegar con el indicador lateral
-    Cuando hago clic en el indicador "Ir a Contacto"
-    Entonces la sección "contacto" está en el viewport
+    Cuando hago clic en el indicador "Ir a Servicios"
+    Entonces la sección "servicios" está en el viewport
 
   Escenario: Navegar desde el menú móvil
     Dado un viewport móvil
     Cuando abro el menú móvil
-    Y hago clic en el enlace "Contacto" de la navegación móvil
+    Y hago clic en el enlace "Servicios" de la navegación móvil
+    Entonces la sección "servicios" está en el viewport
+
+  Escenario: Navegar a Contacto con el botón Hablemos
+    Cuando hago clic en el botón "Hablemos" del navbar
     Entonces la sección "contacto" está en el viewport
 
   Escenario: Fondo por secuencia de frames

@@ -74,7 +74,7 @@ export function Hero({ onNavigate }: HeroProps) {
             <button
               type="button"
               onClick={() => onNavigate('contacto')}
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-white px-6 py-3 text-sm font-semibold text-[#060607] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#E4E4E7] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-accent px-6 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-accent-hover cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <span>Agendar reunión</span>
               <ArrowRight className="h-4 w-4" />
@@ -83,7 +83,7 @@ export function Hero({ onNavigate }: HeroProps) {
             <button
               type="button"
               onClick={() => onNavigate('proyectos')}
-              className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-[#D4D4D8] whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B82F6]"
+              className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-[#D4D4D8] whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               <span>Ver proyectos</span>
               <ArrowDown className="h-4 w-4 text-[#8E8E98]" />

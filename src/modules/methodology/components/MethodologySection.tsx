@@ -55,7 +55,7 @@ export function MethodologySection() {
                     type="button"
                     onClick={() => setSelectedStep(idx)}
                     aria-current={isSelected ? 'step' : undefined}
-                    className={`group relative flex w-full items-start gap-6 rounded-xl border px-5 py-6 text-left transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6] ${
+                    className={`group relative flex w-full items-start gap-6 rounded-xl border px-5 py-6 text-left transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                       isSelected
                         ? 'border-white/[0.15] bg-[#0E0E12]'
                         : 'border-transparent bg-transparent hover:border-white/[0.07] hover:bg-white/[0.02]'

@@ -5,6 +5,12 @@ const { Then, When } = createBdd();
 
 const formSection = (page: Page) => page.locator('#contacto');
 
+Then('el enlace de WhatsApp apunta a wa.me', async ({ page }) => {
+  const link = page.getByRole('link', { name: 'Contactar por WhatsApp' });
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href', /wa\.me\/5493765402968/);
+});
+
 When('envío el formulario de contacto', async ({ page }) => {
   await formSection(page).getByRole('button', { name: 'Agendar reunión' }).click();
 });

@@ -57,7 +57,7 @@ export function ProjectsSection() {
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`min-h-[36px] rounded-md px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6] ${
+                className={`min-h-[36px] rounded-md px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                   isSelected
                     ? 'bg-white text-[#060607]'
                     : 'text-[#A1A1AA] hover:text-white'
@@ -134,7 +134,7 @@ export function ProjectsSection() {
                     <button
                       type="button"
                       onClick={() => setActiveModalProject(project)}
-                      className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-[#D4D4D8] whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B82F6]"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-[#D4D4D8] whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                     >
                       <span>Ver detalle</span>
                       <ArrowUpRight className="h-4 w-4" />

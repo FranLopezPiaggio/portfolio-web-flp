@@ -1,27 +1,29 @@
-'use client';
+"use client";
 
-import { useState, type FormEvent } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Check, AlertCircle, ArrowRight } from 'lucide-react';
+import { useState, type FormEvent } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { Check, AlertCircle, ArrowRight } from "lucide-react";
 import {
   PROJECT_TYPES,
   validateContact,
   type ContactFormErrors,
   type ContactFormValues,
-} from '@/modules/contact/validation';
-import { ScrollSection } from '@/shared/ui';
+} from "@/modules/contact/validation";
+import { ScrollSection } from "@/shared/ui";
 
 const INITIAL_FORM: ContactFormValues = {
-  name: '',
-  email: '',
-  projectType: 'Plataforma web / SaaS',
-  message: '',
+  name: "",
+  email: "",
+  projectType: "Plataforma web / SaaS",
+  message: "",
 };
 
 export function ContactSection() {
   const [form, setForm] = useState<ContactFormValues>(INITIAL_FORM);
   const [errors, setErrors] = useState<ContactFormErrors>({});
-  const [submittedData, setSubmittedData] = useState<ContactFormValues | null>(null);
+  const [submittedData, setSubmittedData] = useState<ContactFormValues | null>(
+    null,
+  );
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -49,16 +51,17 @@ export function ContactSection() {
             Hablemos de su próximo proyecto
           </h2>
           <p className="mt-5 text-base leading-relaxed text-[#A1A1AA]">
-            Respondemos en menos de 24 horas hábiles con un diagnóstico técnico inicial.
+            Respondemos en menos de 24 horas hábiles con un diagnóstico técnico
+            inicial.
           </p>
 
           <div className="mt-10 space-y-4 border-t border-white/[0.08] pt-8 text-sm">
             <p>
               <a
-                href="mailto:hola@kadro.dev"
-                className="font-mono text-[#F4F4F6] underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#93C5FD]"
+                href="mailto:hola@flp-dev.dev"
+                className="font-mono text-[#F4F4F6] underline decoration-white/25 underline-offset-4 transition-colors hover:text-accent"
               >
-                hola@kadro.dev
+                hola@flp-dev.dev
               </a>
             </p>
             <p className="text-[#8E8E98]">Buenos Aires · Madrid · Remoto</p>
@@ -84,9 +87,11 @@ export function ContactSection() {
                     Mensaje recibido
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
-                    Gracias, {submittedData.name}. Le escribiremos a{' '}
-                    <span className="font-mono text-white">{submittedData.email}</span> dentro de
-                    las próximas 24 horas hábiles.
+                    Gracias, {submittedData.name}. Le escribiremos a{" "}
+                    <span className="font-mono text-white">
+                      {submittedData.email}
+                    </span>{" "}
+                    dentro de las próximas 24 horas hábiles.
                   </p>
 
                   <div className="mt-8 border-t border-white/[0.08] pt-6">
@@ -111,7 +116,10 @@ export function ContactSection() {
                 >
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="contact-name" className="block text-xs font-medium text-[#D4D4D8]">
+                      <label
+                        htmlFor="contact-name"
+                        className="block text-xs font-medium text-[#D4D4D8]"
+                      >
                         Nombre
                       </label>
                       <input
@@ -120,12 +128,16 @@ export function ContactSection() {
                         autoComplete="name"
                         value={form.name}
                         onChange={(e) => {
-                          setForm((prev) => ({ ...prev, name: e.target.value }));
-                          if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                          setForm((prev) => ({
+                            ...prev,
+                            name: e.target.value,
+                          }));
+                          if (errors.name)
+                            setErrors((prev) => ({ ...prev, name: undefined }));
                         }}
                         placeholder="Martín Álvarez"
                         aria-invalid={Boolean(errors.name)}
-                        className="mt-2 w-full rounded-md border border-white/[0.12] bg-[#070709] px-3.5 py-2.5 text-sm text-white placeholder-[#63636E] transition-colors focus:border-[#3B82F6] focus:outline-none"
+                        className="mt-2 w-full rounded-md border border-white/[0.12] bg-[#070709] px-3.5 py-2.5 text-sm text-white placeholder-[#63636E] transition-colors focus:border-accent focus:outline-none"
                       />
                       {errors.name && (
                         <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-400">
@@ -136,7 +148,10 @@ export function ContactSection() {
                     </div>
 
                     <div>
-                      <label htmlFor="contact-email" className="block text-xs font-medium text-[#D4D4D8]">
+                      <label
+                        htmlFor="contact-email"
+                        className="block text-xs font-medium text-[#D4D4D8]"
+                      >
                         Correo corporativo
                       </label>
                       <input
@@ -145,12 +160,19 @@ export function ContactSection() {
                         autoComplete="email"
                         value={form.email}
                         onChange={(e) => {
-                          setForm((prev) => ({ ...prev, email: e.target.value }));
-                          if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                          setForm((prev) => ({
+                            ...prev,
+                            email: e.target.value,
+                          }));
+                          if (errors.email)
+                            setErrors((prev) => ({
+                              ...prev,
+                              email: undefined,
+                            }));
                         }}
                         placeholder="nombre@empresa.com"
                         aria-invalid={Boolean(errors.email)}
-                        className="mt-2 w-full rounded-md border border-white/[0.12] bg-[#070709] px-3.5 py-2.5 text-sm text-white placeholder-[#63636E] transition-colors focus:border-[#3B82F6] focus:outline-none"
+                        className="mt-2 w-full rounded-md border border-white/[0.12] bg-[#070709] px-3.5 py-2.5 text-sm text-white placeholder-[#63636E] transition-colors focus:border-accent focus:outline-none"
                       />
                       {errors.email && (
                         <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-400">
@@ -162,7 +184,9 @@ export function ContactSection() {
                   </div>
 
                   <div>
-                    <span className="block text-xs font-medium text-[#D4D4D8]">Tipo de proyecto</span>
+                    <span className="block text-xs font-medium text-[#D4D4D8]">
+                      Tipo de proyecto
+                    </span>
                     <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                       {PROJECT_TYPES.map((type) => {
                         const active = form.projectType === type;
@@ -170,11 +194,16 @@ export function ContactSection() {
                           <button
                             key={type}
                             type="button"
-                            onClick={() => setForm((prev) => ({ ...prev, projectType: type }))}
+                            onClick={() =>
+                              setForm((prev) => ({
+                                ...prev,
+                                projectType: type,
+                              }))
+                            }
                             className={`min-h-[40px] rounded-md border px-3.5 py-2 text-left text-xs font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer ${
                               active
-                                ? 'border-white bg-white text-[#060607]'
-                                : 'border-white/[0.1] bg-[#070709] text-[#A1A1AA] hover:border-white/[0.22] hover:text-white'
+                                ? "border-white bg-white text-[#060607]"
+                                : "border-white/[0.1] bg-[#070709] text-[#A1A1AA] hover:border-white/[0.22] hover:text-white"
                             }`}
                           >
                             {type}
@@ -185,7 +214,10 @@ export function ContactSection() {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-message" className="block text-xs font-medium text-[#D4D4D8]">
+                    <label
+                      htmlFor="contact-message"
+                      className="block text-xs font-medium text-[#D4D4D8]"
+                    >
                       Desafío técnico
                     </label>
                     <textarea
@@ -193,12 +225,19 @@ export function ContactSection() {
                       rows={4}
                       value={form.message}
                       onChange={(e) => {
-                        setForm((prev) => ({ ...prev, message: e.target.value }));
-                        if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
+                        setForm((prev) => ({
+                          ...prev,
+                          message: e.target.value,
+                        }));
+                        if (errors.message)
+                          setErrors((prev) => ({
+                            ...prev,
+                            message: undefined,
+                          }));
                       }}
                       placeholder="Cuéntenos brevemente qué sistema necesita construir o escalar..."
                       aria-invalid={Boolean(errors.message)}
-                      className="mt-2 w-full resize-none rounded-md border border-white/[0.12] bg-[#070709] px-3.5 py-2.5 text-sm leading-relaxed text-white placeholder-[#63636E] transition-colors focus:border-[#3B82F6] focus:outline-none"
+                      className="mt-2 w-full resize-none rounded-md border border-white/[0.12] bg-[#070709] px-3.5 py-2.5 text-sm leading-relaxed text-white placeholder-[#63636E] transition-colors focus:border-accent focus:outline-none"
                     />
                     {errors.message && (
                       <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-400">
@@ -211,7 +250,7 @@ export function ContactSection() {
                   <div className="flex justify-end pt-2">
                     <button
                       type="submit"
-                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-white px-6 py-2.5 text-sm font-semibold text-[#060607] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#E4E4E7] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-accent px-6 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-accent-hover cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       <span>Agendar reunión</span>
                       <ArrowRight className="h-4 w-4" />
