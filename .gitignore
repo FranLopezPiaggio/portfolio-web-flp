@@ -8,6 +8,7 @@ tsconfig.tsbuildinfo
 test-results/
 playwright-report/
 .features-gen/
+public/gemini_generated_video_9aa1cdaf.mp4
 .DS_Store
 *.log
 .env*

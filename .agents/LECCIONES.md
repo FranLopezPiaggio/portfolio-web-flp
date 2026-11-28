@@ -96,6 +96,18 @@
 - SVG local con `next/image`: `unoptimized` + contenedor acorde a sus colores propios.
 - Al sacar un item de `NAV_ITEMS`, revisar indicador lateral, footer y escenarios Gherkin que lo referencian.
 
+## 2026-11-28 · Frames desde video MP4 · lección
+
+**Qué pasó:** Se reemplazaron los frames por 72 WebP muestreados de un MP4 de 10 s (24 fps, 240 frames) con `fps=7.2` y `-an`, convertidos de PNG con Pillow. El video quedó fuera del repo vía `.gitignore`.
+
+**Por qué:** La spec prohíbe `<video>` con `currentTime` por tirones en Safari/mobile; muestrear parejo todo el clip conserva la narrativa (cielo → objeto → remolinos) con el mismo presupuesto de frames. El audio no aporta al fondo.
+
+**Regla nueva:**
+- Para video → frames: `-an -vf fps=<frames/duracion> -frames:v N`, sin `currentTime` en el cliente.
+- Con ffmpeg sin `libwebp`, exportar PNG y convertir con Pillow; verificar que el primero y el último difieran.
+- Versionar solo los frames consumidos; el MP4 fuente se ignora.
+
+
 
 
 
