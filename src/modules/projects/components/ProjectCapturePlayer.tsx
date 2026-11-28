@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Play, Pause, Maximize2, Layers } from 'lucide-react';
@@ -130,12 +131,13 @@ export function ProjectCapturePlayer({
               className="relative h-full w-full"
             >
               {!imgError ? (
-                <img
+                <Image
                   src={project.image}
                   alt={`Interfaz del proyecto ${project.title} desarrollado para ${project.client}`}
-                  referrerPolicy="no-referrer"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 60vw"
                   onError={() => setImgError(true)}
-                  className={`h-full w-full object-cover object-center transition-transform duration-500 ease-out hover:scale-[1.03] ${
+                  className={`object-cover object-center transition-transform duration-500 ease-out hover:scale-[1.03] ${
                     project.imageCropClass ?? ''
                   }`}
                 />
