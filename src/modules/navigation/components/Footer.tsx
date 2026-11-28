@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { NAV_ITEMS } from '@/modules/navigation/data/navItems';
-import type { SectionId } from '@/shared/types/section';
+import { NAV_ITEMS } from "@/modules/navigation/data/navItems";
+import type { SectionId } from "@/shared/types/section";
 
 interface FooterProps {
   onNavigate: (sectionId: SectionId) => void;
@@ -15,14 +15,17 @@ export function Footer({ onNavigate }: FooterProps) {
           href="#inicio"
           onClick={(e) => {
             e.preventDefault();
-            onNavigate('inicio');
+            onNavigate("inicio");
           }}
           className="font-display text-base font-semibold tracking-tight text-white"
         >
-          Kadro
+          flp-dev
         </a>
 
-        <nav aria-label="Navegación de pie de página" className="flex flex-wrap items-center gap-6">
+        <nav
+          aria-label="Navegación de pie de página"
+          className="flex flex-wrap items-center gap-6"
+        >
           {NAV_ITEMS.map((item) => (
             <a
               key={item.id}
@@ -39,7 +42,7 @@ export function Footer({ onNavigate }: FooterProps) {
         </nav>
 
         <p className="text-xs text-[#71717A] tabular-nums">
-          © {new Date().getFullYear()} Kadro
+          © {new Date().getFullYear()} flp-dev
         </p>
       </div>
     </footer>
