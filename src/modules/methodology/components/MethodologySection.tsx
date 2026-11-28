@@ -1,7 +1,9 @@
+'use client';
+
 import { useState, useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion, AnimatePresence } from 'motion/react';
-import { METHODOLOGY_STEPS } from '../data/agencyData';
-import { ScrollSection } from './ScrollSection';
+import { METHODOLOGY_STEPS } from '@/modules/methodology/data/steps';
+import { ScrollSection } from '@/shared/ui';
 
 export function MethodologySection() {
   const [selectedStep, setSelectedStep] = useState(0);

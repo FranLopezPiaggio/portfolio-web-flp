@@ -1,7 +1,9 @@
+'use client';
+
 import { useState, type FormEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Check, AlertCircle, ArrowRight } from 'lucide-react';
-import { ScrollSection } from './ScrollSection';
+import { ScrollSection } from '@/shared/ui';
 
 const PROJECT_TYPES = [
   'Plataforma web / SaaS',

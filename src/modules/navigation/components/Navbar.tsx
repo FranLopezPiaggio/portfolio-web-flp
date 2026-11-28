@@ -1,11 +1,14 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { motion, useScroll, useSpring, AnimatePresence } from 'motion/react';
 import { Menu, X } from 'lucide-react';
-import { NAV_ITEMS } from '../data/agencyData';
+import { NAV_ITEMS } from '@/modules/navigation/data/navItems';
+import type { SectionId } from '@/shared/types/section';
 
 interface NavbarProps {
-  activeSection: string;
-  onNavigate: (sectionId: string) => void;
+  activeSection: SectionId;
+  onNavigate: (sectionId: SectionId) => void;
 }
 
 export function Navbar({ activeSection, onNavigate }: NavbarProps) {
@@ -25,7 +28,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleLinkClick = (sectionId: string) => {
+  const handleLinkClick = (sectionId: SectionId) => {
     setMobileOpen(false);
     onNavigate(sectionId);
   };

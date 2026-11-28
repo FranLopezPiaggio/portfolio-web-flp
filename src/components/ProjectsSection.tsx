@@ -1,8 +1,14 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ArrowUpRight } from 'lucide-react';
-import { PROJECTS, type ProjectCategory, type ProjectItem } from '../data/agencyData';
-import { ScrollSection } from './ScrollSection';
+import {
+  PROJECTS,
+  type ProjectCategory,
+  type ProjectItem,
+} from '@/modules/projects/data/projects';
+import { ScrollSection } from '@/shared/ui';
 import { ProjectCapturePlayer } from './ProjectCapturePlayer';
 
 const CATEGORIES: ProjectCategory[] = ['Todos', 'Fintech', 'Logística', 'Comercio B2B'];

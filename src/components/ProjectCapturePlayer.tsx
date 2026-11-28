@@ -1,7 +1,9 @@
+'use client';
+
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Play, Pause, Maximize2, Layers } from 'lucide-react';
-import type { ProjectItem } from '../data/agencyData';
+import type { ProjectItem } from '@/modules/projects/data/projects';
 
 interface ProjectCapturePlayerProps {
   project: ProjectItem;
