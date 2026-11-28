@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-display-loaded), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: var(--font-sans-loaded), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-mono-loaded), ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
@@ -41,7 +41,6 @@ h1, h2, h3, h4 {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle slow organic drift for the generated fluid background artwork */
 @keyframes fluidDrift {
   0% {
     transform: scale(1.06) translate3d(0%, 0%, 0);
@@ -59,7 +58,6 @@ h1, h2, h3, h4 {
   will-change: transform;
 }
 
-/* Architectural subtle hairline grid background */
 .bg-architectural-grid {
   background-size: 72px 72px;
   background-image:

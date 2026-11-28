@@ -111,7 +111,7 @@ export const PROJECTS: ProjectItem[] = [
     client: 'Grupo Meridian',
     category: 'Fintech',
     year: '2026',
-    image: '/src/assets/images/project_fintech_ledger_1795820509579.jpg',
+    image: '/images/project_fintech_ledger_1795820509579.jpg',
     frameUrl: 'treasury.meridian.internal/liquidaciones',
     summary:
       'Plataforma de tesorería y liquidación interbancaria en tiempo real para pagos multimoneda.',
@@ -129,7 +129,7 @@ export const PROJECTS: ProjectItem[] = [
     client: 'VíaNorte Carga',
     category: 'Logística',
     year: '2025',
-    image: '/src/assets/images/project_logistics_network_1795820511514.jpg',
+    image: '/images/project_logistics_network_1795820511514.jpg',
     frameUrl: 'ops.vianorte.com/despacho',
     summary:
       'Sistema de ruteo dinámico y seguimiento para coordinar más de 1.400 vehículos regionales.',
@@ -147,7 +147,7 @@ export const PROJECTS: ProjectItem[] = [
     client: 'Distribuidora Austral',
     category: 'Comercio B2B',
     year: '2026',
-    image: '/src/assets/images/project_b2b_commerce_1795820512040.jpg',
+    image: '/images/project_b2b_commerce_1795820512040.jpg',
     imageCropClass: 'scale-[1.04]',
     frameUrl: 'b2b.australdistribucion.com/inventario',
     summary:

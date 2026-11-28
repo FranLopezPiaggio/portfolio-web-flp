@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
 
-const BG_IMAGE_SRC = '/src/assets/images/bg_fluid_kinetic_1795820508496.jpg';
+const BG_IMAGE_SRC = '/images/bg_fluid_kinetic_1795820508496.jpg';
 
 interface FlowingObject {
   x: number;
