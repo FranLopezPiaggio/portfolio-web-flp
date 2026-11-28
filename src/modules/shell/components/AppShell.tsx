@@ -22,12 +22,14 @@ export function AppShell({ children }: { children: ReactNode }) {
       <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
       <SectionIndicator activeSection={activeSection} onNavigate={scrollToSection} />
 
-      <main>
+      <main className="relative z-10">
         <Hero onNavigate={scrollToSection} />
         {children}
       </main>
 
-      <Footer onNavigate={scrollToSection} />
+      <div className="relative z-10">
+        <Footer onNavigate={scrollToSection} />
+      </div>
     </div>
   );
 }

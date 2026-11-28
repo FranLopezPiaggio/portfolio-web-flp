@@ -75,5 +75,16 @@
 - Si el nav cambia (items/labels), actualizar los escenarios Gherkin que referencian esos nombres antes de culpar al código de animación.
 - Los e2e con background pesado pueden flakear bajo 4 workers: dar timeout amplio a aserciones de modal.
 
+## 2026-11-28 · Background invisible por z-index negativo · error
+
+**Qué pasó:** Los frames se generaban y el canvas dibujaba pixeles (92,92,92 → 57,57,57), pero la página se veía negra (6,6,7). Causa: `<body>` tenía `bg-[#060607]` opaco y los layers iban en `-z-20`/`-z-10`; el background del body se pinta después de los stacking contexts negativos y los tapa.
+
+**Por qué:** `z-index` negativo no garantiza visibilidad: el background de un ancestro in-flow se pinta por encima de esos children. Los tests DOM/e2e pasaban porque el canvas existía y cargaba los frames; solo fallaba la composición visual.
+
+**Regla nueva:**
+- Para fondos fijos, usar `z-0`/`z-[1]` en canvas y scrim, y `relative z-10` en `main` y `footer`; no depender de `-z-*`.
+- Verificar backgrounds con evidencia de pixeles: `getImageData()` del canvas **y** `getComputedStyle`/screenshot de la página. Si el canvas pinta pero la página no, es un problema de stacking, no de assets.
+
+
 
 
