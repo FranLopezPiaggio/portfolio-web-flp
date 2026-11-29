@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-29",
+  "framework": "Next.js 16 App Router",
+  "fontStack": [
+    "Plus Jakarta Sans (next/font, display)",
+    "DM Sans (next/font, body)",
+    "JetBrains Mono (next/font, mono)"
+  ],
+  "palette": {
+    "source": "src/app/globals.css (:root + @theme)",
+    "paper": "#060607",
+    "ink": "#F4F4F6",
+    "accent": "#3B82F6"
+  },
+  "motion": "motion/react 12.43; SlideIn, ParallaxSection, ScrollFrameCanvas (72 frames from video); prefers-reduced-motion honored",
+  "spacing": "Tailwind v4 default 4-pt scale, no custom tokens",
+  "genreSignal": "atmospheric (dark canvas, cinematic video background)",
+  "designMd": "none at scan time",
+  "preserve": ["font stack", "accent hex", "dark paper"],
+  "introduce": ["macrostructure", "locked OKLCH tokens", "CTA voice", "slop-test gates"]
+}
