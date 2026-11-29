@@ -74,12 +74,14 @@ export function ScrollFrameCanvas({
 
   useEffect(() => {
     imagesRef.current = new Array(frameCount).fill(null);
+    let cancelled = false;
 
     const loadFrame = (index: number, onFirstLoad?: () => void) => {
       const img = new Image();
       img.decoding = 'async';
       img.src = getFrameSrc(index);
       img.onload = () => {
+        if (cancelled) return;
         imagesRef.current[index] = img;
         onFirstLoad?.();
         if (index === currentFrameRef.current) drawFrame(index);
@@ -88,14 +90,23 @@ export function ScrollFrameCanvas({
 
     loadFrame(0, () => drawFrame(0));
 
-    if (!shouldReduceMotion) {
-      for (let i = 1; i < frameCount; i++) loadFrame(i);
-    }
+    let batch = 0;
+    let timer = 0;
+    const preloadNextBatch = () => {
+      if (cancelled || shouldReduceMotion) return;
+      const start = 1 + batch * 8;
+      for (let i = start; i < Math.min(start + 8, frameCount); i++) loadFrame(i);
+      batch += 1;
+      if (1 + batch * 8 < frameCount) timer = window.setTimeout(preloadNextBatch, 120);
+    };
+    if (!shouldReduceMotion) timer = window.setTimeout(preloadNextBatch, 120);
 
     const handleResize = () => drawFrame(currentFrameRef.current);
     window.addEventListener('resize', handleResize, { passive: true });
 
     return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
       window.removeEventListener('resize', handleResize);
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };

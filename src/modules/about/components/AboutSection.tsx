@@ -66,7 +66,7 @@ export function AboutSection() {
                 key={principle.title}
                 className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:gap-6"
               >
-                <span className="font-mono text-xs text-[#71717A] tabular-nums sm:col-span-2 sm:pt-1">
+                <span className="font-mono text-xs text-[#8E8E98] tabular-nums sm:col-span-2 sm:pt-1">
                   0{idx + 1}.
                 </span>
                 <div className="sm:col-span-10">

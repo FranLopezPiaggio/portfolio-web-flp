@@ -107,6 +107,18 @@
 - Con ffmpeg sin `libwebp`, exportar PNG y convertir con Pillow; verificar que el primero y el último difieran.
 - Versionar solo los frames consumidos; el MP4 fuente se ignora.
 
+## 2026-11-29 · Hallmark + Impeccable · lección
+
+**Qué pasó:** Hallmark fijó `design.md` (custom `#3B82F6`, atmosférico) antes de `impeccable teach`; Impeccable reportó `NO_PRODUCT_MD` y bloqueó hasta crear `PRODUCT.md`. El audit dio 11/20 y el polish corrigió CTA, muted, foco del modal y precarga de frames.
+
+**Por qué:** En macOS `design.md` y `DESIGN.md` son el mismo archivo: no pueden coexistir en root. Impeccable necesita PRODUCT.md previo y Stitch DESIGN.md; Hallmark necesita su design.md como dirección canónica.
+
+**Regla nueva:**
+- Secuencia: Hallmark → `impeccable teach/init` → `audit` → `polish`. Nunca polish antes de audit.
+- En FS case-insensitive, poner `DESIGN.md` de Stitch en `docs/` y dejar `design.md` en root con puntero cruzado.
+- Blanco sobre `#3B82F6` falla AA (3.68:1); CTA con `#2563EB`/`#1D4ED8` da 5.17/6.7:1.
+
+
 
 
 

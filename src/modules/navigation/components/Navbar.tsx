@@ -95,7 +95,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
           <button
             type="button"
             onClick={() => handleLinkClick("contacto")}
-            className="hidden sm:inline-flex min-h-[40px] items-center justify-center rounded-md bg-accent px-4 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
+            className="hidden sm:inline-flex min-h-[40px] items-center justify-center rounded-md bg-cta px-4 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-cta-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
           >
             Hablemos
           </button>
@@ -156,7 +156,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
               <button
                 type="button"
                 onClick={() => handleLinkClick("contacto")}
-                className="mt-4 flex min-h-[44px] w-full items-center justify-center rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-white whitespace-nowrap cursor-pointer"
+                className="mt-4 flex min-h-[44px] w-full items-center justify-center rounded-md bg-cta px-4 py-2.5 text-sm font-semibold text-white whitespace-nowrap cursor-pointer"
               >
                 Hablemos
               </button>

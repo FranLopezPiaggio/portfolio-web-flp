@@ -3,6 +3,8 @@
 @theme {
   --color-accent: #3B82F6;
   --color-accent-hover: #2D6EDE;
+  --color-cta: #2563EB;
+  --color-cta-hover: #1D4ED8;
   --font-display: var(--font-display-loaded), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: var(--font-sans-loaded), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: var(--font-mono-loaded), ui-monospace, SFMono-Regular, monospace;

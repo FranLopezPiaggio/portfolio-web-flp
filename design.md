@@ -27,6 +27,8 @@ Locked design system. Future Hallmark runs read this file first; pages defer to 
   --color-rule:       oklch(100% 0 0 / 0.085);
   --color-accent:     oklch(62.3% 0.188 260);  /* #3B82F6 */
   --color-accent-hover: oklch(56.0% 0.184 261);/* #2D6EDE */
+  --color-cta:        oklch(52.5% 0.196 262);  /* #2563EB · AA 5.17:1 con blanco */
+  --color-cta-hover:  oklch(44.5% 0.186 263);  /* #1D4ED8 · AA 6.7:1 con blanco */
   --color-accent-ink: oklch(100% 0 0);
   --color-focus:      var(--color-accent);
 
@@ -43,7 +45,7 @@ Locked design system. Future Hallmark runs read this file first; pages defer to 
 
 ## CTA voice
 
-- Primary · accent fill · 8px radius · `16px 24px` · verb + object ("Hablemos", "Agendar reunión")
+- Primary · `--color-cta` fill (deeper than the brand accent for AA contrast) · 8px radius · `16px 24px` · verb + object ("Hablemos", "Agendar reunión")
 - Secondary · ghost text + arrow · same radius · never a second filled button in the same fold
 - Accent ≤10% of surface; it is the decision, not the decoration.
 
@@ -60,5 +62,5 @@ Tailwind v4 `@theme` in `src/app/globals.css` (`--color-accent`, `--color-accent
 ## Notes
 
 - Identity preserved: shipped `next/font` faces and `#3B82F6` stay. They sit on Impeccable's reflex-reject list, but identity-preservation wins; treat any swap as an explicit departure, not a polish task.
-- Naming debt: `metadata.json` and contact copy still say "Kadro" while the UI says "flp-dev".
+- Naming is unified on "flp-dev" (metadata and contact copy); "Kadro" survives only as an anti-reference.
 - No invented metrics, no gradient text, no re-drawn browser chrome in the project capture player.

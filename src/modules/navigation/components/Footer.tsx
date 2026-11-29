@@ -41,7 +41,7 @@ export function Footer({ onNavigate }: FooterProps) {
           ))}
         </nav>
 
-        <p className="text-xs text-[#71717A] tabular-nums">
+        <p className="text-xs text-[#8E8E98] tabular-nums">
           © {new Date().getFullYear()} flp-dev
         </p>
       </div>

@@ -74,7 +74,7 @@ export function Hero({ onNavigate }: HeroProps) {
             <button
               type="button"
               onClick={() => onNavigate('contacto')}
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-accent px-6 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-accent-hover cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-cta px-6 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-cta-hover cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <span>Agendar reunión</span>
               <ArrowRight className="h-4 w-4" />

@@ -137,7 +137,7 @@ export function ContactSection() {
                         }}
                         placeholder="Martín Álvarez"
                         aria-invalid={Boolean(errors.name)}
-                        className="mt-2 w-full rounded-md border border-white/[0.12] bg-[#070709] px-3.5 py-2.5 text-sm text-white placeholder-[#63636E] transition-colors focus:border-accent focus:outline-none"
+                        className="mt-2 w-full rounded-md border border-white/[0.12] bg-[#070709] px-3.5 py-2.5 text-sm text-white placeholder-[#A1A1AA] transition-colors focus:border-accent focus:outline-none"
                       />
                       {errors.name && (
                         <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-400">
@@ -172,7 +172,7 @@ export function ContactSection() {
                         }}
                         placeholder="nombre@empresa.com"
                         aria-invalid={Boolean(errors.email)}
-                        className="mt-2 w-full rounded-md border border-white/[0.12] bg-[#070709] px-3.5 py-2.5 text-sm text-white placeholder-[#63636E] transition-colors focus:border-accent focus:outline-none"
+                        className="mt-2 w-full rounded-md border border-white/[0.12] bg-[#070709] px-3.5 py-2.5 text-sm text-white placeholder-[#A1A1AA] transition-colors focus:border-accent focus:outline-none"
                       />
                       {errors.email && (
                         <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-400">
@@ -237,7 +237,7 @@ export function ContactSection() {
                       }}
                       placeholder="Cuéntenos brevemente qué sistema necesita construir o escalar..."
                       aria-invalid={Boolean(errors.message)}
-                      className="mt-2 w-full resize-none rounded-md border border-white/[0.12] bg-[#070709] px-3.5 py-2.5 text-sm leading-relaxed text-white placeholder-[#63636E] transition-colors focus:border-accent focus:outline-none"
+                      className="mt-2 w-full resize-none rounded-md border border-white/[0.12] bg-[#070709] px-3.5 py-2.5 text-sm leading-relaxed text-white placeholder-[#A1A1AA] transition-colors focus:border-accent focus:outline-none"
                     />
                     {errors.message && (
                       <p className="mt-1.5 flex items-center gap-1.5 text-xs text-red-400">
@@ -250,7 +250,7 @@ export function ContactSection() {
                   <div className="flex justify-end pt-2">
                     <button
                       type="submit"
-                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-accent px-6 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-accent-hover cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-cta px-6 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-cta-hover cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       <span>Agendar reunión</span>
                       <ArrowRight className="h-4 w-4" />

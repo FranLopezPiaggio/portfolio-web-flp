@@ -143,9 +143,9 @@ export function ProjectCapturePlayer({
                 />
               ) : (
                 <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#121218] to-[#08080B] p-6 text-center">
-                  <Layers className="h-7 w-7 text-[#71717A]" />
+                  <Layers className="h-7 w-7 text-[#8E8E98]" />
                   <p className="font-display text-sm font-medium text-[#E4E4E7]">{project.title}</p>
-                  <p className="text-xs text-[#71717A]">{project.client}</p>
+                  <p className="text-xs text-[#8E8E98]">{project.client}</p>
                 </div>
               )}
               <div
@@ -194,7 +194,7 @@ export function ProjectCapturePlayer({
                             <span className="text-white">{row.id}</span>
                             <span className="truncate font-sans text-[#A1A1AA]">{row.bank}</span>
                             <span className="text-right text-[#E4E4E7]">{row.amount}</span>
-                            <span className={`text-right ${active ? 'text-[#93C5FD]' : 'text-[#71717A]'}`}>
+                            <span className={`text-right ${active ? 'text-[#93C5FD]' : 'text-[#8E8E98]'}`}>
                               {active ? 'Verificado' : row.state}
                             </span>
                           </motion.div>
@@ -293,7 +293,7 @@ export function ProjectCapturePlayer({
                             <span className="font-medium text-white">{item.clinic}</span>
                             <span className="truncate text-[#A1A1AA]">{item.doctor}</span>
                             <span className="font-mono text-[#D4D4D8] tabular-nums">{item.slot}</span>
-                            <span className={`text-right font-mono ${active ? 'text-[#93C5FD]' : 'text-[#71717A]'}`}>
+                            <span className={`text-right font-mono ${active ? 'text-[#93C5FD]' : 'text-[#8E8E98]'}`}>
                               {active ? 'Actualizado' : item.status}
                             </span>
                           </motion.div>
@@ -330,7 +330,7 @@ export function ProjectCapturePlayer({
                             <span className="text-right text-[#E4E4E7]">
                               {row.wh1 + row.wh2 + row.wh3 - (active ? 24 : 0)} u.
                             </span>
-                            <span className={`text-right ${active ? 'text-[#93C5FD]' : 'text-[#71717A]'}`}>
+                            <span className={`text-right ${active ? 'text-[#93C5FD]' : 'text-[#8E8E98]'}`}>
                               {row.state}
                             </span>
                           </motion.div>
@@ -365,7 +365,7 @@ export function ProjectCapturePlayer({
                       </div>
                     ))}
                   </div>
-                  <span className="font-mono text-[11px] text-[#71717A] tabular-nums">
+                  <span className="font-mono text-[11px] text-[#8E8E98] tabular-nums">
                     0{stepIndex + 1} / 04
                   </span>
                 </div>
