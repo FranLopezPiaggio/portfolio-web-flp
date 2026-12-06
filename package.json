@@ -1,5 +1,5 @@
 {
-  "name": "portfolio-flp",
+  "name": "portfolio-web-flp",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -13,6 +13,7 @@
     "test:e2e:ui": "bddgen && playwright test --ui"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.20.20",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
     "next": "^16.2.11",
