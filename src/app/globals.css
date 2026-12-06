@@ -1,10 +1,27 @@
 @import "tailwindcss";
 
-@theme {
-  --color-accent: #3B82F6;
-  --color-accent-hover: #2D6EDE;
-  --color-cta: #2563EB;
-  --color-cta-hover: #1D4ED8;
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-input: var(--surface-input);
+
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+
   --font-display: var(--font-display-loaded), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: var(--font-sans-loaded), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: var(--font-mono-loaded), ui-monospace, SFMono-Regular, monospace;
@@ -13,19 +30,29 @@
 :root {
   color-scheme: dark;
   --canvas: #060607;
-  --surface: #0D0D10;
-  --surface-elevated: #121216;
-  --hairline: rgba(255, 255, 255, 0.085);
-  --hairline-strong: rgba(255, 255, 255, 0.16);
-  --ink-primary: #F4F4F6;
-  --ink-secondary: #A1A1AA;
-  --ink-muted: #71717A;
+  --surface: #0B0B0E;
+  --surface-2: #101014;
+  --surface-input: #070709;
+
+  --ink: #F4F4F6;
+  --ink-2: #D4D4D8;
+  --ink-3: #A1A1AA;
+  --ink-4: #8E8E98;
+
+  --rule: rgba(255, 255, 255, 0.085);
+  --rule-strong: rgba(255, 255, 255, 0.16);
+
   --accent: #3B82F6;
+  --accent-hover: #2D6EDE;
+  --accent-soft: #93C5FD;
+  --accent-ink: #060607;
+  --cta: #2563EB;
+  --cta-hover: #1D4ED8;
 }
 
 html {
   background-color: var(--canvas);
-  color: var(--ink-primary);
+  color: var(--ink);
   font-family: var(--font-sans);
   scroll-behavior: smooth;
 }
@@ -42,13 +69,6 @@ h1, h2, h3, h4 {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
-}
-
-.bg-architectural-grid {
-  background-size: 72px 72px;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -22,10 +22,6 @@ When('hago clic en el indicador {string}', async ({ page }, label: string) => {
   await page.getByRole('button', { name: label }).click();
 });
 
-Then('el canvas de frames está presente', async ({ page }) => {
-  await expect(page.locator('canvas[aria-hidden="true"]').first()).toBeVisible();
-});
-
 Given('un viewport móvil', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
 });
