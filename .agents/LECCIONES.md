@@ -124,3 +124,14 @@
 
 
 
+
+## 2026-12-06 · parallax-video-background · lección
+
+**Qué pasó:** Se reemplazó la secuencia de 72 frames webp por un único MP4 muteado en loop palíndromo (20 s, 1,9 MB, sin pista AAC) con parallax por `transform`. El primer intento con `-z-10` habría quedado invisible: el `bg-[#060607]` de `body` pinta después que los descendientes con z-index negativo.
+
+**Por qué:** Para un fondo ambiental con parallax, el scrubbing de frames no aporta efecto extra y cuesta ~150–265 MB de RAM decodificada + 72 requests; el video usa decoder de hardware y un solo `translateY` en GPU. El source no loopea solo (diff media 21,6/255 entre primer y último frame), por eso ida+y vuelta.
+
+**Regla nueva:**
+- Fondo fijo detrás del contenido: `z-0` en la capa y `z-10` en `main`/`footer`; nunca `-z-10` mientras `body` tenga background opaco.
+- Re-encode de fondos: `-an`, `+faststart`, `noise=alls=3:allf=t+u` para evitar banding en degradados oscuros, y poster webp del primer frame.
+- ffmpeg de este entorno no tiene `libwebp`: exportar PNG y convertir con `sharp` (está en node_modules).

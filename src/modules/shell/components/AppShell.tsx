@@ -6,6 +6,7 @@ import { Hero } from '@/modules/hero';
 import { Footer, Navbar } from '@/modules/navigation';
 import { useActiveSection } from '@/shared/lib/useActiveSection';
 import { useSectionNavigation } from '@/shared/lib/useSectionNavigation';
+import { ParallaxVideoBackground } from '@/shared/motion/ParallaxVideoBackground';
 import type { SectionId } from '@/shared/types/section';
 
 const ALL_SECTIONS: SectionId[] = [
@@ -23,6 +24,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="relative min-h-screen overflow-x-clip text-[#F4F4F6]">
+      <ParallaxVideoBackground />
       <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
 
       <main className="relative z-10">

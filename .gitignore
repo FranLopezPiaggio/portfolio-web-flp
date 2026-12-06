@@ -17,3 +17,10 @@ public/gemini_generated_video_9aa1cdaf.mp4
 .wrangler/
 .dev.vars*
 !.dev.vars.example
+
+.hallmark/
+/.hallmark/
+/.hallmark/*
+.impeccable/
+/.impeccable/
+/.impeccable/*

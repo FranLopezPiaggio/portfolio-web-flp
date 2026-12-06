@@ -2,7 +2,7 @@
 
 # Design — flp-dev
 
-Locked design system. Future Hallmark runs read this file first; pages defer to it. The film-frame background was retired on 2026-12-06: palette, type and structure now carry the atmosphere, and the page reads as a work-first technical index.
+Locked design system. Future Hallmark runs read this file first; pages defer to it. The film-frame background was retired on 2026-12-06 and replaced the same day by a single muted looping video with scroll parallax: palette, type and structure still carry the atmosphere, and the page reads as a work-first technical index.
 
 ## System
 
@@ -66,8 +66,9 @@ Three committed faces: Plus Jakarta Sans (display), DM Sans (body), JetBrains Mo
 ## Motion stance
 
 - One reveal primitive: opacity + 10px, ~500ms, `cubic-bezier(0.16, 1, 0.3, 1)`.
-- No scroll-scrubbed backgrounds, no parallax layers, no layout-property animation.
-- `prefers-reduced-motion` · no reveal, instant state changes.
+- One ambient layer (`src/shared/motion/ParallaxVideoBackground.tsx`): `public/dune-bw-bg.mp4`, 20 s palindrome loop, 720×1280, no audio track, ~1.9 MB, with `dune-bw-bg-poster.webp` as instant paint. Fixed at `z-0` behind `main`/`footer` (`z-10`), `object-cover`, `--canvas` scrim at 88% plus a vertical gradient (70% top → 80% bottom) so ink contrast is untouched.
+- Parallax is transform-only: global `scrollYProgress` → `y` from -6% to 6% with `scale: 1.15` so edges never show. No `<video>` `currentTime` scrubbing, no frame-sequence canvas, no layout-property animation. Playback pauses on hidden tabs.
+- `prefers-reduced-motion` · no reveal, no parallax, no autoplay: the poster holds as a static background (`preload="none"`). Instant state changes elsewhere.
 
 ## Content honesty
 
@@ -79,4 +80,4 @@ Three committed faces: Plus Jakarta Sans (display), DM Sans (body), JetBrains Mo
 
 - Identity preserved: the shipped `next/font` faces and `#3B82F6` stay. Treat any swap as an explicit departure, not a polish task.
 - Naming is unified on "flp-dev"; "Kadro" survives only as an anti-reference.
-- The `/frames`, `/motion` shape assets and the synthetic capture player are removed; do not reintroduce them without a new design decision.
+- The `/frames` sequence, `/motion` shape assets and the synthetic capture player are removed; do not reintroduce them without a new design decision. The 2026-12-06 review chose one muted mp4 over 72 webp frames: ~10× less decoded memory and one request instead of 72 for the same ambient effect.
