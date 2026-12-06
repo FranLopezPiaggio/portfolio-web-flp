@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { WhatsAppFloat } from '@/modules/contact';
 import { Hero } from '@/modules/hero';
-import { Footer, Navbar, NAV_ITEMS, SectionIndicator } from '@/modules/navigation';
+import { Footer, Navbar, NAV_ITEMS } from '@/modules/navigation';
 import { useActiveSection } from '@/shared/lib/useActiveSection';
 import { useSectionNavigation } from '@/shared/lib/useSectionNavigation';
 import type { SectionId } from '@/shared/types/section';
@@ -17,7 +17,6 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="relative min-h-screen overflow-x-clip text-[#F4F4F6]">
       <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
-      <SectionIndicator activeSection={activeSection} onNavigate={scrollToSection} />
 
       <main className="relative z-10">
         <Hero onNavigate={scrollToSection} />

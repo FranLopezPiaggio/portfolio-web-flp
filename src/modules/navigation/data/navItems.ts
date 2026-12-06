@@ -5,4 +5,9 @@ export interface NavItem {
   label: string;
 }
 
-export const NAV_ITEMS: NavItem[] = [{ id: 'servicios', label: 'Servicios' }];
+export const NAV_ITEMS: NavItem[] = [
+  { id: 'proyectos', label: 'Trabajo' },
+  { id: 'servicios', label: 'Capacidades' },
+  { id: 'metodologia', label: 'Método' },
+  { id: 'contacto', label: 'Contacto' },
+];

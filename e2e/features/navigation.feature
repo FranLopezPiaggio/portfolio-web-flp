@@ -3,22 +3,22 @@ Característica: Navegación por secciones
   Antecedentes:
     Dado estoy en la página principal
 
-  Escenario: Navegar a Servicios desde el menú principal
-    Cuando hago clic en el enlace "Servicios" de la navegación principal
+  Escenario: Navegar a Capacidades desde el menú principal
+    Cuando hago clic en el enlace "Capacidades" de la navegación principal
     Entonces la sección "servicios" está en el viewport
 
   Escenario: Navegar a Contacto desde el hero
     Cuando hago clic en el botón "Agendar reunión" del hero
     Entonces la sección "contacto" está en el viewport
 
-  Escenario: Navegar con el indicador lateral
-    Cuando hago clic en el indicador "Ir a Servicios"
-    Entonces la sección "servicios" está en el viewport
+  Escenario: Navegar con el índice del hero
+    Cuando hago clic en el índice "Trabajo" del hero
+    Entonces la sección "proyectos" está en el viewport
 
   Escenario: Navegar desde el menú móvil
     Dado un viewport móvil
     Cuando abro el menú móvil
-    Y hago clic en el enlace "Servicios" de la navegación móvil
+    Y hago clic en el enlace "Capacidades" de la navegación móvil
     Entonces la sección "servicios" está en el viewport
 
   Escenario: Navegar a Contacto con el botón Hablemos

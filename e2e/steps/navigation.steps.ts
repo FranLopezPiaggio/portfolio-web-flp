@@ -18,8 +18,12 @@ When('hago clic en el botón {string} del hero', async ({ page }, label: string)
   await page.locator('#inicio').getByRole('button', { name: label }).click();
 });
 
-When('hago clic en el indicador {string}', async ({ page }, label: string) => {
-  await page.getByRole('button', { name: label }).click();
+When('hago clic en el índice {string} del hero', async ({ page }, label: string) => {
+  await page
+    .locator('#inicio')
+    .getByRole('navigation', { name: 'Índice de secciones' })
+    .getByRole('button', { name: new RegExp(label) })
+    .click();
 });
 
 Given('un viewport móvil', async ({ page }) => {

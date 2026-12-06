@@ -37,12 +37,14 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
     onNavigate(sectionId);
   };
 
+  const navLinks = NAV_ITEMS.filter((item) => item.id !== 'contacto');
+
   return (
     <header
       className={`fixed top-0 right-0 left-0 z-50 transition-colors duration-200 ${
         scrolled
-          ? "border-b border-white/[0.09] bg-[#060607]/72 backdrop-blur-xl"
-          : "border-b border-white/[0.05] bg-[#060607]/40 backdrop-blur-md"
+          ? "border-b border-white/[0.09] bg-canvas/72 backdrop-blur-xl"
+          : "border-b border-white/[0.05] bg-canvas/40 backdrop-blur-md"
       }`}
     >
       {/* Strict 3-zone Top Bar Contract */}
@@ -54,7 +56,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
             e.preventDefault();
             handleLinkClick("inicio");
           }}
-          className="font-display text-lg font-semibold tracking-tight text-white whitespace-nowrap shrink-0 transition-opacity duration-150 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="font-display text-lg font-semibold tracking-tight text-ink whitespace-nowrap shrink-0 transition-opacity duration-150 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           flp-dev
         </a>
@@ -64,7 +66,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
           aria-label="Navegación principal"
           className="hidden md:flex items-center gap-7"
         >
-          {NAV_ITEMS.map((item) => {
+          {navLinks.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <a
@@ -75,7 +77,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
                   handleLinkClick(item.id);
                 }}
                 className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
-                  isActive ? "text-white" : "text-[#A1A1AA] hover:text-white"
+                  isActive ? "text-ink" : "text-ink-3 hover:text-ink"
                 }`}
               >
                 {item.label}
@@ -105,7 +107,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
             aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/[0.1] bg-white/[0.03] text-[#F4F4F6] md:hidden transition-colors duration-150 hover:bg-white/[0.08] cursor-pointer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/[0.1] bg-white/[0.03] text-ink md:hidden transition-colors duration-150 hover:bg-white/[0.08] cursor-pointer"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" />
@@ -132,10 +134,10 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="border-b border-white/[0.09] bg-[#08080A]/95 px-6 py-5 backdrop-blur-xl md:hidden"
+            className="border-b border-white/[0.09] bg-canvas/95 px-6 py-5 backdrop-blur-xl md:hidden"
           >
             <div className="flex flex-col gap-1">
-              {NAV_ITEMS.map((item) => {
+              {navLinks.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
                   <a
@@ -146,7 +148,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
                       handleLinkClick(item.id);
                     }}
                     className={`flex min-h-[44px] items-center border-b border-white/[0.06] text-base font-medium transition-colors ${
-                      isActive ? "text-white" : "text-[#A1A1AA]"
+                      isActive ? "text-ink" : "text-ink-3"
                     }`}
                   >
                     {item.label}
