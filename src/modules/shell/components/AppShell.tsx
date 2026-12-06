@@ -3,12 +3,19 @@
 import type { ReactNode } from 'react';
 import { WhatsAppFloat } from '@/modules/contact';
 import { Hero } from '@/modules/hero';
-import { Footer, Navbar, NAV_ITEMS } from '@/modules/navigation';
+import { Footer, Navbar } from '@/modules/navigation';
 import { useActiveSection } from '@/shared/lib/useActiveSection';
 import { useSectionNavigation } from '@/shared/lib/useSectionNavigation';
 import type { SectionId } from '@/shared/types/section';
 
-const ALL_SECTIONS: SectionId[] = ['inicio', ...NAV_ITEMS.map((item) => item.id)];
+const ALL_SECTIONS: SectionId[] = [
+  'inicio',
+  'proyectos',
+  'servicios',
+  'metodologia',
+  'nosotros',
+  'contacto',
+];
 
 export function AppShell({ children }: { children: ReactNode }) {
   const activeSection = useActiveSection(ALL_SECTIONS);

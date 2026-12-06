@@ -1,52 +1,32 @@
 'use client';
 
-import { useState, useRef } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion, AnimatePresence } from 'motion/react';
+import { useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { METHODOLOGY_STEPS } from '@/modules/methodology/data/steps';
-import { SlideIn } from '@/shared/motion';
 import { ScrollSection } from '@/shared/ui';
 
 export function MethodologySection() {
   const [selectedStep, setSelectedStep] = useState(0);
-  const timelineRef = useRef<HTMLDivElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ['start 75%', 'end 55%'],
-  });
-
-  const railScaleY = useTransform(scrollYProgress, [0, 1], [0.06, 1]);
   const activeStepData = METHODOLOGY_STEPS[selectedStep];
+  const fadeDuration = prefersReducedMotion ? 0 : 0.18;
 
   return (
     <ScrollSection id="metodologia">
-      <SlideIn direction="left">
-        <div className="max-w-xl">
-          <p className="text-sm font-medium text-[#9A9AA3]">Metodología</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+      <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-8">
+          <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             Cómo trabajamos, paso a paso
           </h2>
         </div>
-      </SlideIn>
+        <p className="max-w-sm text-base leading-relaxed text-ink-3 lg:col-span-4 lg:justify-self-end">
+          Ciclos cortos, entregables concretos y una persona responsable por etapa.
+        </p>
+      </div>
 
-      <div
-        ref={timelineRef}
-        className="mt-20 grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-start lg:gap-16"
-      >
-        {/* Left 7 columns: Airy numbered timeline */}
-        <div className="relative lg:col-span-7">
-          <div
-            aria-hidden="true"
-            className="absolute top-3 bottom-3 left-[15px] w-px bg-white/[0.08]"
-          >
-            <motion.div
-              style={prefersReducedMotion ? { scaleY: 1 } : { scaleY: railScaleY }}
-              className="h-full w-full origin-top bg-gradient-to-b from-white via-[#3B82F6] to-white/60"
-            />
-          </div>
-
-          <ol className="space-y-3">
+      <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+        <div className="lg:col-span-7">
+          <ol className="border-t border-rule">
             {METHODOLOGY_STEPS.map((step, idx) => {
               const isSelected = selectedStep === idx;
               return (
@@ -55,35 +35,39 @@ export function MethodologySection() {
                     type="button"
                     onClick={() => setSelectedStep(idx)}
                     aria-current={isSelected ? 'step' : undefined}
-                    className={`group relative flex w-full items-start gap-6 rounded-xl border px-5 py-6 text-left transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                      isSelected
-                        ? 'border-white/[0.15] bg-[#0E0E12]'
-                        : 'border-transparent bg-transparent hover:border-white/[0.07] hover:bg-white/[0.02]'
+                    className={`group relative w-full border-b border-rule px-5 py-6 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                      isSelected ? 'bg-white/[0.03]' : 'hover:bg-white/[0.015]'
                     }`}
                   >
                     <span
                       aria-hidden="true"
-                      className={`relative z-10 mt-0.5 flex h-[31px] w-[31px] shrink-0 items-center justify-center rounded-full border font-mono text-xs tabular-nums transition-colors duration-150 ${
-                        isSelected
-                          ? 'border-white bg-white font-semibold text-[#060607]'
-                          : 'border-white/[0.18] bg-[#08080B] text-[#A1A1AA] group-hover:border-white/40 group-hover:text-white'
+                      className={`absolute inset-y-0 left-0 w-px transition-colors ${
+                        isSelected ? 'bg-accent' : 'bg-transparent'
                       }`}
-                    >
-                      0{idx + 1}
-                    </span>
-
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h3 className="text-base font-semibold tracking-tight text-white sm:text-lg">
-                          {step.number} {step.title}
-                        </h3>
-                        <span className="font-mono text-xs text-[#8E8E98] tabular-nums whitespace-nowrap">
-                          {step.duration}
-                        </span>
+                    />
+                    <div className="flex items-baseline gap-5">
+                      <span
+                        className={`font-mono text-xs tabular-nums transition-colors ${
+                          isSelected ? 'text-accent' : 'text-ink-4'
+                        }`}
+                      >
+                        0{idx + 1}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <h3
+                            className={`text-base font-semibold tracking-tight transition-colors sm:text-lg ${
+                              isSelected ? 'text-ink' : 'text-ink-2 group-hover:text-ink'
+                            }`}
+                          >
+                            {step.title}
+                          </h3>
+                          <span className="font-mono text-[11px] text-ink-4 tabular-nums whitespace-nowrap">
+                            {step.duration}
+                          </span>
+                        </div>
+                        <p className="mt-2 text-sm leading-relaxed text-ink-3">{step.summary}</p>
                       </div>
-                      <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
-                        {step.summary}
-                      </p>
                     </div>
                   </button>
                 </li>
@@ -92,52 +76,52 @@ export function MethodologySection() {
           </ol>
         </div>
 
-        {/* Right 5 columns: Clean active stage card */}
         <div className="lg:sticky lg:top-28 lg:col-span-5">
-          <div className="rounded-xl border border-white/[0.1] bg-[#0B0B0E] p-8 sm:p-9">
+          <div className="rounded-xl border border-rule bg-surface p-8 sm:p-9">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeStepData.number}
-                initial={{ opacity: 0, y: 10 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
+                transition={{ duration: fadeDuration }}
               >
-                <div className="flex items-center justify-between gap-4 text-xs text-[#8E8E98]">
+                <div className="flex items-center justify-between gap-4 text-xs text-ink-4">
                   <span className="font-mono tabular-nums">Paso {activeStepData.number}</span>
                   <span className="font-mono tabular-nums">{activeStepData.duration}</span>
                 </div>
 
-                <h3 className="mt-3 text-xl font-semibold tracking-tight text-white">
+                <h3 className="mt-3 text-xl font-semibold tracking-tight text-ink">
                   {activeStepData.title}
                 </h3>
 
-                <div className="mt-8 border-t border-white/[0.08] pt-6">
-                  <h4 className="text-xs font-medium text-[#8E8E98]">Entregables</h4>
-                  <ul className="mt-3 space-y-3">
+                <div className="mt-8 border-t border-rule pt-6">
+                  <h4 className="font-mono text-[11px] tracking-[0.14em] text-ink-4 uppercase">
+                    Entregables
+                  </h4>
+                  <ul className="mt-4 space-y-3">
                     {activeStepData.deliverables.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-3 text-sm leading-snug text-[#E4E4E7]"
+                        className="flex items-start gap-3 text-sm leading-snug text-ink-2"
                       >
-                        <span
-                          aria-hidden="true"
-                          className="mt-2 h-px w-3 shrink-0 bg-[#3B82F6]"
-                        />
+                        <span aria-hidden="true" className="mt-2 h-px w-3 shrink-0 bg-accent" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-7 border-t border-white/[0.08] pt-5">
-                  <h4 className="text-xs font-medium text-[#8E8E98]">Su participación</h4>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#D4D4D8]">
+                <div className="mt-7 border-t border-rule pt-5">
+                  <h4 className="font-mono text-[11px] tracking-[0.14em] text-ink-4 uppercase">
+                    Su participación
+                  </h4>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-3">
                     {activeStepData.clientRole}
                   </p>
                 </div>
 
-                <div className="mt-9 flex items-center justify-between gap-3 border-t border-white/[0.08] pt-6">
+                <div className="mt-9 flex items-center justify-between gap-3 border-t border-rule pt-6">
                   <button
                     type="button"
                     onClick={() =>
@@ -145,7 +129,7 @@ export function MethodologySection() {
                         prev === 0 ? METHODOLOGY_STEPS.length - 1 : prev - 1
                       )
                     }
-                    className="min-h-[40px] rounded-md border border-white/[0.12] px-4 py-2 text-xs font-medium text-[#D4D4D8] whitespace-nowrap transition-colors hover:border-white/[0.25] hover:text-white cursor-pointer"
+                    className="min-h-[44px] rounded-md border border-rule-strong px-4 py-2 text-xs font-medium text-ink-2 whitespace-nowrap transition-colors hover:border-white/25 hover:text-ink cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     Anterior
                   </button>
@@ -154,7 +138,7 @@ export function MethodologySection() {
                     onClick={() =>
                       setSelectedStep((prev) => (prev + 1) % METHODOLOGY_STEPS.length)
                     }
-                    className="min-h-[40px] rounded-md bg-white px-4 py-2 text-xs font-semibold text-[#060607] whitespace-nowrap transition-colors hover:bg-[#E4E4E7] cursor-pointer"
+                    className="min-h-[44px] rounded-md bg-white px-4 py-2 text-xs font-semibold text-canvas whitespace-nowrap transition-colors hover:bg-ink-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     Siguiente
                   </button>

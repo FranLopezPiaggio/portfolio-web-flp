@@ -13,7 +13,3 @@ Característica: Proyectos destacados
     Entonces el diálogo de "Meridian Treasury" está visible
     Cuando presiono "Escape"
     Entonces el diálogo del proyecto no está visible
-
-  Escenario: Alternar entre captura y secuencia
-    Cuando selecciono "Secuencia" en el proyecto "Meridian Treasury"
-    Entonces la pestaña "Secuencia" está seleccionada en "Meridian Treasury"

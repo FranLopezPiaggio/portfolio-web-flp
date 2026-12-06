@@ -38,14 +38,3 @@ When('presiono {string}', async ({ page }, key: string) => {
 Then('el diálogo del proyecto no está visible', async ({ page }) => {
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
-
-When('selecciono {string} en el proyecto {string}', async ({ page }, tab: string, title: string) => {
-  await projectCard(page, title).getByRole('tab', { name: tab }).click();
-});
-
-Then('la pestaña {string} está seleccionada en {string}', async ({ page }, tab: string, title: string) => {
-  await expect(projectCard(page, title).getByRole('tab', { name: tab })).toHaveAttribute(
-    'aria-selected',
-    'true'
-  );
-});

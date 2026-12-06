@@ -8,13 +8,11 @@ export interface ProjectItem {
   year: string;
   image: string;
   imageCropClass?: string;
-  frameUrl: string;
   summary: string;
   keyFunctionality: string;
   solvedProblem: string;
   impactMetric: string;
   stackSummary: string;
-  captureType: 'fintech' | 'logistics' | 'health' | 'commerce';
 }
 
 export const PROJECTS: ProjectItem[] = [
@@ -25,7 +23,6 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Fintech',
     year: '2026',
     image: '/images/project_fintech_ledger_1795820509579.jpg',
-    frameUrl: 'treasury.meridian.internal/liquidaciones',
     summary:
       'Plataforma de tesorería y liquidación interbancaria en tiempo real para pagos multimoneda.',
     keyFunctionality:
@@ -34,7 +31,6 @@ export const PROJECTS: ProjectItem[] = [
       'Eliminó la conciliación manual entre tres bancos, reduciendo el cierre de 18 horas a 40 segundos.',
     impactMetric: '-96% tiempo de conciliación',
     stackSummary: 'TypeScript · Node.js · PostgreSQL · Kafka · AWS',
-    captureType: 'fintech',
   },
   {
     id: 'vianorte-logistica',
@@ -43,7 +39,6 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Logística',
     year: '2025',
     image: '/images/project_logistics_network_1795820511514.jpg',
-    frameUrl: 'ops.vianorte.com/despacho',
     summary:
       'Sistema de ruteo dinámico y seguimiento para coordinar más de 1.400 vehículos regionales.',
     keyFunctionality:
@@ -52,7 +47,6 @@ export const PROJECTS: ProjectItem[] = [
       'Reemplazó planillas manuales que generaban trayectos en vacío, sumando 38% más entregas con la misma flota.',
     impactMetric: '+38% capacidad de despacho',
     stackSummary: 'React · Go · PostGIS · Redis · GCP',
-    captureType: 'logistics',
   },
   {
     id: 'nucleo-b2b',
@@ -62,7 +56,6 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     image: '/images/project_b2b_commerce_1795820512040.jpg',
     imageCropClass: 'scale-[1.04]',
-    frameUrl: 'b2b.australdistribucion.com/inventario',
     summary:
       'Portal mayorista con inventario sincronizado en tres centros logísticos para 3.200 comercios.',
     keyFunctionality:
@@ -71,6 +64,5 @@ export const PROJECTS: ProjectItem[] = [
       'Evitó caídas en cierres de mes y ventas sin stock, sosteniendo picos de 900 pedidos por minuto.',
     impactMetric: '900 pedidos/min sostenidos',
     stackSummary: 'Next.js · Go · PostgreSQL · Kubernetes',
-    captureType: 'commerce',
   },
 ];
