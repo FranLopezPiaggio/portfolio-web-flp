@@ -79,7 +79,7 @@ export function ProjectsSection() {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setSelectedCategory(category)}
-                className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                className={`min-h-[44px] rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                   isSelected ? 'bg-white text-canvas' : 'text-ink-3 hover:text-ink'
                 }`}
               >

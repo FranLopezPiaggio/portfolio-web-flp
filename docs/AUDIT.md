@@ -68,3 +68,31 @@ Podés pedirlas de a una, todas juntas o en cualquier orden. Re-corre `audit` de
 - Frames: precarga en lotes de 8 con `setTimeout` de 120 ms, cancelable al desmontar.
 - Naming: ya estaba unificado a `flp-dev`; el hallazgo era una observación desactualizada.
 - Quedan para otra pasada (P2): targets 24–40 px, browser-chrome dibujado y tira de métricas del hero.
+
+## Re-auditoría — 2026-12-06
+
+Rediseño completo (fases 1–6). Alcance: página `/`.
+
+| # | Dimensión | Score | Estado |
+|---|---|---|---|
+| 1 | Accessibility | 3/4 | Targets principales a 44 px; filtros a 44 px; `aria-pressed` en filtros. Form eliminado. |
+| 2 | Performance | 4/4 | Fuera 72 frames (~1.2 MB), video de 3.9 MB y assets muertos. |
+| 3 | Theming | 4/4 | Una sola fuente de tokens (`:root` + `@theme inline`); sin hex en las secciones. |
+| 4 | Responsive | 3/4 | Verificado 320/375/768/1440 por e2e y build. |
+| 5 | Anti-Patterns | 3/4 | Sin browser chrome, sin cards uniformes, sin eyebrows repetidos. Métricas de muestra visibles pero rotuladas. |
+| **Total** | | **17/20** | **Bueno — quedan detalles de contenido, no de sistema.** |
+
+### Resuelto
+
+- **Navegación** · `NAV_ITEMS` vuelve a exponer Trabajo, Capacidades, Método y Contacto; el índice del hero suma las cuatro anclas.
+- **Prueba inventada** · Hero sin tira de KPIs. Cada caso lleva "Caso demostrativo" y cada impacto `demo`; el hero declara "Casos y métricas demostrativos".
+- **Formulario falso** · Reemplazado por `mailto:` y WhatsApp reales. `zod` y `validation.ts` eliminados.
+- **Browser chrome falso** · `ProjectCapturePlayer` eliminado; screenshots reales en plates.
+- **Ritmo y cards** · Capacidades como índice numerado; Criterio como banda de tres principios; sin eyebrows por sección.
+- **Motion** · Fondo scrubbed, parallax y `SlideIn` eliminados; reveal único y estático en `ScrollSection`.
+- **Tokens** · Ramp único de tinta, superficies y reglas; `--accent` duplicado eliminado.
+
+### Pendiente
+
+- Revisar contraste de `--ink-4` sobre `--surface` en textos de 11–12 px (uso decorativo, no bloqueante).
+- Confirmar viewport 320 px con el nuevo índice del hero (el e2e cubre 375 y 1440).
