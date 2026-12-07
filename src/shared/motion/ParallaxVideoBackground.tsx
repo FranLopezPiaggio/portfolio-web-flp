@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { motion, useScroll, useTransform } from 'motion/react';
+import { useReducedMotion } from '@/shared/motion/useReducedMotion';
 
 const VIDEO_SRC = '/dune-bw-bg.mp4';
 const POSTER_SRC = '/dune-bw-bg-poster.webp';
@@ -11,11 +12,15 @@ export function ParallaxVideoBackground() {
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
-  const autoplay = !shouldReduceMotion;
+  const autoplay = shouldReduceMotion === false;
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || shouldReduceMotion) return;
+    if (!video) return;
+    if (shouldReduceMotion !== false) {
+      if (shouldReduceMotion === true) video.pause();
+      return;
+    }
 
     video.muted = true;
 

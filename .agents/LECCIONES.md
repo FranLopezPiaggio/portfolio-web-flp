@@ -135,3 +135,13 @@
 - Fondo fijo detrás del contenido: `z-0` en la capa y `z-10` en `main`/`footer`; nunca `-z-10` mientras `body` tenga background opaco.
 - Re-encode de fondos: `-an`, `+faststart`, `noise=alls=3:allf=t+u` para evitar banding en degradados oscuros, y poster webp del primer frame.
 - ffmpeg de este entorno no tiene `libwebp`: exportar PNG y convertir con `sharp` (está en node_modules).
+
+## 2026-12-06 · website refinement etapa 1 · error
+
+**Qué pasó:** Un escenario E2E nuevo comprobó que el video conservaba `autoplay` y `preload="auto"` con `prefers-reduced-motion: reduce`. La versión instalada de Motion inicializa `useReducedMotion` con `useState(prefersReducedMotion.current)` y no vuelve a renderizar al cambiar la media query; tras SSR el valor queda en `null` y `!shouldReduceMotion` habilita la reproducción.
+
+**Por qué:** La documentación describe una suscripción activa, pero el código instalado conserva una instantánea. Además, desactivar `autoplay` después de reproducir no pausa el video por sí solo.
+
+**Regla nueva:**
+- Resolver la preferencia con la suscripción nativa compartida de `src/shared/motion/useReducedMotion.ts`; habilitar autoplay solo cuando el valor sea exactamente `false` y pausar explícitamente al cambiar a `true`.
+- Verificar la implementación de la versión instalada y mantener E2E para `reduce` y `no-preference`; no confiar solo en el contrato documentado del hook.

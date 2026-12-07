@@ -1,7 +1,8 @@
 'use client';
 
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import { ArrowRight, ArrowDown } from 'lucide-react';
+import { useReducedMotion } from '@/shared/motion/useReducedMotion';
 import { NAV_ITEMS } from '@/modules/navigation/data/navItems';
 import type { SectionId } from '@/shared/types/section';
 
@@ -22,6 +23,7 @@ export function Hero({ onNavigate }: HeroProps) {
     >
       <div className="mx-auto w-full max-w-[1200px] px-6 lg:px-8">
         <motion.div
+          data-hero-reveal="true"
           {...reveal}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-4xl"
@@ -69,7 +71,7 @@ export function Hero({ onNavigate }: HeroProps) {
 
         <nav
           aria-label="Índice de secciones"
-          className="mt-12 grid grid-cols-2 gap-x-8 border-t border-rule sm:grid-cols-4"
+          className="mt-12 grid grid-cols-2 gap-x-8 border-t border-rule sm:grid-cols-3 lg:grid-cols-5"
         >
           {NAV_ITEMS.map((item, index) => (
             <button

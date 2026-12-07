@@ -14,6 +14,15 @@ When('hago clic en el botón {string} del navbar', async ({ page }, label: strin
   await page.locator('header').getByRole('button', { name: label, exact: true }).first().click();
 });
 
+Then(
+  'la sección {string} presenta los temas {string} y {string}',
+  async ({ page }, id: string, firstTopic: string, secondTopic: string) => {
+    const section = page.locator(`#${id}`);
+    await expect(section.getByRole('heading', { name: firstTopic, exact: true })).toBeVisible();
+    await expect(section.getByRole('heading', { name: secondTopic, exact: true })).toBeVisible();
+  }
+);
+
 When('hago clic en el botón {string} del hero', async ({ page }, label: string) => {
   await page.locator('#inicio').getByRole('button', { name: label }).click();
 });
@@ -32,6 +41,10 @@ Given('un viewport móvil', async ({ page }) => {
 
 Given('un viewport desktop', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
+});
+
+Given('un viewport de {int} por {int}', async ({ page }, width: number, height: number) => {
+  await page.setViewportSize({ width, height });
 });
 
 Then('la página no tiene scroll horizontal', async ({ page }) => {

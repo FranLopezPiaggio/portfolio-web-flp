@@ -1,4 +1,4 @@
-export type ProjectCategory = 'Todos' | 'Fintech' | 'Logística' | 'Comercio B2B';
+export type ProjectCategory = 'Todos' | 'Fintech' | 'Logística' | 'Comercio B2B' | 'Salud';
 
 export interface ProjectItem {
   id: string;
@@ -64,5 +64,21 @@ export const PROJECTS: ProjectItem[] = [
       'Evitó caídas en cierres de mes y ventas sin stock, sosteniendo picos de 900 pedidos por minuto.',
     impactMetric: '900 pedidos/min sostenidos',
     stackSummary: 'Next.js · Go · PostgreSQL · Kubernetes',
+  },
+  {
+    id: 'altia-health-core',
+    title: 'Altia Health Core',
+    client: 'Red Altia Salud',
+    category: 'Salud',
+    year: '2026',
+    image: '/images/project_healthtech_core_1795820511404.jpg',
+    summary:
+      'Plataforma de coordinación asistencial que unifica admisión, historial clínico y turnos para una red de centros de salud.',
+    keyFunctionality:
+      'Historia clínica unificada, gestión de turnos y trazabilidad de autorizaciones entre sedes.',
+    solvedProblem:
+      'Reemplazó registros aislados por sede y tareas administrativas duplicadas, reduciendo el tiempo de admisión y los errores de identificación de pacientes.',
+    impactMetric: '-42% tiempo de admisión',
+    stackSummary: 'Next.js · TypeScript · Go · PostgreSQL · AWS',
   },
 ];

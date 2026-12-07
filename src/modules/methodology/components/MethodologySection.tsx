@@ -1,8 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
+import { useReducedMotion } from '@/shared/motion/useReducedMotion';
 import { METHODOLOGY_STEPS } from '@/modules/methodology/data/steps';
+import { WorkFormatFaq } from '@/modules/methodology/components/WorkFormatFaq';
 import { ScrollSection } from '@/shared/ui';
 
 export function MethodologySection() {
@@ -148,6 +150,8 @@ export function MethodologySection() {
           </div>
         </div>
       </div>
+
+      <WorkFormatFaq />
     </ScrollSection>
   );
 }

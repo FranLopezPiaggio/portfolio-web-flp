@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback } from 'react';
-import { useReducedMotion } from 'motion/react';
+import { useReducedMotion } from '@/shared/motion/useReducedMotion';
 import type { SectionId } from '@/shared/types/section';
 
 export function useSectionNavigation() {
