@@ -22,7 +22,7 @@ export const PROJECTS: ProjectItem[] = [
     client: 'Grupo Meridian',
     category: 'Fintech',
     year: '2026',
-    image: '/images/project_fintech_ledger_1795820509579.jpg',
+    image: '/images/project_fintech_ledger_1795820509579.webp',
     summary:
       'Plataforma de tesorería y liquidación interbancaria en tiempo real para pagos multimoneda.',
     keyFunctionality:
@@ -38,7 +38,7 @@ export const PROJECTS: ProjectItem[] = [
     client: 'VíaNorte Carga',
     category: 'Logística',
     year: '2025',
-    image: '/images/project_logistics_network_1795820511514.jpg',
+    image: '/images/project_logistics_network_1795820511514.webp',
     summary:
       'Sistema de ruteo dinámico y seguimiento para coordinar más de 1.400 vehículos regionales.',
     keyFunctionality:
@@ -54,7 +54,7 @@ export const PROJECTS: ProjectItem[] = [
     client: 'Distribuidora Austral',
     category: 'Comercio B2B',
     year: '2026',
-    image: '/images/project_b2b_commerce_1795820512040.jpg',
+    image: '/images/project_b2b_commerce_1795820512040.webp',
     imageCropClass: 'scale-[1.04]',
     summary:
       'Portal mayorista con inventario sincronizado en tres centros logísticos para 3.200 comercios.',
@@ -71,7 +71,7 @@ export const PROJECTS: ProjectItem[] = [
     client: 'Red Altia Salud',
     category: 'Salud',
     year: '2026',
-    image: '/images/project_healthtech_core_1795820511404.jpg',
+    image: '/images/project_healthtech_core_1795820511404.webp',
     summary:
       'Plataforma de coordinación asistencial que unifica admisión, historial clínico y turnos para una red de centros de salud.',
     keyFunctionality:
