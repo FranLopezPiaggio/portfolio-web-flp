@@ -61,6 +61,14 @@ export function Footer({ onNavigate, homeHref = '' }: FooterProps) {
                   Blog
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/ai-integrations"
+                  className="inline-flex min-h-[40px] items-center text-sm text-ink-3 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                >
+                  Integraciones AI
+                </Link>
+              </li>
             </ul>
           </nav>
         </div>

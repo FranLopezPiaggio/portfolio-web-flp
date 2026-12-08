@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { CAPABILITIES } from '@/modules/services/data/capabilities';
 import { ScrollSection } from '@/shared/ui';
 
@@ -33,6 +35,16 @@ export function ServicesSection() {
           </li>
         ))}
       </ol>
+
+      <div className="mt-10 flex justify-end">
+        <Link
+          href="/ai-integrations"
+          className="inline-flex min-h-[44px] items-center gap-2 border-b border-rule-strong text-sm font-medium text-ink-2 transition-colors hover:border-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        >
+          Integraciones AI
+          <ArrowUpRight className="h-4 w-4" />
+        </Link>
+      </div>
     </ScrollSection>
   );
 }
