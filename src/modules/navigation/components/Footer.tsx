@@ -5,9 +5,10 @@ import type { SectionId } from "@/shared/types/section";
 
 interface FooterProps {
   onNavigate: (sectionId: SectionId) => void;
+  homeHref?: string;
 }
 
-export function Footer({ onNavigate }: FooterProps) {
+export function Footer({ onNavigate, homeHref = '' }: FooterProps) {
   return (
     <footer className="border-t border-rule">
       <div className="mx-auto max-w-[1200px] px-6 py-20 lg:px-8 lg:py-24">
@@ -32,7 +33,7 @@ export function Footer({ onNavigate }: FooterProps) {
               {NAV_ITEMS.map((item) => (
                 <li key={item.id}>
                   <a
-                    href={`#${item.id}`}
+                    href={`${homeHref}#${item.id}`}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(item.id);
@@ -43,6 +44,14 @@ export function Footer({ onNavigate }: FooterProps) {
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href="/portfolio"
+                  className="inline-flex min-h-[40px] items-center text-sm text-ink-3 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                >
+                  Portfolio
+                </a>
+              </li>
             </ul>
           </nav>
         </div>

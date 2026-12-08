@@ -13,11 +13,12 @@ import { NAV_ITEMS } from "@/modules/navigation/data/navItems";
 import type { SectionId } from "@/shared/types/section";
 
 interface NavbarProps {
-  activeSection: SectionId;
+  activeSection?: SectionId;
   onNavigate: (sectionId: SectionId) => void;
+  homeHref?: string;
 }
 
-export function Navbar({ activeSection, onNavigate }: NavbarProps) {
+export function Navbar({ activeSection, onNavigate, homeHref = '' }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { scrollY, scrollYProgress } = useScroll();
@@ -38,6 +39,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
   };
 
   const navLinks = NAV_ITEMS.filter((item) => item.id !== 'contacto');
+  const sectionHref = (sectionId: SectionId) => `${homeHref}#${sectionId}`;
 
   return (
     <header
@@ -51,7 +53,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-8 px-6 lg:px-8">
         {/* Zone 1: Single-line brand wordmark */}
         <a
-          href="#inicio"
+          href={sectionHref('inicio')}
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick("inicio");
@@ -71,7 +73,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
             return (
               <a
                 key={item.id}
-                href={`#${item.id}`}
+                href={sectionHref(item.id)}
                 onClick={(e) => {
                   e.preventDefault();
                   handleLinkClick(item.id);
@@ -142,7 +144,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
                 return (
                   <a
                     key={item.id}
-                    href={`#${item.id}`}
+                    href={sectionHref(item.id)}
                     onClick={(e) => {
                       e.preventDefault();
                       handleLinkClick(item.id);

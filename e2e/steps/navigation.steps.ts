@@ -10,6 +10,13 @@ When('hago clic en el enlace {string} de la navegación principal', async ({ pag
     .click();
 });
 
+When(
+  'hago clic en el enlace {string} de la sección {string}',
+  async ({ page }, label: string, id: string) => {
+    await page.locator(`#${id}`).getByRole('link', { name: label, exact: true }).click();
+  }
+);
+
 When('hago clic en el botón {string} del navbar', async ({ page }, label: string) => {
   await page.locator('header').getByRole('button', { name: label, exact: true }).first().click();
 });

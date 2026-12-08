@@ -14,6 +14,10 @@ Característica: Navegación por secciones
   Escenario: Presentar Visión y Misión en Nosotros
     Entonces la sección "nosotros" presenta los temas "Visión" y "Misión"
 
+  Escenario: Abrir el portfolio desde Trabajo
+    Cuando hago clic en el enlace "Ver todo el trabajo" de la sección "proyectos"
+    Entonces veo el título "Sistemas construidos para operar y escalar"
+
   Escenario: Navegar a Contacto desde el hero
     Cuando hago clic en el botón "Agendar reunión" del hero
     Entonces la sección "contacto" está en el viewport
