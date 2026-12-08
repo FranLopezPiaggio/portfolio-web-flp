@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { NAV_ITEMS } from "@/modules/navigation/data/navItems";
 import type { SectionId } from "@/shared/types/section";
 
@@ -45,12 +46,20 @@ export function Footer({ onNavigate, homeHref = '' }: FooterProps) {
                 </li>
               ))}
               <li>
-                <a
+                <Link
                   href="/portfolio"
                   className="inline-flex min-h-[40px] items-center text-sm text-ink-3 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                 >
                   Portfolio
-                </a>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/blog"
+                  className="inline-flex min-h-[40px] items-center text-sm text-ink-3 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                >
+                  Blog
+                </Link>
               </li>
             </ul>
           </nav>

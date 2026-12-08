@@ -10,6 +10,13 @@ When('hago clic en el enlace {string} de la navegación principal', async ({ pag
     .click();
 });
 
+When('hago clic en el enlace {string} del pie de página', async ({ page }, label: string) => {
+  await page
+    .getByRole('navigation', { name: 'Navegación de pie de página' })
+    .getByRole('link', { name: label, exact: true })
+    .click();
+});
+
 When(
   'hago clic en el enlace {string} de la sección {string}',
   async ({ page }, label: string, id: string) => {

@@ -18,6 +18,10 @@ Característica: Navegación por secciones
     Cuando hago clic en el enlace "Ver todo el trabajo" de la sección "proyectos"
     Entonces veo el título "Sistemas construidos para operar y escalar"
 
+  Escenario: Abrir el blog desde el pie de página
+    Cuando hago clic en el enlace "Blog" del pie de página
+    Entonces veo el título "Notas de ingeniería"
+
   Escenario: Navegar a Contacto desde el hero
     Cuando hago clic en el botón "Agendar reunión" del hero
     Entonces la sección "contacto" está en el viewport
