@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { useReducedMotion } from '@/shared/motion/useReducedMotion';
 
 const VIDEO_SRC = '/dune-bw-bg.mp4';
-const POSTER_SRC = '/dune-bw-bg-poster.webp';
+const POSTER_SRC = '/images/dune-bw-bg-poster.webp';
 
 export function ParallaxVideoBackground() {
   const videoRef = useRef<HTMLVideoElement>(null);
