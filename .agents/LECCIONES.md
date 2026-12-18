@@ -145,3 +145,27 @@
 **Regla nueva:**
 - Resolver la preferencia con la suscripción nativa compartida de `src/shared/motion/useReducedMotion.ts`; habilitar autoplay solo cuando el valor sea exactamente `false` y pausar explícitamente al cambiar a `true`.
 - Verificar la implementación de la versión instalada y mantener E2E para `reduce` y `no-preference`; no confiar solo en el contrato documentado del hook.
+
+## ACtualizacion 18 Dic
+
+## Animación & Scroll
+- **No duplicar motores de scroll:** si `framer-motion` maneja el parallax y el `layoutId` del modal, no inicializar `ScrollTrigger` sobre los mismos elementos.
+- **Sticky vs Hidden:** `overflow-hidden` en un ancestro rompe `position: sticky`. Para prevenir scroll horizontal en secciones con parallax, usar `overflow-x-clip`.
+
+## UX de Proyectos
+- **Nunca disparar modales en hover:** rompe el flujo de lectura, genera flickering y no existe en mobile. Hover = micro-feedback visual; Click = modal/página de venta.
+- **Separación de audiencias:** el modal de la landing vende (problema + tipo + solución + CTA). Los detalles de stack, tradeoffs y arquitectura van en páginas tipo blog.
+
+## Performance en Next.js
+- **CLS cero:** toda card del grid debe declarar `aspect-[16/10]` o `aspect-[4/3]` antes de que cargue la imagen.
+- **Modal limpio:** siempre restaurar `document.body.style.overflow` en el cleanup de `useEffect` al cerrar o desmontar el modal.
+
+## 2026-12-18 · Grid real + modal de venta · lección
+
+**Qué pasó:** El modal de proyecto (`fixed inset-0 z-[100]`) abría bien, pero un click en el backdrop no cerraba y `elementFromPoint(4,4)` devolvía el navbar. El overlay vivía dentro de `main` (`relative z-10`), así que su `z-[100]` solo valía dentro del stacking context de `main` y el navbar (`z-50`, hermano de `main`) pintaba encima.
+
+**Por qué:** Un `z-index` alto no atraviesa stacking contexts de ancestros: solo ordena hermanos dentro del mismo contexto.
+
+**Regla nueva:**
+- Overlays de viewport completo (`fixed inset-0`) se montan con `createPortal(..., document.body)`; confiar en `z-*` solo dentro de un mismo stacking context.
+- Al capturar screenshots de un sitio en `next dev`, remover el indicador (`nextjs-portal`) vía JS antes del screenshot para no ensuciar el asset.

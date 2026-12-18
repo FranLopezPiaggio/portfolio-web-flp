@@ -18,6 +18,10 @@ public/gemini_generated_video_9aa1cdaf.mp4
 .dev.vars*
 !.dev.vars.example
 
+.agents/
+/.agents/
+/.agents/*
+
 .hallmark/
 /.hallmark/
 /.hallmark/*
