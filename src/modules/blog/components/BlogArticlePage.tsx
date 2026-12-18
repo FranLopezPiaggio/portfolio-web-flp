@@ -55,14 +55,10 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
       </header>
 
       <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
-        <div className="max-w-[720px] py-16 text-[17px] leading-[1.75] text-ink-2">
-          {article.blocks.map((block, index) => (
-            <ArticleBlockContent
-              key={block.type === 'heading' ? block.id : String(index)}
-              block={block}
-            />
-          ))}
-        </div>
+        <div
+          className="article-body max-w-[720px] py-16 text-[17px] leading-[1.75] text-ink-2 [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4 [&_blockquote]:mt-8 [&_blockquote]:border-l [&_blockquote]:border-rule-strong [&_blockquote]:pl-5 [&_blockquote]:text-ink-3 [&_code]:font-mono [&_code]:text-sm [&_h2]:mt-14 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:text-ink sm:[&_h2]:text-3xl [&_h3]:mt-10 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-ink [&_li]:mt-2 [&_li]:marker:text-accent [&_ol]:mt-8 [&_ol]:list-decimal [&_ol]:space-y-3 [&_ol]:pl-5 [&_p]:mt-7 [&_p:first-child]:mt-0 [&_ul]:mt-8 [&_ul]:list-disc [&_ul]:space-y-3 [&_ul]:pl-5 [&_strong]:text-ink"
+          dangerouslySetInnerHTML={{ __html: article.html }}
+        />
 
         <div className="max-w-[720px] border-t border-rule pt-10">
           <h2 className="text-2xl font-semibold tracking-tight text-ink">
@@ -83,33 +79,4 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
       </div>
     </article>
   );
-}
-
-function ArticleBlockContent({
-  block,
-}: {
-  block: BlogArticle['blocks'][number];
-}) {
-  if (block.type === 'heading') {
-    return (
-      <h2
-        id={block.id}
-        className="mt-14 text-2xl font-semibold tracking-tight text-ink sm:text-3xl"
-      >
-        {block.text}
-      </h2>
-    );
-  }
-
-  if (block.type === 'list') {
-    return (
-      <ul className="mt-8 list-disc space-y-3 pl-5 marker:text-accent">
-        {block.items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-    );
-  }
-
-  return <p className="mt-7">{block.text}</p>;
 }
