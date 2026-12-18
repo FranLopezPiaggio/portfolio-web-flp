@@ -1,5 +1,10 @@
-export { ProjectBrowser } from './components/ProjectBrowser';
+export { ProjectCard } from './components/ProjectCard';
+export { ProjectModal } from './components/ProjectModal';
+export { ProjectsGrid } from './components/ProjectsGrid';
 export { ProjectsSection } from './components/ProjectsSection';
-export { ProjectDialog } from './components/ProjectDialog';
-export { PROJECTS } from './data/projects';
-export type { ProjectCategory, ProjectItem } from './data/projects';
+export { FEATURED_PROJECTS } from './data/featuredProjects';
+export type {
+  FeaturedProject,
+  ProjectScreenshot,
+  ScreenshotDevice,
+} from './data/featuredProjects';

@@ -8,10 +8,10 @@ import { AppShell } from '@/modules/shell';
 export default function Home() {
   return (
     <AppShell>
+      <AboutSection />
       <ProjectsSection />
       <ServicesSection />
       <MethodologySection />
-      <AboutSection />
       <ContactSection />
     </AppShell>
   );

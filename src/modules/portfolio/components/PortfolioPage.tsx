@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { MAILTO_HREF } from '@/modules/contact/data/channels';
-import { ProjectBrowser } from '@/modules/projects';
+import { ProjectsGrid } from '@/modules/projects';
 
 export function PortfolioPage() {
   return (
@@ -9,20 +9,20 @@ export function PortfolioPage() {
         <header className="grid gap-10 border-b border-rule pb-14 pt-16 sm:pt-24 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <p className="font-mono text-[11px] tracking-[0.14em] text-ink-4">
-              Portfolio · Casos demostrativos
+              Portfolio · Casos reales
             </p>
             <h1 className="mt-5 max-w-4xl text-[clamp(2.8rem,6vw,5rem)] leading-[0.98] font-semibold tracking-[-0.035em] text-ink">
               Sistemas construidos para operar y escalar
             </h1>
           </div>
           <p className="max-w-md text-base leading-relaxed text-ink-3 lg:col-span-4 lg:justify-self-end">
-            Cuatro casos representativos de plataformas, integraciones y productos diseñados para
-            resolver restricciones reales de operación.
+            Cuatro casos de plataformas, e-commerce y presencia digital diseñados para resolver
+            problemas concretos de operación.
           </p>
         </header>
 
-        <div className="mt-12">
-          <ProjectBrowser id="proyectos" />
+        <div id="proyectos" className="mt-12 scroll-mt-20">
+          <ProjectsGrid />
         </div>
 
         <div className="mt-24 grid gap-8 border-t border-rule pt-12 lg:grid-cols-12 lg:items-end">

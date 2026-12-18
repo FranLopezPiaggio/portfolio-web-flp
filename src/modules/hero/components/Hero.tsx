@@ -66,7 +66,9 @@ export function Hero({ onNavigate }: HeroProps) {
           <p className="font-mono text-[11px] tracking-[0.12em] text-ink-4">
             TypeScript · Go · PostgreSQL · AWS / GCP · Remoto
           </p>
-          <p className="font-mono text-[11px] text-ink-4">Casos y métricas demostrativos</p>
+          <p className="font-mono text-[11px] text-ink-4">
+            Casos reales · E-commerce, producto y presencia digital
+          </p>
         </div>
 
         <nav

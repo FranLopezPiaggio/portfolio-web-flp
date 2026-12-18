@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { CAPABILITIES } from '@/modules/services/data/capabilities';
+import { ParallaxFrame } from '@/shared/motion';
 import { ScrollSection } from '@/shared/ui';
 
 export function ServicesSection() {
@@ -18,7 +19,8 @@ export function ServicesSection() {
         </p>
       </div>
 
-      <ol className="mt-16 border-t border-rule">
+      <ParallaxFrame distance={10}>
+        <ol className="mt-16 border-t border-rule">
         {CAPABILITIES.map((cap) => (
           <li key={cap.number}>
             <div className="group grid gap-3 border-b border-rule py-8 transition-colors hover:bg-white/[0.02] sm:gap-4 lg:grid-cols-12 lg:items-baseline lg:py-9">
@@ -34,7 +36,8 @@ export function ServicesSection() {
             </div>
           </li>
         ))}
-      </ol>
+        </ol>
+      </ParallaxFrame>
 
       <div className="mt-10 flex justify-end">
         <Link

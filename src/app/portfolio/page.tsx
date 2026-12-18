@@ -5,7 +5,7 @@ import { SecondaryPageShell } from '@/modules/shell/components/SecondaryPageShel
 export const metadata: Metadata = {
   title: 'Portfolio — flp-dev',
   description:
-    'Casos demostrativos de plataformas, integraciones y productos de software a medida construidos por flp-dev.',
+    'Casos reales de plataformas, e-commerce y presencia digital construidos por flp-dev.',
 };
 
 export default function Portfolio() {

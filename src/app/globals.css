@@ -62,11 +62,6 @@ body {
   letter-spacing: 0.005em;
 }
 
-.project-dialog::backdrop {
-  background-color: rgb(0 0 0 / 0.8);
-  backdrop-filter: blur(4px);
-}
-
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   text-wrap: balance;
