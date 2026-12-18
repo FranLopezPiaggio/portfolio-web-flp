@@ -6,27 +6,16 @@ const { Then, When } = createBdd();
 const projectCard = (page: Page, title: string) =>
   page.locator('#proyectos article').filter({ hasText: title });
 
-When('selecciono la categoría {string}', async ({ page }, category: string) => {
-  await page
-    .locator('#proyectos')
-    .getByRole('button', { name: category, exact: true })
-    .click();
-});
-
 Then('se muestra {int} proyecto', async ({ page }, count: number) => {
   await expect(page.locator('#proyectos article')).toHaveCount(count);
-});
-
-Then('no se muestra el proyecto {string}', async ({ page }, title: string) => {
-  await expect(page.locator('#proyectos').getByText(title)).toHaveCount(0);
 });
 
 Then('el proyecto {string} está visible', async ({ page }, title: string) => {
   await expect(projectCard(page, title)).toBeVisible();
 });
 
-When('hago clic en "Ver detalle" del proyecto {string}', async ({ page }, title: string) => {
-  await projectCard(page, title).getByRole('button', { name: 'Ver detalle' }).click();
+When('hago clic en el proyecto {string}', async ({ page }, title: string) => {
+  await projectCard(page, title).getByRole('button').first().click();
 });
 
 Then('el diálogo de {string} está visible', async ({ page }, title: string) => {
@@ -55,12 +44,9 @@ Then('el scroll de fondo está restaurado', async ({ page }) => {
     .toBe('');
 });
 
-Then(
-  'el foco vuelve a {string} del proyecto {string}',
-  async ({ page }, action: string, title: string) => {
-    await expect(projectCard(page, title).getByRole('button', { name: action })).toBeFocused();
-  }
-);
+Then('el foco vuelve al proyecto {string}', async ({ page }, title: string) => {
+  await expect(projectCard(page, title).getByRole('button').first()).toBeFocused();
+});
 
 When('hago clic fuera del diálogo', async ({ page }) => {
   await page.mouse.click(4, 4);

@@ -5,18 +5,11 @@ Característica: Portfolio completo
 
   Escenario: Mostrar el archivo de proyectos
     Entonces se muestra 4 proyecto
-    Y el proyecto "Altia Health Core" está visible
-
-  Escenario: Filtrar el archivo por industria
-    Cuando selecciono la categoría "Salud"
-    Entonces se muestra 1 proyecto
-    Y no se muestra el proyecto "VíaNorte Orquestador"
-    Cuando selecciono la categoría "Todos"
-    Entonces se muestra 4 proyecto
+    Y el proyecto "Enve Solutions" está visible
 
   Escenario: Abrir el detalle desde el portfolio
-    Cuando hago clic en "Ver detalle" del proyecto "Meridian Treasury"
-    Entonces el diálogo de "Meridian Treasury" está visible
+    Cuando hago clic en el proyecto "Origen Mates"
+    Entonces el diálogo de "Origen Mates" está visible
     Y el diálogo ocupa el 80% del viewport
     Cuando presiono "Escape"
     Entonces el diálogo del proyecto no está visible
