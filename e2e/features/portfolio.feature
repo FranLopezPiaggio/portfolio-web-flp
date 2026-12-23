@@ -14,9 +14,9 @@ Característica: Portfolio completo
     Cuando presiono "Escape"
     Entonces el diálogo del proyecto no está visible
 
-  Escenario: Volver a una sección desde la navegación del portfolio
-    Cuando hago clic en el enlace "Trabajo" de la navegación principal
-    Entonces la sección "proyectos" está en el viewport
+  Escenario: Volver al diagnóstico desde la navegación del portfolio
+    Cuando hago clic en el enlace "Diagnóstico" de la navegación principal
+    Entonces la sección "diagnostico" está en el viewport
 
   Escenario: Cerrar el portfolio con una conversación
     Entonces hay un enlace "Conversemos" a "mailto:hola@flp-dev.dev"

@@ -1,60 +1,48 @@
 # language: es
-Característica: Proyectos destacados
+Característica: Flujo interactivo de diagnóstico
   Antecedentes:
     Dado estoy en la página principal
 
-  Escenario: Mostrar los cuatro proyectos reales
-    Entonces se muestra 4 proyecto
-    Y el proyecto "Enve Solutions" está visible
-    Y el proyecto "Origen Mates" está visible
-    Y el proyecto "Troyanas" está visible
-    Y el proyecto "AM Performance" está visible
+  Escenario: Arrancar con la rama vender y casos visibles
+    Entonces el diagnóstico muestra "E-commerce y catálogos pensados para cerrar."
+    Y el proyecto del diagnóstico "Origen Mates" está visible
 
-  Escenario: Abrir y cerrar el detalle de un proyecto
-    Cuando hago clic en el proyecto "Origen Mates"
-    Entonces el diálogo de "Origen Mates" está visible
-    Y el scroll de fondo está bloqueado
+  Escenario: Cambiar de rama y actualizar el contexto de WhatsApp
+    Cuando elijo la rama "Necesito ordenarme"
+    Entonces el diagnóstico muestra "Sistemas a medida y automatizaciones."
+    Y el caso "Panel de turnos y clientes" tiene la etiqueta "Prototipo funcional"
+    Y el enlace de WhatsApp incluye "Necesito ordenarme > Llevo turnos, pedidos o stock en planillas y chats"
+
+  Escenario: Abrir y cerrar el detalle comercial de un caso
+    Cuando abro el caso "Origen Mates"
+    Entonces el diálogo del caso muestra "El problema"
+    Y el diálogo del caso muestra "Qué construimos"
+    Y el diálogo del caso muestra "Impacto / Qué cambió"
     Cuando presiono "Escape"
-    Entonces el diálogo del proyecto no está visible
-    Y el scroll de fondo está restaurado
-    Y el foco vuelve al proyecto "Origen Mates"
+    Entonces el diálogo del caso no está visible
 
-  Escenario: Contener el foco dentro del detalle
-    Cuando hago clic en el proyecto "Enve Solutions"
-    Entonces el diálogo de "Enve Solutions" está visible
-    Y el diálogo terminó su entrada
-    Y el botón para cerrar el detalle tiene el foco
-    Cuando el foco queda fuera del diálogo
-    Y presiono "Tab"
-    Entonces el botón para cerrar el detalle tiene el foco
-    Cuando el foco queda fuera del diálogo
-    Y presiono "Shift+Tab"
-    Entonces el botón para cerrar el detalle tiene el foco
+  Escenario: Ver todos los casos desde el diagnóstico
+    Cuando hago clic en el enlace "Ver todos los casos" de la sección "diagnostico"
+    Entonces veo el título "Sistemas construidos para operar y escalar"
 
-  Escenario: Cerrar el detalle con un clic exterior
-    Cuando hago clic en el proyecto "Troyanas"
-    Entonces el diálogo de "Troyanas" está visible
-    Cuando hago clic fuera del diálogo
-    Entonces el diálogo del proyecto no está visible
+  Escenario: Abrir la consulta libre desde la salida mixta
+    Cuando hago clic en el botón "Es otra cosa / Tengo un mix" de la sección "diagnostico"
+    Entonces el diálogo del caso muestra "Pedir presupuesto / Enviar consulta"
+    Cuando presiono "Escape"
+    Entonces el diálogo del caso no está visible
 
-  Escenario: Dimensionar el detalle al 80% del viewport en desktop
-    Dado un viewport desktop
-    Cuando hago clic en el proyecto "AM Performance"
-    Entonces el diálogo de "AM Performance" está visible
-    Y el diálogo ocupa el 80% del viewport
+  Escenario: Validar y confirmar la muestra conceptual
+    Cuando envío la muestra con "@mitienda" y "whatsapp 1111"
+    Entonces veo la confirmación de muestra
 
-  Escenario: Usar el detalle de proyecto en móvil
+  Escenario: Cambiar el diagnóstico de idioma
+    Cuando selecciono el idioma "EN"
+    Entonces el diagnóstico muestra "What do you need to solve today?"
+    Cuando selecciono el idioma "PT"
+    Entonces el diagnóstico muestra "O que você precisa resolver hoje?"
+    Cuando selecciono el idioma "ES"
+    Entonces el diagnóstico muestra "¿Qué necesitás resolver hoy?"
+
+  Escenario: Mantener el diagnóstico dentro del viewport en móvil
     Dado un viewport móvil
-    Cuando hago clic en el proyecto "Origen Mates"
-    Entonces el diálogo de "Origen Mates" está visible
-    Y la página no tiene scroll horizontal
-
-  Escenario: Mantener el detalle dentro de los viewports de refinamiento
-    Dado un viewport de 320 por 740
-    Cuando hago clic en el proyecto "Origen Mates"
-    Entonces el diálogo de "Origen Mates" está visible
-    Y el diálogo no desborda el viewport
-    Dado un viewport de 768 por 1024
-    Entonces el diálogo no desborda el viewport
-    Dado un viewport de 1024 por 768
-    Entonces el diálogo no desborda el viewport
+    Entonces la página no tiene scroll horizontal

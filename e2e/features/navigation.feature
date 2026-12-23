@@ -3,42 +3,41 @@ Característica: Navegación por secciones
   Antecedentes:
     Dado estoy en la página principal
 
-  Escenario: Navegar a Capacidades desde el menú principal
-    Cuando hago clic en el enlace "Capacidades" de la navegación principal
-    Entonces la sección "servicios" está en el viewport
+  Escenario: Presentar el Hero con el copy comercial
+    Entonces el Hero muestra "Tu negocio ya sabe vender."
+    Y el Hero muestra "Hagamos que tu web, tus sistemas y tus canales lo acompañen."
+    Y el botón "Decime qué necesitás" del hero está visible
 
-  Escenario: Navegar a Nosotros desde el menú principal
-    Cuando hago clic en el enlace "Nosotros" de la navegación principal
-    Entonces la sección "nosotros" está en el viewport
+  Escenario: Cambiar el idioma del Hero y la navegación
+    Cuando selecciono el idioma "EN"
+    Entonces el Hero muestra "Your business already knows how to sell."
+    Y la navegación principal muestra el enlace "About me"
+    Cuando selecciono el idioma "PT"
+    Entonces el Hero muestra "Seu negócio já sabe vender."
+    Y la navegación principal muestra el enlace "Quem sou"
+    Cuando selecciono el idioma "ES"
+    Entonces el Hero muestra "Tu negocio ya sabe vender."
+    Y la navegación principal muestra el enlace "Diagnóstico"
+
+  Escenario: Navegar al diagnóstico desde el Hero
+    Cuando hago clic en el botón "Decime qué necesitás" del hero
+    Entonces la sección "diagnostico" está en el viewport
+
+  Escenario: Navegar a la muestra desde el Hero
+    Cuando hago clic en el botón "Ver muestra con mi IG / Web" del hero
+    Entonces la sección "muestra-ig" está en el viewport
+
+  Escenario: Mantener el selector de idioma visible en móvil
+    Dado un viewport móvil
+    Entonces el selector de idioma está visible
+    Y la página no tiene scroll horizontal
 
   Escenario: Presentar Visión y Misión en Nosotros
     Entonces la sección "nosotros" presenta los temas "Visión" y "Misión"
 
-  Escenario: Abrir el portfolio desde Trabajo
-    Cuando hago clic en el enlace "Ver todo el trabajo" de la sección "proyectos"
-    Entonces veo el título "Sistemas construidos para operar y escalar"
-
   Escenario: Abrir el blog desde el pie de página
     Cuando hago clic en el enlace "Blog" del pie de página
     Entonces veo el título "Notas de ingeniería"
-
-  Escenario: Navegar a Contacto desde el hero
-    Cuando hago clic en el botón "Agendar reunión" del hero
-    Entonces la sección "contacto" está en el viewport
-
-  Escenario: Navegar con el índice del hero
-    Cuando hago clic en el índice "Trabajo" del hero
-    Entonces la sección "proyectos" está en el viewport
-
-  Escenario: Navegar desde el menú móvil
-    Dado un viewport móvil
-    Cuando abro el menú móvil
-    Y hago clic en el enlace "Capacidades" de la navegación móvil
-    Entonces la sección "servicios" está en el viewport
-
-  Escenario: Navegar a Contacto con el botón Hablemos
-    Cuando hago clic en el botón "Hablemos" del navbar
-    Entonces la sección "contacto" está en el viewport
 
   Escenario: Sin scroll horizontal en móvil y desktop
     Dado un viewport móvil

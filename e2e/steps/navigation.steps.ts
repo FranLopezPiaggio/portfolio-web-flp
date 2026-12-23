@@ -24,8 +24,30 @@ When(
   }
 );
 
-When('hago clic en el botón {string} del navbar', async ({ page }, label: string) => {
-  await page.locator('header').getByRole('button', { name: label, exact: true }).first().click();
+When('selecciono el idioma {string}', async ({ page }, code: string) => {
+  await page
+    .getByRole('group', { name: /Idioma|Language/i })
+    .getByRole('button', { name: code.toUpperCase(), exact: true })
+    .click();
+});
+
+Then('el selector de idioma está visible', async ({ page }) => {
+  const group = page.getByRole('group', { name: /Idioma|Language/i });
+  for (const code of ['ES', 'EN', 'PT']) {
+    await expect(group.getByRole('button', { name: code, exact: true })).toBeVisible();
+  }
+});
+
+Then('el Hero muestra {string}', async ({ page }, text: string) => {
+  await expect(page.locator('#inicio h1')).toContainText(text);
+});
+
+Then('la navegación principal muestra el enlace {string}', async ({ page }, label: string) => {
+  await expect(
+    page
+      .getByRole('navigation', { name: /Navegación principal|Main navigation|Navegação principal/i })
+      .getByRole('link', { name: label, exact: true })
+  ).toBeVisible();
 });
 
 Then(
@@ -41,12 +63,8 @@ When('hago clic en el botón {string} del hero', async ({ page }, label: string)
   await page.locator('#inicio').getByRole('button', { name: label }).click();
 });
 
-When('hago clic en el índice {string} del hero', async ({ page }, label: string) => {
-  await page
-    .locator('#inicio')
-    .getByRole('navigation', { name: 'Índice de secciones' })
-    .getByRole('button', { name: new RegExp(label) })
-    .click();
+Then('el botón {string} del hero está visible', async ({ page }, label: string) => {
+  await expect(page.locator('#inicio').getByRole('button', { name: label })).toBeVisible();
 });
 
 Given('un viewport móvil', async ({ page }) => {
