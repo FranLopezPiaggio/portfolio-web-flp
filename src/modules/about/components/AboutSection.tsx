@@ -18,10 +18,7 @@ export function AboutSection() {
     <ScrollSection id="nosotros">
       <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-7">
-          <p className="font-mono text-[11px] tracking-[0.14em] text-ink-4 uppercase">
-            Identidad
-          </p>
-          <h2 className="mt-4 max-w-xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          <h2 className="max-w-xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             Células compactas de ingenieros y diseñadores senior
           </h2>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-3">
