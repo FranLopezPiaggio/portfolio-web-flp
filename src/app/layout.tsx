@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { I18nProvider } from "@/shared/i18n";
 import { MotionProvider } from "@/shared/motion/MotionProvider";
 import "./globals.css";
 
@@ -47,8 +48,10 @@ export default function RootLayout({
       lang="es"
       className={`dark scroll-smooth ${dmSans.variable} ${jetbrainsMono.variable} ${plusJakarta.variable}`}
     >
-      <body className="bg-[#060607] text-[#F4F4F6] antialiased selection:bg-[#3B82F6]/30 selection:text-white">
-        <MotionProvider>{children}</MotionProvider>
+      <body className="bg-canvas text-ink antialiased selection:bg-accent/30 selection:text-ink">
+        <I18nProvider>
+          <MotionProvider>{children}</MotionProvider>
+        </I18nProvider>
       </body>
     </html>
   );
