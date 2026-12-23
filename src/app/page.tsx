@@ -1,7 +1,7 @@
 import { MethodologySection } from '@/modules/methodology';
 import { AboutSection } from '@/modules/about';
 import { ContactSection } from '@/modules/contact';
-import { ProjectsSection } from '@/modules/projects';
+import { DiagnosticSection } from '@/modules/diagnostic';
 import { ServicesSection } from '@/modules/services';
 import { AppShell } from '@/modules/shell';
 
@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <AppShell>
       <AboutSection />
-      <ProjectsSection />
+      <DiagnosticSection />
       <ServicesSection />
       <MethodologySection />
       <ContactSection />

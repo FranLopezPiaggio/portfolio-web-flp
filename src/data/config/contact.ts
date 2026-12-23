@@ -1,0 +1,3 @@
+export const WHATSAPP_NUMBER = '[WHATSAPP_NUMBER]';
+export const CONTACT_ENDPOINT = '[CONTACT_ENDPOINT]';
+export const CONTACT_EMAIL = '[EMAIL]';
