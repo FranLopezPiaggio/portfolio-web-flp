@@ -1,18 +1,19 @@
-<!-- Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · genre: atmospheric · macrostructure: Workbench · theme: custom (vibe: precise, reserved, cinematic) · nav: N1b · footer: Ft5 -->
+<!-- Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · genre: atmospheric · macrostructure: Workbench (diagnostic decision-tree variant) · theme: custom (vibe: precise, reserved, cinematic) · nav: N1a (2 destinations + locale, justified) · footer: Ft5 Statement -->
 
 # Design — flp-dev
 
-Locked design system. Future Hallmark runs read this file first; pages defer to it. The film-frame background was retired on 2026-12-06 and replaced the same day by a single muted looping video with scroll parallax: palette, type and structure still carry the atmosphere, and the page reads as a work-first technical index.
+Locked design system. Future Hallmark runs read this file first; pages defer to it. The film-frame background was retired on 2026-12-06 and replaced the same day by a single muted looping video with scroll parallax: palette, type and structure still carry the atmosphere. As of 2026-12-22 the home leads with a commercial Hero and an interactive business-need diagnostic (`#diagnostico`) instead of a static work grid; the original work plates remain as selectable cases inside the tree and in `/portfolio`.
 
 ## System
 
 - Genre · atmospheric (dark canvas, restrained motion)
-- Macrostructure · Workbench (work plates first, capabilities as a numbered index, methodology as a rail, statement footer)
+- Macrostructure · Workbench (diagnostic decision tree first, capabilities as a numbered index, methodology as a rail, statement footer)
 - Theme · custom (vibe: "precise, reserved, cinematic")
 - Axes · dark (L < 30%) / geometric-grotesk-sans / cool-blue accent
 - Anchor · `#3B82F6` = `oklch(62.3% 0.188 260)`
-- Nav · N1b (wordmark + 3 section links + CTA) · Footer · Ft5 Statement
-- One action · agendar una conversación (email / WhatsApp)
+- Nav · N1a (wordmark + 2 destinations: Diagnóstico / Quién soy + `ES | EN | PT`) · Footer · Ft5 Statement + white logo
+- i18n · `Locale = 'es' | 'en' | 'pt'`, React context + `localStorage`, `<html lang>` (`pt-BR`); whole site translated, no `/[locale]` routes
+- One action · resolver el dolor de negocio elegido → WhatsApp, presupuesto o muestra conceptual
 
 ## Tokens (canonical · `src/app/globals.css`)
 
@@ -48,33 +49,35 @@ Locked design system. Future Hallmark runs read this file first; pages defer to 
 
 ## Typography
 
-Three committed faces: Plus Jakarta Sans (display), DM Sans (body), JetBrains Mono (labels, numbers, technical metadata). Display is roman only. H1 `clamp(2.6rem, 6vw, 5rem)` at `-0.035em`; section H2 `3xl/4xl`; body 15–16px with 45–75 characters per line. Mono is reserved for indices, data and field labels — not as a repeated eyebrow over every heading.
+Three committed faces: Plus Jakarta Sans (display), DM Sans (body), JetBrains Mono (labels, numbers, technical metadata). Display is roman only. Hero H1 `clamp(2.1rem, 4vw, 3rem)` at `-0.03em`; section H2 `3xl/4xl`; body 15–16px with 45–75 characters per line. Mono is reserved for indices, data, status badges and field labels — **one decorative eyebrow per page** (the Hero); never above every section.
 
 ## Layout
 
 - One 1200px container, 4-pt spacing, hairline rules (`--rule`) instead of floating shadows.
-- Sections: Trabajo · Capacidades · Método · Criterio · Contacto.
-- Work is the first section after the hero; capabilities are a list, not a card grid; methodology pairs a rail with one sticky panel.
+- Home order: Hero (`#inicio`) · `#diagnostico` · `#sobre-mi` (final Spec 02 position; en tránsito desde TASK-004) · `#servicios` · `#metodologia` · `#contacto` · Footer.
+- Section heads stack vertically (headline above explainer); no split header with a small paragraph floating in the right column.
+- Diagnostic: Level 1 (4 pain branches + `custom`) → Level 2 (3 sub-options) → service copy, outcomes, filtered project plates and 3 contextual actions + `#muestra-ig`. `layoutId` indicators, `AnimatePresence mode="wait"`, GPU-only transforms.
+- Capabilities are a list, not a card grid; methodology pairs a rail with one sticky panel.
 
 ## CTA voice
 
-- Primary · `--cta` fill, white text, 8px radius, verb + object ("Agendar reunión").
-- Secondary · text link + arrow; never a second filled button in the same fold.
-- Nav CTA · "Hablemos" → contacto. Accent ≤10% of surface.
-- Contact channels · email and WhatsApp only; no form that pretends to submit.
+- Primary · `--cta` fill, white text, 8px radius, verb + object. Accent ≤10% of surface.
+- Secondary · outline or text link + arrow; never a second filled button in the same fold.
+- Copy is fixed by Specs 01–03 in ES (`Decime qué necesitás`, `Hablar por WhatsApp`, `Pedir presupuesto / Enviar consulta`, `Quiero mi muestra`) with natural EN/PT equivalents; multiple contact intents coexist by spec decision.
+- Configurable channel placeholders `[WHATSAPP_NUMBER]`, `[CONTACT_ENDPOINT]`, `[EMAIL]` live in `src/data/config/contact.ts` and coexist with the real channels (`5493765402968`, `hola@flp-dev.dev`) in `ContactSection`, `WhatsAppFloat` and `ProjectModal`. `submitInquiry` never fakes delivery while `[CONTACT_ENDPOINT]` is unconfigured.
 
 ## Motion stance
 
-- One reveal primitive: opacity + 10px, ~500ms, `cubic-bezier(0.16, 1, 0.3, 1)`.
+- One reveal primitive: 10px `transform` stagger (`0.45s`, `[0.22, 1, 0.36, 1]`), no opacity gating on Hero text so H1 and CTAs are legible on first paint; `layoutId` for locale and diagnostic tabs.
 - One ambient layer (`src/shared/motion/ParallaxVideoBackground.tsx`): `public/dune-bw-bg.mp4`, 20 s palindrome loop, 720×1280, no audio track, ~1.9 MB, with `dune-bw-bg-poster.webp` as instant paint. Fixed at `z-0` behind `main`/`footer` (`z-10`), `object-cover`, `--canvas` scrim at 88% plus a vertical gradient (70% top → 80% bottom) so ink contrast is untouched.
 - Parallax is transform-only: global `scrollYProgress` → `y` from -6% to 6% with `scale: 1.15` so edges never show. No `<video>` `currentTime` scrubbing, no frame-sequence canvas, no layout-property animation. Playback pauses on hidden tabs.
 - `prefers-reduced-motion` · no reveal, no parallax, no autoplay: the poster holds as a static background (`preload="none"`). Instant state changes elsewhere.
 
 ## Content honesty
 
-- Client names and impact metrics are demonstrative. Plates and the hero carry "Caso demostrativo" / "Casos y métricas demostrativos".
+- Real client cases (`Origen Mates`, `Troyanas`, `AM Performance`, `Enve Solutions`) use their actual screenshots and business-facing problem/solution/impact; conceptual cases carry the `Prototipo funcional` label and never invent metrics.
 - No invented testimonials, no fabricated browser chrome, no fake URLs.
-- Real conversion paths only: `mailto:hola@flp-dev.dev` and WhatsApp.
+- Real conversion paths: `mailto:hola@flp-dev.dev` and WhatsApp `5493765402968` on legacy sections; the diagnostic's new CTAs await `[WHATSAPP_NUMBER]` / `[CONTACT_ENDPOINT]` / `[EMAIL]`.
 
 ## Notes
 

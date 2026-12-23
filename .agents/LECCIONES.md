@@ -169,3 +169,43 @@
 **Regla nueva:**
 - Overlays de viewport completo (`fixed inset-0`) se montan con `createPortal(..., document.body)`; confiar en `z-*` solo dentro de un mismo stacking context.
 - Al capturar screenshots de un sitio en `next dev`, remover el indicador (`nextjs-portal`) vía JS antes del screenshot para no ensuciar el asset.
+
+## 2026-12-22 · TASK-001 cimiento i18n + BrandLogo · error
+
+**Qué pasó:** `eslint` falló con `react-hooks/set-state-in-effect` al leer `localStorage` y hacer `setState` dentro de un `useEffect` en `I18nProvider`. Además, los SVG de `public/svgs/` tenían `viewBox="0 0 1080 1350"` con el wordmark ocupando solo `362 649 352 76`, por lo que renderizaban diminutos en la navbar.
+
+**Por qué:** La regla de React 19 prohíbe actualizaciones síncronas de estado en effects, y el arte exportado conserva un canvas vertical con mucho espacio vacío alrededor del path.
+
+**Regla nueva:**
+- Preferencia persistida del usuario (locale, tema): `useSyncExternalStore` con `getServerSnapshot` = default, `subscribe` a `storage` y `notify()` local; nunca `setState` en el effect de hidratación.
+- Antes de usar un SVG exportado, medir `getBBox()` del `<g>` y recortar `viewBox` al contenido para que el tamaño renderizado sea predecible.
+
+## 2026-12-22 · TASK-002 Hero/Navbar + i18n home · error
+
+**Qué pasó:** El escenario E2E de cambio de idioma falló en PT: el `aria-label` pasó a `Navegação principal` y el locator con regex `/Navegación principal|Main navigation/` no lo encontró, aunque el Hero ya estaba en portugués.
+
+**Por qué:** Al traducir también los `aria-label` y `role="group"`, los selectores accesibles cambian de idioma junto con la UI; PT usa `ç` y no coincide con el literal ES.
+
+**Regla nueva:**
+- Al internacionalizar `aria-label`, actualizar los locators E2E con regex insensible a mayúsculas que cubra las tres variantes (ES/EN/PT) en lugar de strings exactos en español.
+- Con i18n por contexto cliente, las secciones estáticas que antes eran Server Components deben volverse `'use client'` hoja; los datos siguen en módulos tipados `LocalizedText` fuera de los componentes.
+
+## 2026-12-22 · TASK-003 árbol de diagnóstico · error
+
+**Qué pasó:** `bddgen` falló con `Multiple definitions matched scenario step` porque `diagnostic.steps.ts` definió `el caso {string} está visible`, igual que `ai.steps.ts`. Además, un escenario de la home seguía buscando `#proyectos` después de reemplazar la grilla por `#diagnostico`.
+
+**Por qué:** `playwright-bdd` comparte un registro global de step definitions entre todos los features; dos módulos con frases genéricas colisionan aunque pertenezcan a dominios distintos.
+
+**Regla nueva:**
+- Prefijar o calificar los steps nuevos con su dominio (`el proyecto del diagnóstico ...`, `el diálogo del caso ...`) para evitar colisiones con `ai.steps.ts` y `projects.steps.ts`.
+- Al reemplazar una sección de la home, revisar los features que referencian su `id`, no solo los del módulo nuevo.
+
+## 2026-12-23 · pasada conjunta de audits (Hallmark / impeccable / taste-skill) · lección
+
+**Qué pasó:** Los tres audits coincidieron en drift de `design.md`, densidad de eyebrows, split-headers heredados, 7 hex sueltos fuera de tokens, halo azul del botón flotante y 14–16 targets <44 px. La corrección conjunta dejó 0 literales de color fuera de `globals.css`, `overflow-x: clip` en `html` + `body`, todos los targets ≥44×44 px y contraste mínimo 5.17:1.
+
+**Por qué:** `design.md` era la fuente de verdad de un sistema anterior (Workbench / N1b / sin formularios) y los cambios de Specs 01–03 no la actualizaron; los componentes nuevos heredaron labels mono de las secciones viejas.
+
+**Regla nueva:**
+- Toda spec que cambie estructura, nav o canales de conversión debe actualizar `design.md` y su stamp Hallmark en la misma tarea; si no, el siguiente audit marca `design-system drift` / `stamp lies` como critical.
+- Preferir `transform`-only en la entrada del Hero (sin `opacity: 0`) para no retrasar la legibilidad de subtítulo y CTAs; `pt-24 pb-32` cumple el tope de padding superior y la regla de padding inferior ≥1.3× superior.
