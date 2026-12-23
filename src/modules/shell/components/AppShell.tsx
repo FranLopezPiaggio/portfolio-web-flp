@@ -11,6 +11,9 @@ import type { SectionId } from '@/shared/types/section';
 
 const ALL_SECTIONS: SectionId[] = [
   'inicio',
+  'diagnostico',
+  'sobre-mi',
+  'muestra-ig',
   'proyectos',
   'servicios',
   'metodologia',
@@ -23,7 +26,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const scrollToSection = useSectionNavigation();
 
   return (
-    <div className="relative min-h-screen overflow-x-clip text-[#F4F4F6]">
+    <div className="relative min-h-screen overflow-x-clip text-ink">
       <ParallaxVideoBackground />
       <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
 

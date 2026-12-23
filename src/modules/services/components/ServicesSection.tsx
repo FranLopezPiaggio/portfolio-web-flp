@@ -1,21 +1,24 @@
+'use client';
+
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { CAPABILITIES } from '@/modules/services/data/capabilities';
+import { SERVICES_COPY } from '@/data/i18n/services';
+import { useI18n } from '@/shared/i18n';
 import { ParallaxFrame } from '@/shared/motion';
 import { ScrollSection } from '@/shared/ui';
 
 export function ServicesSection() {
+  const { t } = useI18n();
+
   return (
     <ScrollSection id="servicios">
-      <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-8">
-          <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Capacidades técnicas principales
-          </h2>
-        </div>
-        <p className="max-w-sm text-base leading-relaxed text-ink-3 lg:col-span-4 lg:justify-self-end">
-          Un equipo senior por proyecto, sin capas intermedias entre la arquitectura y el
-          código que corre en producción.
+      <div className="max-w-3xl">
+        <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          {t(SERVICES_COPY.title)}
+        </h2>
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-3">
+          {t(SERVICES_COPY.description)}
         </p>
       </div>
 
@@ -28,10 +31,10 @@ export function ServicesSection() {
                 {cap.number}
               </span>
               <h3 className="text-2xl font-semibold tracking-tight text-ink transition-colors group-hover:text-white sm:text-3xl lg:col-span-5">
-                {cap.title}
+                {t(cap.title)}
               </h3>
               <p className="max-w-2xl text-[15px] leading-relaxed text-ink-3 lg:col-span-6">
-                {cap.description}
+                {t(cap.description)}
               </p>
             </div>
           </li>
@@ -44,7 +47,7 @@ export function ServicesSection() {
           href="/ai-integrations"
           className="inline-flex min-h-[44px] items-center gap-2 border-b border-rule-strong text-sm font-medium text-ink-2 transition-colors hover:border-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
-          Integraciones AI
+          {t(SERVICES_COPY.aiLink)}
           <ArrowUpRight className="h-4 w-4" />
         </Link>
       </div>

@@ -2,8 +2,10 @@
 
 import { motion } from 'motion/react';
 import { ArrowRight, ArrowDown } from 'lucide-react';
+import { HERO_COPY } from '@/data/i18n/hero';
+import { useI18n } from '@/shared/i18n';
 import { useReducedMotion } from '@/shared/motion/useReducedMotion';
-import { NAV_ITEMS } from '@/modules/navigation/data/navItems';
+import { EASE_OUT_EXPO } from '@/shared/motion/physics';
 import type { SectionId } from '@/shared/types/section';
 
 interface HeroProps {
@@ -11,86 +13,79 @@ interface HeroProps {
 }
 
 export function Hero({ onNavigate }: HeroProps) {
+  const { t } = useI18n();
   const prefersReducedMotion = useReducedMotion();
-  const reveal = prefersReducedMotion
-    ? {}
-    : { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 } };
+  const reveal = (delay: number) =>
+    prefersReducedMotion
+      ? {}
+      : {
+          initial: { y: 10 },
+          animate: { y: 0 },
+          transition: { duration: 0.45, ease: EASE_OUT_EXPO, delay },
+        };
 
   return (
     <section
       id="inicio"
-      className="relative flex min-h-[88svh] items-end pt-32 pb-14 sm:pt-40 sm:pb-16"
+      className="relative flex min-h-[88svh] items-end pt-24 pb-32"
     >
       <div className="mx-auto w-full max-w-[1200px] px-6 lg:px-8">
-        <motion.div
-          data-hero-reveal="true"
-          {...reveal}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-4xl"
-        >
-          <p className="font-mono text-[11px] tracking-[0.18em] text-ink-4 uppercase">
-            Software a medida · Buenos Aires / Madrid
-          </p>
+        <div className="max-w-[1200px]" data-hero-reveal="true">
+          <motion.p
+            data-hero-reveal="true"
+            {...reveal(0.04)}
+            className="font-mono text-[11px] tracking-[0.14em] text-ink-4 uppercase"
+          >
+            {t(HERO_COPY.eyebrow)}
+          </motion.p>
 
-          <h1 className="mt-7 text-[clamp(2.6rem,6vw,5rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-ink">
-            Sistemas que escalan sin fricción.
-          </h1>
+          <motion.h1
+            data-hero-reveal="true"
+            {...(prefersReducedMotion
+              ? {}
+              : {
+                  initial: { y: 10 },
+                  animate: { y: 0 },
+                  transition: { duration: 0.45, ease: EASE_OUT_EXPO, delay: 0.06 },
+                })}
+            className="mt-7 text-[clamp(2.1rem,3.4vw,2.75rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-ink"
+          >
+            <span className="block">{t(HERO_COPY.h1Line1)}</span>
+            <span className="block">{t(HERO_COPY.h1Line2)}</span>
+          </motion.h1>
 
-          <p className="mt-7 max-w-xl text-base leading-relaxed text-ink-3 sm:text-lg">
-            Construimos plataformas web y sistemas cloud de misión crítica para empresas en
-            crecimiento.
-          </p>
+          <motion.p
+            data-hero-reveal="true"
+            {...reveal(0.12)}
+            className="mt-7 max-w-2xl text-base leading-relaxed text-ink-3 sm:text-lg"
+          >
+            {t(HERO_COPY.subtitle)}
+          </motion.p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <motion.div
+            data-hero-reveal="true"
+            {...reveal(0.18)}
+            className="mt-10 flex flex-wrap items-center gap-4"
+          >
             <button
               type="button"
-              onClick={() => onNavigate('contacto')}
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-cta px-6 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-cta-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
+              onClick={() => onNavigate('diagnostico')}
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-cta px-6 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-cta-hover active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
             >
-              <span>Agendar reunión</span>
+              <span>{t(HERO_COPY.primaryCta)}</span>
               <ArrowRight className="h-4 w-4" />
             </button>
 
             <button
               type="button"
-              onClick={() => onNavigate('proyectos')}
-              className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-ink-2 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent cursor-pointer"
+              onClick={() => onNavigate('muestra-ig')}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-rule-strong px-5 py-3 text-sm font-medium text-ink-2 transition-colors duration-150 hover:border-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
             >
-              <span>Ver trabajo</span>
+              <span>{t(HERO_COPY.secondaryCta)}</span>
               <ArrowDown className="h-4 w-4 text-ink-4" />
             </button>
-          </div>
-        </motion.div>
-
-        <div className="mt-16 flex flex-col gap-3 border-t border-rule pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-[11px] tracking-[0.12em] text-ink-4">
-            TypeScript · Go · PostgreSQL · AWS / GCP · Remoto
-          </p>
-          <p className="font-mono text-[11px] text-ink-4">
-            Casos reales · E-commerce, producto y presencia digital
-          </p>
+          </motion.div>
         </div>
-
-        <nav
-          aria-label="Índice de secciones"
-          className="mt-12 grid grid-cols-2 gap-x-8 border-t border-rule sm:grid-cols-3 lg:grid-cols-5"
-        >
-          {NAV_ITEMS.map((item, index) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onNavigate(item.id)}
-              className="group flex items-baseline justify-between gap-3 border-b border-rule py-4 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:border-b-0 sm:py-5"
-            >
-              <span className="font-mono text-[11px] tabular-nums text-ink-4 transition-colors group-hover:text-accent">
-                0{index + 1}
-              </span>
-              <span className="text-sm font-medium text-ink-3 transition-colors group-hover:text-ink">
-                {item.label}
-              </span>
-            </button>
-          ))}
-        </nav>
       </div>
     </section>
   );

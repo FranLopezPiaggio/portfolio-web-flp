@@ -10,6 +10,10 @@ import {
 } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "@/modules/navigation/data/navItems";
+import { NAV_COPY } from "@/data/i18n/nav";
+import { LOCALES, useI18n } from "@/shared/i18n";
+import { SPRING_SNAPPY } from "@/shared/motion/physics";
+import { BrandLogo } from "@/shared/ui";
 import type { SectionId } from "@/shared/types/section";
 
 interface NavbarProps {
@@ -19,6 +23,7 @@ interface NavbarProps {
 }
 
 export function Navbar({ activeSection, onNavigate, homeHref = '' }: NavbarProps) {
+  const { locale, setLocale, t } = useI18n();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { scrollY, scrollYProgress } = useScroll();
@@ -38,7 +43,6 @@ export function Navbar({ activeSection, onNavigate, homeHref = '' }: NavbarProps
     onNavigate(sectionId);
   };
 
-  const navLinks = NAV_ITEMS.filter((item) => item.id !== 'contacto');
   const sectionHref = (sectionId: SectionId) => `${homeHref}#${sectionId}`;
 
   return (
@@ -49,26 +53,24 @@ export function Navbar({ activeSection, onNavigate, homeHref = '' }: NavbarProps
           : "border-b border-white/[0.05] bg-canvas/40 backdrop-blur-md"
       }`}
     >
-      {/* Strict 3-zone Top Bar Contract */}
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-8 px-6 lg:px-8">
-        {/* Zone 1: Single-line brand wordmark */}
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-6 lg:px-8">
         <a
           href={sectionHref('inicio')}
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick("inicio");
           }}
-          className="font-display text-lg font-semibold tracking-tight text-ink whitespace-nowrap shrink-0 transition-opacity duration-150 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          aria-label={t(NAV_COPY.brandAlt)}
+          className="inline-flex min-h-[44px] shrink-0 items-center rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
-          flp-dev
+          <BrandLogo variant="white" className="h-6 w-auto sm:h-7" />
         </a>
 
-        {/* Zone 2: 5 concise single-line navigation links */}
         <nav
-          aria-label="Navegación principal"
+          aria-label={t(NAV_COPY.mainNav)}
           className="hidden md:flex items-center gap-7"
         >
-          {navLinks.map((item) => {
+          {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <a
@@ -78,14 +80,14 @@ export function Navbar({ activeSection, onNavigate, homeHref = '' }: NavbarProps
                   e.preventDefault();
                   handleLinkClick(item.id);
                 }}
-                className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
+                className={`relative inline-flex min-h-[44px] items-center text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
                   isActive ? "text-ink" : "text-ink-3 hover:text-ink"
                 }`}
               >
-                {item.label}
+                {t(item.label)}
                 <span
                   aria-hidden="true"
-                  className={`absolute right-0 -bottom-[21px] left-0 h-px transition-opacity duration-200 ${
+                  className={`absolute right-0 -bottom-[10px] left-0 h-px transition-opacity duration-200 ${
                     isActive ? "bg-white opacity-100" : "bg-white/40 opacity-0"
                   }`}
                 />
@@ -94,19 +96,41 @@ export function Navbar({ activeSection, onNavigate, homeHref = '' }: NavbarProps
           })}
         </nav>
 
-        {/* Zone 3: Single primary action (+ responsive menu toggle on mobile) */}
-        <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => handleLinkClick("contacto")}
-            className="hidden sm:inline-flex min-h-[40px] items-center justify-center rounded-md bg-cta px-4 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-cta-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
+        <div className="flex shrink-0 items-center gap-2">
+          <div
+            role="group"
+            aria-label={t(NAV_COPY.language)}
+            className="flex items-center rounded-md border border-rule bg-white/[0.03] p-0.5"
           >
-            Hablemos
-          </button>
+            {LOCALES.map((code) => {
+              const active = code === locale;
+              return (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => setLocale(code)}
+                  aria-pressed={active}
+                  className="relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded px-2 text-[11px] font-semibold tracking-[0.08em] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="locale-indicator"
+                      transition={SPRING_SNAPPY}
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded bg-white/[0.12]"
+                    />
+                  )}
+                  <span className={`relative ${active ? "text-ink" : "text-ink-3 hover:text-ink"}`}>
+                    {code.toUpperCase()}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
           <button
             type="button"
-            aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-label={mobileOpen ? t(NAV_COPY.closeMenu) : t(NAV_COPY.openMenu)}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
             className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/[0.1] bg-white/[0.03] text-ink md:hidden transition-colors duration-150 hover:bg-white/[0.08] cursor-pointer"
@@ -120,18 +144,16 @@ export function Navbar({ activeSection, onNavigate, homeHref = '' }: NavbarProps
         </div>
       </div>
 
-      {/* Scroll progress hairline */}
       <motion.div
         aria-hidden="true"
         style={{ scaleX }}
-        className="h-px origin-left bg-gradient-to-r from-white/40 via-[#3B82F6] to-white"
+        className="h-px origin-left bg-accent/70"
       />
 
-      {/* Mobile navigation drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.nav
-            aria-label="Navegación móvil"
+            aria-label={t(NAV_COPY.mobileNav)}
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -139,7 +161,7 @@ export function Navbar({ activeSection, onNavigate, homeHref = '' }: NavbarProps
             className="border-b border-white/[0.09] bg-canvas/95 px-6 py-5 backdrop-blur-xl md:hidden"
           >
             <div className="flex flex-col gap-1">
-              {navLinks.map((item) => {
+              {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
                   <a
@@ -153,17 +175,10 @@ export function Navbar({ activeSection, onNavigate, homeHref = '' }: NavbarProps
                       isActive ? "text-ink" : "text-ink-3"
                     }`}
                   >
-                    {item.label}
+                    {t(item.label)}
                   </a>
                 );
               })}
-              <button
-                type="button"
-                onClick={() => handleLinkClick("contacto")}
-                className="mt-4 flex min-h-[44px] w-full items-center justify-center rounded-md bg-cta px-4 py-2.5 text-sm font-semibold text-white whitespace-nowrap cursor-pointer"
-              >
-                Hablemos
-              </button>
             </div>
           </motion.nav>
         )}

@@ -2,12 +2,15 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { useI18n } from '@/shared/i18n';
 import { useReducedMotion } from '@/shared/motion/useReducedMotion';
+import { METHODOLOGY_COPY } from '@/data/i18n/methodology';
 import { METHODOLOGY_STEPS } from '@/modules/methodology/data/steps';
 import { WorkFormatFaq } from '@/modules/methodology/components/WorkFormatFaq';
 import { ScrollSection } from '@/shared/ui';
 
 export function MethodologySection() {
+  const { t } = useI18n();
   const [selectedStep, setSelectedStep] = useState(0);
   const prefersReducedMotion = useReducedMotion();
   const activeStepData = METHODOLOGY_STEPS[selectedStep];
@@ -15,14 +18,12 @@ export function MethodologySection() {
 
   return (
     <ScrollSection id="metodologia">
-      <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-8">
-          <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Cómo trabajamos, paso a paso
-          </h2>
-        </div>
-        <p className="max-w-sm text-base leading-relaxed text-ink-3 lg:col-span-4 lg:justify-self-end">
-          Ciclos cortos, entregables concretos y una persona responsable por etapa.
+      <div className="max-w-3xl">
+        <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          {t(METHODOLOGY_COPY.title)}
+        </h2>
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-3">
+          {t(METHODOLOGY_COPY.description)}
         </p>
       </div>
 
@@ -62,13 +63,13 @@ export function MethodologySection() {
                               isSelected ? 'text-ink' : 'text-ink-2 group-hover:text-ink'
                             }`}
                           >
-                            {step.title}
+                            {t(step.title)}
                           </h3>
                           <span className="font-mono text-[11px] text-ink-4 tabular-nums whitespace-nowrap">
-                            {step.duration}
+                            {t(step.duration)}
                           </span>
                         </div>
-                        <p className="mt-2 text-sm leading-relaxed text-ink-3">{step.summary}</p>
+                        <p className="mt-2 text-sm leading-relaxed text-ink-3">{t(step.summary)}</p>
                       </div>
                     </div>
                   </button>
@@ -89,26 +90,26 @@ export function MethodologySection() {
                 transition={{ duration: fadeDuration }}
               >
                 <div className="flex items-center justify-between gap-4 text-xs text-ink-4">
-                  <span className="font-mono tabular-nums">Paso {activeStepData.number}</span>
-                  <span className="font-mono tabular-nums">{activeStepData.duration}</span>
+                  <span className="font-mono tabular-nums">{t(METHODOLOGY_COPY.stepLabel)} {activeStepData.number}</span>
+                  <span className="font-mono tabular-nums">{t(activeStepData.duration)}</span>
                 </div>
 
                 <h3 className="mt-3 text-xl font-semibold tracking-tight text-ink">
-                  {activeStepData.title}
+                  {t(activeStepData.title)}
                 </h3>
 
                 <div className="mt-8 border-t border-rule pt-6">
                   <h4 className="font-mono text-[11px] tracking-[0.14em] text-ink-4 uppercase">
-                    Entregables
+                    {t(METHODOLOGY_COPY.deliverables)}
                   </h4>
                   <ul className="mt-4 space-y-3">
-                    {activeStepData.deliverables.map((item) => (
+                    {activeStepData.deliverables.map((item, index) => (
                       <li
-                        key={item}
+                        key={index}
                         className="flex items-start gap-3 text-sm leading-snug text-ink-2"
                       >
                         <span aria-hidden="true" className="mt-2 h-px w-3 shrink-0 bg-accent" />
-                        <span>{item}</span>
+                        <span>{t(item)}</span>
                       </li>
                     ))}
                   </ul>
@@ -116,10 +117,10 @@ export function MethodologySection() {
 
                 <div className="mt-7 border-t border-rule pt-5">
                   <h4 className="font-mono text-[11px] tracking-[0.14em] text-ink-4 uppercase">
-                    Su participación
+                    {t(METHODOLOGY_COPY.clientRole)}
                   </h4>
                   <p className="mt-2 text-sm leading-relaxed text-ink-3">
-                    {activeStepData.clientRole}
+                    {t(activeStepData.clientRole)}
                   </p>
                 </div>
 
@@ -133,7 +134,7 @@ export function MethodologySection() {
                     }
                     className="min-h-[44px] rounded-md border border-rule-strong px-4 py-2 text-xs font-medium text-ink-2 whitespace-nowrap transition-colors hover:border-white/25 hover:text-ink cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
-                    Anterior
+                    {t(METHODOLOGY_COPY.previous)}
                   </button>
                   <button
                     type="button"
@@ -142,7 +143,7 @@ export function MethodologySection() {
                     }
                     className="min-h-[44px] rounded-md bg-white px-4 py-2 text-xs font-semibold text-canvas whitespace-nowrap transition-colors hover:bg-ink-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
-                    Siguiente
+                    {t(METHODOLOGY_COPY.next)}
                   </button>
                 </div>
               </motion.div>

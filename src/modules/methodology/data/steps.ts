@@ -1,66 +1,188 @@
+import type { LocalizedText } from '@/shared/i18n';
+
 export interface MethodologyStep {
   number: string;
-  title: string;
-  duration: string;
-  summary: string;
-  deliverables: string[];
-  clientRole: string;
+  title: LocalizedText;
+  duration: LocalizedText;
+  summary: LocalizedText;
+  deliverables: LocalizedText[];
+  clientRole: LocalizedText;
 }
 
 export const METHODOLOGY_STEPS: MethodologyStep[] = [
   {
     number: '01.',
-    title: 'Descubrimiento',
-    duration: 'Semanas 1 – 2',
-    summary: 'Entendemos el negocio, auditamos sistemas actuales y fijamos métricas claras.',
+    title: {
+      es: 'Descubrimiento',
+      en: 'Discovery',
+      pt: 'Descoberta',
+    },
+    duration: {
+      es: 'Semanas 1 – 2',
+      en: 'Weeks 1 – 2',
+      pt: 'Semanas 1 – 2',
+    },
+    summary: {
+      es: 'Entendemos el negocio, auditamos sistemas actuales y fijamos métricas claras.',
+      en: 'We understand the business, audit existing systems and set clear metrics.',
+      pt: 'Entendemos o negócio, auditamos os sistemas atuais e definimos métricas claras.',
+    },
     deliverables: [
-      'Alcance funcional y mapa de integraciones',
-      'Plan de hitos con cronograma cerrado',
+      {
+        es: 'Alcance funcional y mapa de integraciones',
+        en: 'Functional scope and integration map',
+        pt: 'Escopo funcional e mapa de integrações',
+      },
+      {
+        es: 'Plan de hitos con cronograma cerrado',
+        en: 'Milestone plan with a fixed schedule',
+        pt: 'Plano de marcos com cronograma fechado',
+      },
     ],
-    clientRole: 'Dos sesiones con referentes de negocio y tecnología.',
+    clientRole: {
+      es: 'Dos sesiones con referentes de negocio y tecnología.',
+      en: 'Two sessions with business and technology leads.',
+      pt: 'Duas reuniões com responsáveis de negócio e tecnologia.',
+    },
   },
   {
     number: '02.',
-    title: 'Arquitectura y prototipo',
-    duration: 'Semanas 3 – 4',
-    summary: 'Definimos modelo de datos, contratos de API y flujos clave antes de programar.',
+    title: {
+      es: 'Arquitectura y prototipo',
+      en: 'Architecture and prototype',
+      pt: 'Arquitetura e protótipo',
+    },
+    duration: {
+      es: 'Semanas 3 – 4',
+      en: 'Weeks 3 – 4',
+      pt: 'Semanas 3 – 4',
+    },
+    summary: {
+      es: 'Definimos modelo de datos, contratos de API y flujos clave antes de programar.',
+      en: 'We define the data model, API contracts and key flows before writing code.',
+      pt: 'Definimos o modelo de dados, contratos de API e fluxos principais antes de programar.',
+    },
     deliverables: [
-      'Diseño de arquitectura cloud y seguridad',
-      'Prototipo navegable validado',
+      {
+        es: 'Diseño de arquitectura cloud y seguridad',
+        en: 'Cloud and security architecture design',
+        pt: 'Projeto de arquitetura cloud e segurança',
+      },
+      {
+        es: 'Prototipo navegable validado',
+        en: 'Validated clickable prototype',
+        pt: 'Protótipo navegável validado',
+      },
     ],
-    clientRole: 'Validación temprana del prototipo y la arquitectura.',
+    clientRole: {
+      es: 'Validación temprana del prototipo y la arquitectura.',
+      en: 'Early validation of the prototype and architecture.',
+      pt: 'Validação antecipada do protótipo e da arquitetura.',
+    },
   },
   {
     number: '03.',
-    title: 'Desarrollo iterativo',
-    duration: 'Semanas 5 – 12',
-    summary: 'Entregas funcionales cada dos semanas con pruebas automatizadas desde el inicio.',
+    title: {
+      es: 'Desarrollo iterativo',
+      en: 'Iterative development',
+      pt: 'Desenvolvimento iterativo',
+    },
+    duration: {
+      es: 'Semanas 5 – 12',
+      en: 'Weeks 5 – 12',
+      pt: 'Semanas 5 – 12',
+    },
+    summary: {
+      es: 'Entregas funcionales cada dos semanas con pruebas automatizadas desde el inicio.',
+      en: 'Working releases every two weeks with automated tests from day one.',
+      pt: 'Entregas funcionais a cada duas semanas com testes automatizados desde o início.',
+    },
     deliverables: [
-      'Versiones quincenales en entorno de pruebas',
-      'Pruebas unitarias e integración continua',
+      {
+        es: 'Versiones quincenales en entorno de pruebas',
+        en: 'Biweekly builds in the staging environment',
+        pt: 'Versões quinzenais em ambiente de testes',
+      },
+      {
+        es: 'Pruebas unitarias e integración continua',
+        en: 'Unit tests and continuous integration',
+        pt: 'Testes unitários e integração contínua',
+      },
     ],
-    clientRole: 'Revisión quincenal de 45 minutos sobre avances reales.',
+    clientRole: {
+      es: 'Revisión quincenal de 45 minutos sobre avances reales.',
+      en: 'Biweekly 45-minute review of real progress.',
+      pt: 'Revisão quinzenal de 45 minutos sobre o progresso real.',
+    },
   },
   {
     number: '04.',
-    title: 'Pruebas y despliegue',
-    duration: 'Semanas 13 – 14',
-    summary: 'Validamos rendimiento bajo carga y pasamos a producción sin interrupciones.',
+    title: {
+      es: 'Pruebas y despliegue',
+      en: 'Testing and launch',
+      pt: 'Testes e deploy',
+    },
+    duration: {
+      es: 'Semanas 13 – 14',
+      en: 'Weeks 13 – 14',
+      pt: 'Semanas 13 – 14',
+    },
+    summary: {
+      es: 'Validamos rendimiento bajo carga y pasamos a producción sin interrupciones.',
+      en: 'We validate performance under load and go live without interruptions.',
+      pt: 'Validamos o desempenho sob carga e entramos em produção sem interrupções.',
+    },
     deliverables: [
-      'Pruebas de estrés y tableros de observabilidad',
-      'Salida gradual con plan de reversión',
+      {
+        es: 'Pruebas de estrés y tableros de observabilidad',
+        en: 'Load tests and observability dashboards',
+        pt: 'Testes de carga e painéis de observabilidade',
+      },
+      {
+        es: 'Salida gradual con plan de reversión',
+        en: 'Phased rollout with a rollback plan',
+        pt: 'Lançamento gradual com plano de reversão',
+      },
     ],
-    clientRole: 'Acompañamiento en el lanzamiento y capacitación.',
+    clientRole: {
+      es: 'Acompañamiento en el lanzamiento y capacitación.',
+      en: 'Support during launch and team training.',
+      pt: 'Acompanhamento no lançamento e treinamento.',
+    },
   },
   {
     number: '05.',
-    title: 'Escalamiento continuo',
-    duration: 'Post-lanzamiento',
-    summary: 'Monitoreo activo, mejoras basadas en uso real y transferencia a su equipo.',
+    title: {
+      es: 'Escalamiento continuo',
+      en: 'Ongoing scaling',
+      pt: 'Escala contínua',
+    },
+    duration: {
+      es: 'Post-lanzamiento',
+      en: 'Post-launch',
+      pt: 'Pós-lançamento',
+    },
+    summary: {
+      es: 'Monitoreo activo, mejoras basadas en uso real y transferencia a su equipo.',
+      en: 'Active monitoring, improvements based on real usage and knowledge transfer to your team.',
+      pt: 'Monitoramento ativo, melhorias baseadas no uso real e transferência para sua equipe.',
+    },
     deliverables: [
-      'Soporte con SLA y monitoreo 24/7',
-      'Hoja de ruta evolutiva y documentación viva',
+      {
+        es: 'Soporte con SLA y monitoreo 24/7',
+        en: 'SLA-backed support and 24/7 monitoring',
+        pt: 'Suporte com SLA e monitoramento 24/7',
+      },
+      {
+        es: 'Hoja de ruta evolutiva y documentación viva',
+        en: 'Evolution roadmap and living documentation',
+        pt: 'Roteiro evolutivo e documentação viva',
+      },
     ],
-    clientRole: 'Seguimiento mensual de métricas y prioridades.',
+    clientRole: {
+      es: 'Seguimiento mensual de métricas y prioridades.',
+      en: 'Monthly review of metrics and priorities.',
+      pt: 'Acompanhamento mensal de métricas e prioridades.',
+    },
   },
 ];
