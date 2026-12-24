@@ -27,7 +27,7 @@ export const HERO_COPY: HeroCopy = {
   },
   subtitle: {
     es: 'Ayudo a empresas, PyMEs e instituciones a vender más, ordenar su operación y ganar presencia real. Sin jerga técnica, sin vueltas y construyendo a la par de como trabajás hoy.',
-    en: 'I help companies, small businesses and institutions sell more, streamline operations and build real presence. No jargon, no detours, built alongside the way you work today.',
+    en: 'I help companies, small businesses and institutions sell more, organize operations and build real presence. No jargon, no detours, built alongside the way you work today.',
     pt: 'Ajudo empresas, PMEs e instituições a vender mais, organizar a operação e ganhar presença real. Sem jargão técnico, sem rodeios e construindo junto com a forma como você trabalha hoje.',
   },
   primaryCta: {

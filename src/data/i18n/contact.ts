@@ -32,9 +32,9 @@ export const CONTACT_COPY = {
     pt: 'Base',
   },
   baseValue: {
-    es: 'Buenos Aires · Madrid',
-    en: 'Buenos Aires · Madrid',
-    pt: 'Buenos Aires · Madri',
+    es: 'Buenos Aires',
+    en: 'Buenos Aires',
+    pt: 'Buenos Aires',
   },
   modality: {
     es: 'Modalidad',

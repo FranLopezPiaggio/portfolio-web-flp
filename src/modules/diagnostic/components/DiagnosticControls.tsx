@@ -24,7 +24,7 @@ export function DiagnosticControls({
   return (
     <div className="space-y-10">
       <div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="flex flex-wrap gap-x-8 border-b border-rule">
           {PAIN_BRANCHES.map((item) => {
             const active = item.id === branch.id;
             return (
@@ -33,28 +33,26 @@ export function DiagnosticControls({
                 type="button"
                 onClick={() => onSelectBranch(item.id)}
                 aria-pressed={active}
-                className="relative flex min-h-[56px] flex-col justify-between gap-2 rounded-md border border-rule bg-surface/50 px-4 py-3 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="relative inline-flex min-h-[52px] items-baseline gap-2 whitespace-nowrap text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
+                <span className="text-xs text-ink-4">{t(item.shortTag)}</span>
+                <span className={`text-sm ${active ? 'font-medium text-ink' : 'text-ink-3'}`}>
+                  {t(item.label)}
+                </span>
                 {active && (
                   <motion.span
                     layoutId="pain-branch-indicator"
                     transition={SPRING_SNAPPY}
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-md border border-rule-strong bg-white/[0.08]"
+                    className="absolute right-0 -bottom-px left-0 h-px bg-accent"
                   />
                 )}
-                <span className="relative font-mono text-[10px] tracking-[0.14em] text-ink-4 uppercase">
-                  {t(item.shortTag)}
-                </span>
-                <span className={`relative text-sm font-medium ${active ? 'text-ink' : 'text-ink-3'}`}>
-                  {t(item.label)}
-                </span>
               </button>
             );
           })}
         </div>
 
-        <div className="mt-4 flex justify-end">
+        <div className="mt-3 flex justify-end">
           <button
             type="button"
             onClick={() => onSelectBranch('custom')}
@@ -67,7 +65,7 @@ export function DiagnosticControls({
 
       <div>
         <p className="text-sm text-ink-3">{t(DIAGNOSTIC_COPY.chooseSubOption)}</p>
-        <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
+        <div className="mt-4 divide-y divide-rule border-y border-rule">
           {branch.subOptions.map((option) => {
             const active = option.id === subOption?.id;
             return (
@@ -76,17 +74,17 @@ export function DiagnosticControls({
                 type="button"
                 onClick={() => onSelectSubOption(option.id)}
                 aria-pressed={active}
-                className="relative flex min-h-[64px] items-center rounded-md border border-rule bg-surface/40 px-4 py-3 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="relative flex min-h-[56px] w-full items-center px-2 py-3 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 {active && (
                   <motion.span
                     layoutId="sub-option-indicator"
                     transition={SPRING_SNAPPY}
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-md border border-rule-strong bg-white/[0.08]"
+                    className="absolute inset-y-0 left-0 w-px bg-accent"
                   />
                 )}
-                <span className={`relative text-sm leading-snug ${active ? 'text-ink font-medium' : 'text-ink-3'}`}>
+                <span className={`text-sm leading-snug ${active ? 'font-medium text-ink' : 'text-ink-3'}`}>
                   {t(option.label)}
                 </span>
               </button>

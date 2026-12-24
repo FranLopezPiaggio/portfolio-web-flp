@@ -24,12 +24,12 @@ export async function generateMetadata({
 
   if (!article) {
     return {
-      title: 'Artículo no encontrado — flp-dev',
+      title: 'Artículo no encontrado | flp-dev',
     };
   }
 
   return {
-    title: `${article.title} — flp-dev`,
+    title: `${article.title} | flp-dev`,
     description: article.summary,
     openGraph: {
       title: article.title,

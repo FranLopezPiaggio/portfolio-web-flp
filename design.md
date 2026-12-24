@@ -64,7 +64,7 @@ Three committed faces: Plus Jakarta Sans (display), DM Sans (body), JetBrains Mo
 - Primary · `--cta` fill, white text, 8px radius, verb + object. Accent ≤10% of surface.
 - Secondary · outline or text link + arrow; never a second filled button in the same fold.
 - Copy is fixed by Specs 01–03 in ES (`Decime qué necesitás`, `Hablar por WhatsApp`, `Pedir presupuesto / Enviar consulta`, `Quiero mi muestra`) with natural EN/PT equivalents; multiple contact intents coexist by spec decision.
-- Configurable channel placeholders `[WHATSAPP_NUMBER]`, `[CONTACT_ENDPOINT]`, `[EMAIL]` live in `src/data/config/contact.ts` and coexist with the real channels (`5493765402968`, `hola@flp-dev.dev`) in `ContactSection`, `WhatsAppFloat` and `ProjectModal`. `submitInquiry` never fakes delivery while `[CONTACT_ENDPOINT]` is unconfigured.
+- Configurable channel placeholders `[WHATSAPP_NUMBER]`, `[CONTACT_ENDPOINT]`, `[EMAIL]` live in `src/data/config/contact.ts` and coexist with the real channels (`5493765402968`, `francolp.dev@gmail.com`) in `ContactSection`, `WhatsAppFloat` and `ProjectModal`. `submitInquiry` never fakes delivery while `[CONTACT_ENDPOINT]` is unconfigured.
 
 ## Motion stance
 
@@ -77,7 +77,7 @@ Three committed faces: Plus Jakarta Sans (display), DM Sans (body), JetBrains Mo
 
 - Real client cases (`Origen Mates`, `Troyanas`, `AM Performance`, `Enve Solutions`) use their actual screenshots and business-facing problem/solution/impact; conceptual cases carry the `Prototipo funcional` label and never invent metrics.
 - No invented testimonials, no fabricated browser chrome, no fake URLs.
-- Real conversion paths: `mailto:hola@flp-dev.dev` and WhatsApp `5493765402968` on legacy sections; the diagnostic's new CTAs await `[WHATSAPP_NUMBER]` / `[CONTACT_ENDPOINT]` / `[EMAIL]`.
+- Real conversion paths: `mailto:francolp.dev@gmail.com` and WhatsApp `5493765402968` on legacy sections; the diagnostic's new CTAs await `[WHATSAPP_NUMBER]` / `[CONTACT_ENDPOINT]` / `[EMAIL]`.
 
 ## Notes
 

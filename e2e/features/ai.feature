@@ -10,7 +10,7 @@ Característica: Integraciones AI
     Y el caso "Agentes para operaciones" está visible
 
   Escenario: Cerrar la página con una conversación
-    Entonces hay un enlace "Conversemos sobre su flujo" a "mailto:hola@flp-dev.dev"
+    Entonces hay un enlace "Conversemos sobre su flujo" a "mailto:francolp.dev@gmail.com"
 
   Escenario: Llegar desde Capacidades
     Dado estoy en la página principal

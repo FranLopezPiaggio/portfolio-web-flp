@@ -6,16 +6,11 @@ export function AiIntegrationsPage() {
   return (
     <section className="pb-28 sm:pb-36">
       <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
-        <header className="grid gap-10 border-b border-rule pb-14 pt-16 sm:pt-24 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <p className="font-mono text-[11px] tracking-[0.14em] text-ink-4">
-              Capacidades · Integraciones AI
-            </p>
-            <h1 className="mt-5 max-w-4xl text-[clamp(2.8rem,6vw,5rem)] leading-[0.98] font-semibold tracking-[-0.035em] text-ink">
-              AI integrada en flujos de trabajo
-            </h1>
-          </div>
-          <p className="max-w-md text-base leading-relaxed text-ink-3 lg:col-span-4 lg:justify-self-end">
+        <header className="max-w-3xl border-b border-rule pb-14 pt-16 sm:pt-24">
+          <h1 className="max-w-4xl text-[clamp(2.8rem,6vw,5rem)] leading-[0.98] font-semibold tracking-[-0.035em] text-ink">
+            AI integrada en flujos de trabajo
+          </h1>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-3">
             Integramos AI en flujos existentes para reducir tareas repetitivas, ordenar información
             y asistir decisiones, con permisos, trazabilidad y revisión humana donde el riesgo lo
             exige.

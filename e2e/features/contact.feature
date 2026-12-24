@@ -4,7 +4,7 @@ Característica: Contacto directo
     Dado estoy en la página principal
 
   Escenario: Correo de contacto
-    Entonces el enlace de correo apunta a mailto:hola@flp-dev.dev
+    Entonces el enlace de correo apunta a mailto:francolp.dev@gmail.com
 
   Escenario: Contacto por WhatsApp
     Entonces el enlace de WhatsApp de contacto apunta a wa.me

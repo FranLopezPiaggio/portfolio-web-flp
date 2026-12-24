@@ -209,3 +209,25 @@
 **Regla nueva:**
 - Toda spec que cambie estructura, nav o canales de conversión debe actualizar `design.md` y su stamp Hallmark en la misma tarea; si no, el siguiente audit marca `design-system drift` / `stamp lies` como critical.
 - Preferir `transform`-only en la entrada del Hero (sin `opacity: 0`) para no retrasar la legibilidad de subtítulo y CTAs; `pt-24 pb-32` cumple el tope de padding superior y la regla de padding inferior ≥1.3× superior.
+
+## 2026-12-23 · unslop T1-T3 (badges, grillas, dashes) · lección
+
+**Qué pasó:** Los badges `Caso real` / `Ver caso` estaban superpuestos a las capturas reales y el selector de diagnóstico usaba dos grillas de cajas con borde (4 + 3). Además quedaban em/en dashes en `decisionTree.ts`, `steps.ts` y los `title` de metadata de rutas secundarias. Un cambio externo en paralelo actualizó el email a `francolp.dev@gmail.com` y dejó un locator viejo en `contact.steps.ts`.
+
+**Por qué:** Superponer chips a fotos y convertir cada elección en tiles con borde son los dos *tells* visuales más repetidos en portfolios generados; los guiones largos en copy y títulos del browser delatan el mismo patrón en texto.
+
+**Regla nueva:**
+- Etiquetas de honestidad (`Caso real`, `Prototipo funcional`) van **fuera** de la imagen, como caption junto al título; las opciones interactivas se resuelven con rail tipográfico + hairlines y `layoutId`, no con grillas de cajas.
+- La regla de "cero em/en dash" alcanza también los `title` de `metadata` en todas las rutas, no solo el copy visible; usar ` | ` en títulos y `-` en rangos.
+- Si aparecen cambios externos en el working tree, verificar que sus features E2E y locators queden consistentes antes de declarar gates verdes.
+
+## 2026-12-23 · unslop T4-T7 (punto medio, buzzword, secundarias, ritmo) · lección
+
+**Qué pasó:** Quedaban tiras de ubicación con dos `·` por línea (`Buenos Aires · Madrid · Remoto`), índices `01 · tipo`, un *streamline operations* en la traducción EN, metadata vieja de "soluciones escalables", eyebrows y split-headers en `/portfolio`, `/blog` y `/ai-integrations`, y un `ScrollSection` con padding idéntico para todas las secciones.
+
+**Por qué:** Los cambios de scope parcial dejan islas del sistema anterior; la repetición exacta de padding y divisores produce el ritmo mecánico que delata un template.
+
+**Regla nueva:**
+- Máximo un `·` por línea y ninguna tira decorativa de ciudades; la base real va sola (`Buenos Aires / Remoto`).
+- Al podar eyebrows o split-headers en la home, hacer el mismo pase en las rutas secundarias en la misma tarea para no convivir dos lenguajes visuales.
+- `ScrollSection` expone `rhythm: default | tight | airy` y `divider?: boolean`; la home alterna `tight (sin rule)` → `default` → `airy` → `default` → `tight`.

@@ -23,13 +23,13 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 const description =
-  "Agencia de desarrollo de software a medida especializada en soluciones escalables, plataformas web de alta concurrencia y arquitectura cloud.";
+  "Tecnología, producto digital y marketing en un solo lugar. Ayudo a empresas, PyMEs e instituciones a vender más, ordenar su operación y ganar presencia real, en Argentina y el exterior.";
 
 export const metadata: Metadata = {
-  title: "flp-dev — Desarrollo de Software a Medida y Soluciones Escalables",
+  title: "flp-dev | Tecnología, producto digital y marketing para tu negocio",
   description,
   openGraph: {
-    title: "flp-dev — Desarrollo de Software a Medida y Soluciones Escalables",
+    title: "flp-dev | Desarrollo de Software a Medida y Soluciones Escalables",
     description,
     type: "website",
   },

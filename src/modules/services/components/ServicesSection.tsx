@@ -12,7 +12,7 @@ export function ServicesSection() {
   const { t } = useI18n();
 
   return (
-    <ScrollSection id="servicios">
+    <ScrollSection id="servicios" rhythm="airy">
       <div className="max-w-3xl">
         <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
           {t(SERVICES_COPY.title)}

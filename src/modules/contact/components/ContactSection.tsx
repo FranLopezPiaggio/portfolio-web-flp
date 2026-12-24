@@ -18,7 +18,7 @@ export function ContactSection() {
   const { t } = useI18n();
 
   return (
-    <ScrollSection id="contacto">
+    <ScrollSection id="contacto" rhythm="tight">
       <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-6">
           <h2 className="max-w-lg text-3xl font-semibold tracking-tight text-ink sm:text-4xl">

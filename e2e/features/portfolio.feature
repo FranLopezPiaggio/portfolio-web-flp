@@ -19,7 +19,7 @@ Característica: Portfolio completo
     Entonces la sección "diagnostico" está en el viewport
 
   Escenario: Cerrar el portfolio con una conversación
-    Entonces hay un enlace "Conversemos" a "mailto:hola@flp-dev.dev"
+    Entonces hay un enlace "Conversemos" a "mailto:francolp.dev@gmail.com"
 
   Escenario: Mantener el portfolio dentro de los viewports
     Dado un viewport de 320 por 740

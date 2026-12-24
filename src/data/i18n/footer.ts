@@ -22,8 +22,8 @@ export const FOOTER_COPY = {
     pt: 'Integrações de IA',
   },
   location: {
-    es: 'Buenos Aires · Madrid · Remoto',
-    en: 'Buenos Aires · Madrid · Remote',
-    pt: 'Buenos Aires · Madri · Remoto',
+    es: 'Buenos Aires / Remoto',
+    en: 'Buenos Aires / Remote',
+    pt: 'Buenos Aires / Remoto',
   },
 } satisfies Record<string, LocalizedText>;

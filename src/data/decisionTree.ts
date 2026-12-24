@@ -308,7 +308,7 @@ export const PAIN_BRANCHES: PainBranch[] = [
       pt: 'Sistemas sob medida e automações.',
     },
     serviceBody: {
-      es: 'Convertimos tu Excel interminable en un panel simple (CRM, turnero, gestión de stock o flujo interno) que se adapta a tu forma real de trabajar —y no al revés.',
+      es: 'Convertimos tu Excel interminable en un panel simple (CRM, turnero, gestión de stock o flujo interno) que se adapta a tu forma real de trabajar, y no al revés.',
       en: 'We turn your endless spreadsheet into a simple dashboard (CRM, booking, stock or internal workflow) that adapts to how you actually work, not the other way around.',
       pt: 'Transformamos sua planilha interminável em um painel simples (CRM, agendamento, estoque ou fluxo interno) que se adapta ao seu jeito real de trabalhar, e não o contrário.',
     },

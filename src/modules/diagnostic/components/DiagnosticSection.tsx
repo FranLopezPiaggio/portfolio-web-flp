@@ -48,7 +48,7 @@ export function DiagnosticSection() {
   };
 
   return (
-    <ScrollSection id="diagnostico">
+    <ScrollSection id="diagnostico" rhythm="tight" divider={false}>
       <div className="mb-14 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl">

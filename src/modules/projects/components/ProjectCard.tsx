@@ -8,12 +8,11 @@ import { SPRING_SNAPPY } from '@/shared/motion/physics';
 
 interface ProjectCardProps {
   project: FeaturedProject;
-  index: number;
   wide: boolean;
   onOpen: (project: FeaturedProject, trigger: HTMLButtonElement) => void;
 }
 
-export function ProjectCard({ project, index, wide, onOpen }: ProjectCardProps) {
+export function ProjectCard({ project, wide, onOpen }: ProjectCardProps) {
   return (
     <motion.article
       initial="rest"
@@ -51,21 +50,13 @@ export function ProjectCard({ project, index, wide, onOpen }: ProjectCardProps) 
             />
           </motion.div>
 
-          <motion.span
-            variants={{ rest: { opacity: 0, y: 6 }, hover: { opacity: 1, y: 0 } }}
-            transition={SPRING_SNAPPY}
-            className="pointer-events-none absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-md border border-rule-strong bg-canvas/85 px-3 py-2 font-mono text-[11px] tracking-[0.12em] text-ink-2 uppercase"
-          >
-            Ver caso
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </motion.span>
         </motion.div>
 
         <div className={wide ? 'flex flex-col gap-3' : 'mt-5 flex flex-col gap-3'}>
           <div className="flex items-start justify-between gap-6">
             <div>
               <p className="font-mono text-[11px] tracking-[0.12em] text-ink-4">
-                {String(index + 1).padStart(2, '0')} · {project.type}
+                {project.type}
               </p>
               <h3 className="mt-2 text-2xl font-semibold tracking-tight text-ink transition-colors group-hover:text-white sm:text-3xl">
                 {project.title}
@@ -80,6 +71,10 @@ export function ProjectCard({ project, index, wide, onOpen }: ProjectCardProps) 
               {project.valueSummary}
             </p>
           )}
+          <span className="mt-auto inline-flex items-center gap-1.5 text-xs text-ink-4 transition-colors group-hover:text-ink">
+            Ver caso
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </span>
         </div>
       </button>
     </motion.article>

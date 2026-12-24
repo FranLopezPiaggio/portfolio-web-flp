@@ -47,9 +47,6 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
             </p>
           </div>
         )}
-        <span className="pointer-events-none absolute top-3 left-3 rounded border border-rule-strong bg-canvas/85 px-2 py-1 font-mono text-[10px] tracking-[0.12em] text-ink-3 uppercase">
-          {t(project.badge === 'prototype' ? DIAGNOSTIC_COPY.badgePrototype : DIAGNOSTIC_COPY.badgeReal)}
-        </span>
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-5">
@@ -58,9 +55,10 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
           <ArrowUpRight className="h-4 w-4 shrink-0 text-ink-4 transition-colors group-hover:text-ink" />
         </div>
         <p className="text-sm leading-relaxed text-ink-3">{t(project.summary)}</p>
-        <span className="mt-auto pt-2 text-xs text-ink-4">
-          {t(DIAGNOSTIC_COPY.viewCase)}
-        </span>
+        <div className="mt-auto flex items-center justify-between pt-2 text-xs text-ink-4">
+          <span>{t(project.badge === 'prototype' ? DIAGNOSTIC_COPY.badgePrototype : DIAGNOSTIC_COPY.badgeReal)}</span>
+          <span>{t(DIAGNOSTIC_COPY.viewCase)}</span>
+        </div>
       </div>
     </button>
   );

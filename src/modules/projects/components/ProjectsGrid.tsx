@@ -33,7 +33,6 @@ export function ProjectsGrid({ projects = FEATURED_PROJECTS }: ProjectsGridProps
           <ProjectCard
             key={project.id}
             project={project}
-            index={index}
             wide={hasOddCount && index === projects.length - 1}
             onOpen={openModal}
           />

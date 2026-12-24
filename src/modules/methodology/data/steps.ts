@@ -18,9 +18,9 @@ export const METHODOLOGY_STEPS: MethodologyStep[] = [
       pt: 'Descoberta',
     },
     duration: {
-      es: 'Semanas 1 – 2',
-      en: 'Weeks 1 – 2',
-      pt: 'Semanas 1 – 2',
+      es: 'Semanas 1-2',
+      en: 'Weeks 1-2',
+      pt: 'Semanas 1-2',
     },
     summary: {
       es: 'Entendemos el negocio, auditamos sistemas actuales y fijamos métricas claras.',
@@ -53,9 +53,9 @@ export const METHODOLOGY_STEPS: MethodologyStep[] = [
       pt: 'Arquitetura e protótipo',
     },
     duration: {
-      es: 'Semanas 3 – 4',
-      en: 'Weeks 3 – 4',
-      pt: 'Semanas 3 – 4',
+      es: 'Semanas 3-4',
+      en: 'Weeks 3-4',
+      pt: 'Semanas 3-4',
     },
     summary: {
       es: 'Definimos modelo de datos, contratos de API y flujos clave antes de programar.',
@@ -88,9 +88,9 @@ export const METHODOLOGY_STEPS: MethodologyStep[] = [
       pt: 'Desenvolvimento iterativo',
     },
     duration: {
-      es: 'Semanas 5 – 12',
-      en: 'Weeks 5 – 12',
-      pt: 'Semanas 5 – 12',
+      es: 'Semanas 5-12',
+      en: 'Weeks 5-12',
+      pt: 'Semanas 5-12',
     },
     summary: {
       es: 'Entregas funcionales cada dos semanas con pruebas automatizadas desde el inicio.',
@@ -123,9 +123,9 @@ export const METHODOLOGY_STEPS: MethodologyStep[] = [
       pt: 'Testes e deploy',
     },
     duration: {
-      es: 'Semanas 13 – 14',
-      en: 'Weeks 13 – 14',
-      pt: 'Semanas 13 – 14',
+      es: 'Semanas 13-14',
+      en: 'Weeks 13-14',
+      pt: 'Semanas 13-14',
     },
     summary: {
       es: 'Validamos rendimiento bajo carga y pasamos a producción sin interrupciones.',
