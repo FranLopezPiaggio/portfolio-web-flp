@@ -5,11 +5,13 @@ import { useEffect, type RefObject } from 'react';
 export function useModalFocus(
   panelRef: RefObject<HTMLDivElement | null>,
   closeButtonRef: RefObject<HTMLButtonElement | null>,
-  onClose: () => void
+  onClose: () => void,
+  returnFocusTo?: RefObject<HTMLElement | null>
 ) {
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
-    const triggerToRestore = document.activeElement as HTMLElement | null;
+    const triggerToRestore =
+      returnFocusTo?.current ?? (document.activeElement as HTMLElement | null);
     document.body.style.overflow = 'hidden';
     closeButtonRef.current?.focus();
 
@@ -48,5 +50,5 @@ export function useModalFocus(
       document.body.style.overflow = previousOverflow;
       triggerToRestore?.focus();
     };
-  }, [panelRef, closeButtonRef, onClose]);
+  }, [panelRef, closeButtonRef, onClose, returnFocusTo]);
 }

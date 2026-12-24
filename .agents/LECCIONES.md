@@ -231,3 +231,14 @@
 - Máximo un `·` por línea y ninguna tira decorativa de ciudades; la base real va sola (`Buenos Aires / Remoto`).
 - Al podar eyebrows o split-headers en la home, hacer el mismo pase en las rutas secundarias en la misma tarea para no convivir dos lenguajes visuales.
 - `ScrollSection` expone `rhythm: default | tight | airy` y `divider?: boolean`; la home alterna `tight (sin rule)` → `default` → `airy` → `default` → `tight`.
+
+## 2026-12-24 · ub-mode P1 unificar focus trap · lección
+
+**Qué pasó:** `crapper --no-coverage` marcó `ProjectModal` con CC 21 (el pico del proyecto), mientras `CaseModal` e `InquiryModal` usaban `useModalFocus` (CC 12). `ProjectModal` tenía el mismo efecto de Escape/Tab/body-overflow/restauración de foco copiado inline; al pasar al hook con `returnFocusTo?`, su CC bajó a 9 y el total de ambos bajó de 33 a 23. `dryer` no detectó esta duplicación porque compara funciones completas, no bloques dentro de un `useEffect`.
+
+**Por qué:** Una decisión (el comportamiento de foco y teclado de los modales) estaba en dos lugares; los umbrales de `dryer` sobre funciones enteras no ven duplicados locales dentro de componentes grandes. Con `CRAP = CC²(1-cov)³ + CC`, toda función con CC ≥ 10 no puede llegar a CRAP < 10 ni con 100 % de cobertura.
+
+**Regla nueva:**
+- Todo modal nuevo consume `useModalFocus`; si necesita devolver el foco a un trigger concreto, pasa `returnFocusTo` en vez de reimplementar el efecto.
+- Para auditar duplicación, cruzar `dryer` con los CC altos de `crapper`: los bloques repetidos dentro de componentes grandes no aparecen en `dry.edn`.
+- Antes de pedir más tests para bajar CRAP, reducir CC por debajo de 10.

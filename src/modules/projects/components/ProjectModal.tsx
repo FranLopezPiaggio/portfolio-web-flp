@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useRef, useState, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -11,6 +11,7 @@ import type {
   ProjectScreenshot,
 } from '@/modules/projects/data/featuredProjects';
 import { WHATSAPP_HREF } from '@/modules/contact/data/channels';
+import { useModalFocus } from '@/modules/diagnostic/lib/useModalFocus';
 import { EASE_OUT_EXPO } from '@/shared/motion/physics';
 
 interface ProjectModalProps {
@@ -36,49 +37,7 @@ export function ProjectModal({ project, onClose, returnFocusTo }: ProjectModalPr
   const activeShot = shots[Math.min(activeIndex, shots.length - 1)];
   const titleId = `project-modal-${project.id}-title`;
 
-  useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
-    const triggerToRestore = returnFocusTo?.current;
-    document.body.style.overflow = 'hidden';
-    closeButtonRef.current?.focus();
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        onClose();
-        return;
-      }
-
-      if (event.key !== 'Tab') return;
-      const panel = panelRef.current;
-      if (!panel) return;
-
-      const focusables = panel.querySelectorAll<HTMLElement>(
-        'button, [href], input, textarea, [tabindex]:not([tabindex="-1"])'
-      );
-      if (!focusables.length) return;
-
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (!panel.contains(document.activeElement)) {
-        event.preventDefault();
-        first.focus();
-      } else if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = previousOverflow;
-      triggerToRestore?.focus();
-    };
-  }, [onClose, returnFocusTo]);
+  useModalFocus(panelRef, closeButtonRef, onClose, returnFocusTo);
 
   return createPortal(
     <motion.div
