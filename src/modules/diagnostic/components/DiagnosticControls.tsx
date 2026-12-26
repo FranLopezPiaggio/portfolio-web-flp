@@ -2,54 +2,47 @@
 
 import { motion } from 'motion/react';
 import { DIAGNOSTIC_COPY } from '@/data/i18n/diagnostic';
-import { PAIN_BRANCHES, type PainBranch, type PainBranchId, type SubOption } from '@/data/decisionTree';
+import { PAIN_BRANCHES, type PainBranch, type PainBranchId } from '@/data/decisionTree';
 import { useI18n } from '@/shared/i18n';
 import { SPRING_SNAPPY } from '@/shared/motion/physics';
+import { useReducedMotion } from '@/shared/motion/useReducedMotion';
 
 interface DiagnosticControlsProps {
-  branch: PainBranch;
-  subOption: SubOption | null;
+  branch: PainBranch | null;
   onSelectBranch: (id: PainBranchId) => void;
   onSelectSubOption: (id: string) => void;
 }
 
 export function DiagnosticControls({
   branch,
-  subOption,
   onSelectBranch,
   onSelectSubOption,
 }: DiagnosticControlsProps) {
   const { t } = useI18n();
+  const prefersReducedMotion = useReducedMotion();
+  const labelTransition = prefersReducedMotion ? { duration: 0 } : SPRING_SNAPPY;
 
-  return (
-    <div className="space-y-10">
+  if (!branch) {
+    return (
       <div>
         <div className="flex flex-wrap gap-x-8 border-b border-rule">
-          {PAIN_BRANCHES.map((item) => {
-            const active = item.id === branch.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onSelectBranch(item.id)}
-                aria-pressed={active}
-                className="relative inline-flex min-h-[52px] items-baseline gap-2 whitespace-nowrap text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          {PAIN_BRANCHES.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onSelectBranch(item.id)}
+              className="relative inline-flex min-h-[52px] items-baseline gap-2 whitespace-nowrap text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <span className="text-xs text-ink-4">{t(item.shortTag)}</span>
+              <motion.span
+                layoutId={`wizard-branch-${item.id}`}
+                transition={labelTransition}
+                className="text-sm text-ink-3"
               >
-                <span className="text-xs text-ink-4">{t(item.shortTag)}</span>
-                <span className={`text-sm ${active ? 'font-medium text-ink' : 'text-ink-3'}`}>
-                  {t(item.label)}
-                </span>
-                {active && (
-                  <motion.span
-                    layoutId="pain-branch-indicator"
-                    transition={SPRING_SNAPPY}
-                    aria-hidden="true"
-                    className="absolute right-0 -bottom-px left-0 h-px bg-accent"
-                  />
-                )}
-              </button>
-            );
-          })}
+                {t(item.label)}
+              </motion.span>
+            </button>
+          ))}
         </div>
 
         <div className="mt-3 flex justify-end">
@@ -62,35 +55,29 @@ export function DiagnosticControls({
           </button>
         </div>
       </div>
+    );
+  }
 
-      <div>
-        <p className="text-sm text-ink-3">{t(DIAGNOSTIC_COPY.chooseSubOption)}</p>
-        <div className="mt-4 divide-y divide-rule border-y border-rule">
-          {branch.subOptions.map((option) => {
-            const active = option.id === subOption?.id;
-            return (
-              <button
-                key={option.id}
-                type="button"
-                onClick={() => onSelectSubOption(option.id)}
-                aria-pressed={active}
-                className="relative flex min-h-[56px] w-full items-center px-2 py-3 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                {active && (
-                  <motion.span
-                    layoutId="sub-option-indicator"
-                    transition={SPRING_SNAPPY}
-                    aria-hidden="true"
-                    className="absolute inset-y-0 left-0 w-px bg-accent"
-                  />
-                )}
-                <span className={`text-sm leading-snug ${active ? 'font-medium text-ink' : 'text-ink-3'}`}>
-                  {t(option.label)}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+  return (
+    <div>
+      <p className="text-sm text-ink-3">{t(DIAGNOSTIC_COPY.chooseSubOption)}</p>
+      <div className="mt-4 divide-y divide-rule border-y border-rule">
+        {branch.subOptions.map((option) => (
+          <button
+            key={option.id}
+            type="button"
+            onClick={() => onSelectSubOption(option.id)}
+            className="flex min-h-[56px] w-full items-center px-2 py-3 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <motion.span
+              layoutId={`wizard-sub-${option.id}`}
+              transition={labelTransition}
+              className="text-sm leading-snug text-ink-3"
+            >
+              {t(option.label)}
+            </motion.span>
+          </button>
+        ))}
       </div>
     </div>
   );

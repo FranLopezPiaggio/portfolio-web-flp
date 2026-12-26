@@ -26,6 +26,26 @@ export const DIAGNOSTIC_COPY = {
     en: 'Starting point',
     pt: 'Ponto de partida',
   },
+  chosenPath: {
+    es: 'Respuestas elegidas',
+    en: 'Your answers',
+    pt: 'Respostas escolhidas',
+  },
+  goBack: {
+    es: 'Volver atrás',
+    en: 'Go back',
+    pt: 'Voltar',
+  },
+  backLabel: {
+    es: 'Volver',
+    en: 'Back',
+    pt: 'Voltar',
+  },
+  closingTitle: {
+    es: '¿Empezamos por tu caso?',
+    en: 'Shall we start with yours?',
+    pt: 'Começamos pelo seu caso?',
+  },
   chooseSubOption: {
     es: 'Elegí el escenario que más se parece al tuyo:',
     en: 'Choose the scenario that closest matches yours:',

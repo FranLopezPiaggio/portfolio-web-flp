@@ -11,8 +11,20 @@ When('elijo la rama {string}', async ({ page }, label: string) => {
     .click();
 });
 
+When('elijo la sub-opción {string}', async ({ page }, label: string) => {
+  await page
+    .locator('#diagnostico')
+    .getByRole('button', { name: new RegExp(label) })
+    .first()
+    .click();
+});
+
 Then('el diagnóstico muestra {string}', async ({ page }, text: string) => {
   await expect(page.locator('#diagnostico')).toContainText(text);
+});
+
+Then('el diagnóstico no muestra {string}', async ({ page }, text: string) => {
+  await expect(page.locator('#diagnostico')).not.toContainText(text);
 });
 
 Then('el proyecto del diagnóstico {string} está visible', async ({ page }, title: string) => {

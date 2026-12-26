@@ -3,18 +3,45 @@ Característica: Flujo interactivo de diagnóstico
   Antecedentes:
     Dado estoy en la página principal
 
-  Escenario: Arrancar con la rama vender y casos visibles
+  Escenario: Arrancar el wizard en el paso de ramas
+    Entonces el diagnóstico muestra "Necesito vender más"
+    Y el diagnóstico muestra "Es otra cosa / Tengo un mix"
+    Y el diagnóstico no muestra "E-commerce y catálogos pensados para cerrar."
+
+  Escenario: Recorrer el flujo por pasos hasta los casos
+    Cuando elijo la rama "Necesito vender más"
+    Y elijo la sub-opción "Me consultan mucho, pero se me pierden pedidos"
     Entonces el diagnóstico muestra "E-commerce y catálogos pensados para cerrar."
     Y el proyecto del diagnóstico "Origen Mates" está visible
 
-  Escenario: Cambiar de rama y actualizar el contexto de WhatsApp
+  Escenario: Actualizar el contexto de WhatsApp al completar el flujo
     Cuando elijo la rama "Necesito ordenarme"
+    Y elijo la sub-opción "Llevo turnos, pedidos o stock en planillas y chats"
     Entonces el diagnóstico muestra "Sistemas a medida y automatizaciones."
     Y el caso "Panel de turnos y clientes" tiene la etiqueta "Prototipo funcional"
     Y el enlace de WhatsApp incluye "Necesito ordenarme > Llevo turnos, pedidos o stock en planillas y chats"
 
+  Escenario: Cerrar el flujo con la banda de CTA final
+    Cuando elijo la rama "Necesito vender más"
+    Y elijo la sub-opción "Quiero vender 24/7 con tienda online propia"
+    Entonces el diagnóstico muestra "¿Empezamos por tu caso?"
+    Y el enlace de WhatsApp incluye "Necesito vender más > Quiero vender 24/7 con tienda online propia"
+
+  Escenario: Volver del cierre a las sub-opciones
+    Cuando elijo la rama "Necesito vender más"
+    Y elijo la sub-opción "Me consultan mucho, pero se me pierden pedidos"
+    Y hago clic en el botón "Volver" de la sección "diagnostico"
+    Entonces el diagnóstico muestra "Elegí el escenario que más se parece al tuyo:"
+
+  Escenario: Volver al paso de ramas desde la sub-opción
+    Cuando elijo la rama "Necesito vender más"
+    Y hago clic en el botón "Volver" de la sección "diagnostico"
+    Entonces el diagnóstico muestra "Es otra cosa / Tengo un mix"
+
   Escenario: Abrir y cerrar el detalle comercial de un caso
-    Cuando abro el caso "Origen Mates"
+    Cuando elijo la rama "Necesito vender más"
+    Y elijo la sub-opción "Me consultan mucho, pero se me pierden pedidos"
+    Y abro el caso "Origen Mates"
     Entonces el diálogo del caso muestra "El problema"
     Y el diálogo del caso muestra "Qué construimos"
     Y el diálogo del caso muestra "Impacto / Qué cambió"
