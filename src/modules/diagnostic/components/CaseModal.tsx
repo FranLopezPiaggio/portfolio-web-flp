@@ -15,10 +15,11 @@ import { useModalFocus } from '@/modules/diagnostic/lib/useModalFocus';
 
 interface CaseModalProps {
   project: ProjectReference;
+  accent?: string;
   onClose: () => void;
 }
 
-export function CaseModal({ project, onClose }: CaseModalProps) {
+export function CaseModal({ project, accent, onClose }: CaseModalProps) {
   const { locale, t } = useI18n();
   const prefersReducedMotion = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -53,7 +54,7 @@ export function CaseModal({ project, onClose }: CaseModalProps) {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
         transition={{ duration: prefersReducedMotion ? 0 : 0.24, ease: EASE_OUT_EXPO }}
-        className="relative flex h-[90svh] w-[95vw] flex-col overflow-y-auto rounded-xl border border-rule-strong bg-surface text-ink lg:h-[80vh] lg:w-[80vw] lg:max-w-6xl lg:flex-row lg:overflow-hidden"
+        className="relative flex h-[90svh] w-[95vw] flex-col overflow-y-auto rounded-xl border border-rule-strong bg-surface-chat text-ink lg:h-[80vh] lg:w-[80vw] lg:max-w-6xl lg:flex-row lg:overflow-hidden"
       >
         <button
           ref={closeButtonRef}
@@ -113,7 +114,8 @@ export function CaseModal({ project, onClose }: CaseModalProps) {
               href={buildCaseWhatsAppHref(locale, project.title)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-cta px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cta-hover active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              style={accent ? { borderColor: accent } : undefined}
+              className={`inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-cta px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cta-hover active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${accent ? 'border' : ''}`}
             >
               <MessageCircle className="h-4 w-4" />
               {t(DIAGNOSTIC_COPY.whatsappCta)}

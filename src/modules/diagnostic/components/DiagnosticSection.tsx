@@ -126,7 +126,7 @@ export function DiagnosticSection() {
             <motion.div
               key={`step-result-${branch.id}-${subOption.id}`}
               {...panelMotion}
-              className="mt-10 border-t border-rule pt-10"
+              className="mt-10 rounded-2xl border border-rule bg-surface-chat p-6 sm:p-10"
             >
               <div className="max-w-2xl">
                 <h3 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
@@ -145,7 +145,7 @@ export function DiagnosticSection() {
                 </ul>
               </div>
 
-              <div className="mt-12 border-t border-rule pt-10">
+              <div className="mt-10 border-t border-rule pt-8">
                 <h4 className="text-lg font-semibold tracking-tight text-ink sm:text-xl">
                   {t(DIAGNOSTIC_COPY.closingTitle)}
                 </h4>
@@ -154,7 +154,8 @@ export function DiagnosticSection() {
                     href={buildDiagnosticWhatsAppHref(locale, branch, subOption)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-md bg-cta px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cta-hover active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    style={{ borderColor: branch.accent }}
+                    className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-md border bg-cta px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cta-hover active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     <MessageCircle className="h-4 w-4" />
                     {t(DIAGNOSTIC_COPY.whatsappCta)}
@@ -170,10 +171,10 @@ export function DiagnosticSection() {
                 </div>
               </div>
 
-              <div className="mt-14">
+              <div className="mt-10">
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                   {branch.projects.map((project) => (
-                    <ProjectCard key={project.id} project={project} onSelect={setSelectedCase} />
+                    <ProjectCard key={project.id} project={project} accent={branch.accent} onSelect={setSelectedCase} />
                   ))}
                 </div>
               </div>
@@ -185,10 +186,10 @@ export function DiagnosticSection() {
       <SampleBand />
 
       <AnimatePresence>
-        {selectedCase && <CaseModal project={selectedCase} onClose={closeCase} />}
+        {selectedCase && <CaseModal project={selectedCase} accent={branch?.accent} onClose={closeCase} />}
       </AnimatePresence>
       <AnimatePresence>
-        {inquiryOpen && <InquiryModal context={contextText} onClose={closeInquiry} />}
+        {inquiryOpen && <InquiryModal context={contextText} accent={branch?.accent} onClose={closeInquiry} />}
       </AnimatePresence>
     </ScrollSection>
   );

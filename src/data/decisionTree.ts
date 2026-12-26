@@ -24,6 +24,8 @@ export interface PainBranch {
   id: PainBranchId;
   label: LocalizedText;
   shortTag: LocalizedText;
+  /** Solid accent color for the branch (no gradients, no neon). */
+  accent: string;
   subOptions: SubOption[];
   serviceTitle: LocalizedText;
   serviceBody: LocalizedText;
@@ -199,6 +201,7 @@ export const PAIN_BRANCHES: PainBranch[] = [
     id: 'vender',
     label: { es: 'Necesito vender más', en: 'I need to sell more', pt: 'Preciso vender mais' },
     shortTag: { es: 'Ventas', en: 'Sales', pt: 'Vendas' },
+    accent: '#F59E0B',
     subOptions: [
       {
         id: 'pedidos-perdidos',
@@ -261,6 +264,7 @@ export const PAIN_BRANCHES: PainBranch[] = [
     id: 'ordenar',
     label: { es: 'Necesito ordenarme', en: 'I need to get organized', pt: 'Preciso me organizar' },
     shortTag: { es: 'Operación', en: 'Operations', pt: 'Operação' },
+    accent: 'var(--accent)',
     subOptions: [
       {
         id: 'planillas-chats',
@@ -327,6 +331,7 @@ export const PAIN_BRANCHES: PainBranch[] = [
       pt: 'Preciso ser encontrado',
     },
     shortTag: { es: 'Presencia', en: 'Presence', pt: 'Presença' },
+    accent: '#14B8A6',
     subOptions: [
       {
         id: 'google-maps',
@@ -389,6 +394,7 @@ export const PAIN_BRANCHES: PainBranch[] = [
     id: 'alcance',
     label: { es: 'Necesito más alcance', en: 'I need more reach', pt: 'Preciso de mais alcance' },
     shortTag: { es: 'Alcance', en: 'Reach', pt: 'Alcance' },
+    accent: '#16A34A',
     subOptions: [
       {
         id: 'poco-conocido',

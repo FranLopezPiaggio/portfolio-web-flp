@@ -52,7 +52,7 @@ export function SampleBand() {
 
         <div className="lg:col-span-6">
           {confirmed ? (
-            <p role="status" className="rounded-md border border-rule-strong bg-surface/60 p-5 text-sm leading-relaxed text-ink-2">
+            <p role="status" className="rounded-md border border-rule-strong bg-surface-chat p-5 text-sm leading-relaxed text-ink-2">
               {t(DIAGNOSTIC_COPY.sampleConfirmation)}
             </p>
           ) : (

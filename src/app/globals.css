@@ -4,6 +4,7 @@
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-surface-chat: var(--surface-chat);
   --color-surface-input: var(--surface-input);
 
   --color-ink: var(--ink);
@@ -32,6 +33,7 @@
   --canvas: #060607;
   --surface: #0B0B0E;
   --surface-2: #101014;
+  --surface-chat: #0D0D12;
   --surface-input: #070709;
 
   --ink: #F4F4F6;

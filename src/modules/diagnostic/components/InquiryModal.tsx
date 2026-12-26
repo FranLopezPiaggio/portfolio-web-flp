@@ -13,6 +13,7 @@ import { useModalFocus } from '@/modules/diagnostic/lib/useModalFocus';
 
 interface InquiryModalProps {
   context: string;
+  accent?: string;
   onClose: () => void;
 }
 
@@ -20,7 +21,7 @@ const inputClass =
   'mt-2 min-h-[46px] w-full rounded-md border border-rule-strong bg-surface-input px-3 py-2.5 text-sm text-ink placeholder:text-ink-4 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent disabled:opacity-55 disabled:cursor-not-allowed';
 const labelClass = 'block font-mono text-[11px] tracking-[0.1em] text-ink-3 uppercase';
 
-export function InquiryModal({ context, onClose }: InquiryModalProps) {
+export function InquiryModal({ context, accent, onClose }: InquiryModalProps) {
   const { locale, t } = useI18n();
   const prefersReducedMotion = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -85,7 +86,7 @@ export function InquiryModal({ context, onClose }: InquiryModalProps) {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
         transition={{ duration: prefersReducedMotion ? 0 : 0.24, ease: EASE_OUT_EXPO }}
-        className="relative max-h-[90svh] w-[95vw] max-w-xl overflow-y-auto rounded-xl border border-rule-strong bg-surface p-6 text-ink sm:p-8"
+        className="relative max-h-[90svh] w-[95vw] max-w-xl overflow-y-auto rounded-xl border border-rule-strong bg-surface-chat p-6 text-ink sm:p-8"
       >
         <button
           ref={closeButtonRef}
@@ -187,7 +188,8 @@ export function InquiryModal({ context, onClose }: InquiryModalProps) {
 
             <button
               type="submit"
-              className="inline-flex min-h-[46px] w-full items-center justify-center rounded-md bg-cta px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cta-hover active:scale-[0.99] disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
+              style={accent ? { borderColor: accent } : undefined}
+              className={`inline-flex min-h-[46px] w-full items-center justify-center rounded-md bg-cta px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cta-hover active:scale-[0.99] disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer ${accent ? 'border' : ''}`}
               disabled={submitting}
               aria-busy={submitting}
             >
