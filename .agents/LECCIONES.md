@@ -242,3 +242,13 @@
 - Todo modal nuevo consume `useModalFocus`; si necesita devolver el foco a un trigger concreto, pasa `returnFocusTo` en vez de reimplementar el efecto.
 - Para auditar duplicación, cruzar `dryer` con los CC altos de `crapper`: los bloques repetidos dentro de componentes grandes no aparecen en `dry.edn`.
 - Antes de pedir más tests para bajar CRAP, reducir CC por debajo de 10.
+
+## 2026-12-24 · Neon + Better Auth · lección
+
+**Qué pasó:** `neon init/deploy` dejó Neon Auth (Managed Better Auth) con el SDK `@neon/auth` en Next 16 (`proxy.ts`, `auth.handler()`, `createNeonAuth`). Dos trampas: (1) instanciar `createNeonAuth` a nivel de módulo hacía fallar `next build` en CI sin `.env.local` (el módulo de `proxy.ts` y `/admin` se evalúan en build); (2) el matcher catch-all recomendado por la doc protegía también `/images/*`, `/dune-bw-bg.mp4` y `/svgs/*`, redirigiendo assets a login para anónimos.
+
+**Por qué:** El build de Next evalúa los módulos de ruta/proxy, y `createNeonAuth` valida el secreto al construirse; el middleware de Neon Auth protege todo lo que no esté en `publicRoutes` sin distinguir assets.
+
+**Regla nueva:**
+- En `src/lib/auth/server.ts` la instancia se crea perezosa (`getAuth()`); el proxy y los handlers la resuelven por request. Sin env: build OK, sitio público 200, `/admin` redirige a login; los handlers tiran error (fail closed).
+- El matcher de `src/proxy.ts` excluye extensiones de archivo (`.*\\..*`) además de `_next/static`, `_next/image` y `favicon.ico`; al sumar rutas públicas, agregarlas a `publicRoutes` y a `PUBLIC_ROUTES`.
