@@ -5,7 +5,7 @@ import { ArrowRight } from 'lucide-react';
 import { DIAGNOSTIC_COPY } from '@/data/i18n/diagnostic';
 import { PAIN_BRANCHES, type PainBranch, type PainBranchId } from '@/data/decisionTree';
 import { useI18n } from '@/shared/i18n';
-import { SPRING_SNAPPY } from '@/shared/motion/physics';
+import { DUR, EASE_OUT_EXPO, SPRING_SNAPPY } from '@/shared/motion/physics';
 import { useReducedMotion } from '@/shared/motion/useReducedMotion';
 
 interface DiagnosticControlsProps {
@@ -29,34 +29,40 @@ export function DiagnosticControls({
   if (!branch) {
     return (
       <div>
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="flex flex-wrap items-center justify-center gap-4 py-6">
           {PAIN_BRANCHES.map((item, index) => (
-            <button
+            <motion.button
               key={item.id}
               type="button"
               onClick={() => onSelectBranch(item.id)}
-              className={optionBase}
+              animate={prefersReducedMotion ? undefined : { y: [0, -6, 0] }}
+              transition={
+                prefersReducedMotion
+                  ? undefined
+                  : {
+                      duration: 4 + index * 0.35,
+                      repeat: Infinity,
+                      ease: EASE_OUT_EXPO,
+                      delay: index * 0.2,
+                    }
+              }
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.05, y: 0 }}
+              className={`inline-flex min-h-[52px] items-baseline gap-3 rounded-full border border-rule bg-surface/70 px-6 py-3 text-left transition-[border-color,background-color] duration-200 hover:border-rule-strong hover:bg-surface-chat cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent poster-highlight`}
             >
               <span aria-hidden="true" className="font-mono text-xs tabular-nums text-ink-4">
                 0{index + 1}
               </span>
-              <span className="min-w-0">
-                <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-ink-4">
-                  {t(item.shortTag)}
-                </span>
-                <motion.span
-                  layoutId={`wizard-branch-${item.id}`}
-                  transition={labelTransition}
-                  className="mt-1 block text-[clamp(1.05rem,1.8vw,1.35rem)] font-semibold leading-snug tracking-tight text-ink"
-                >
-                  {t(item.label)}
-                </motion.span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-4">
+                {t(item.shortTag)}
               </span>
-              <ArrowRight
-                aria-hidden="true"
-                className="ml-auto h-4 w-4 shrink-0 self-center text-ink-4 opacity-0 transition-opacity group-hover:opacity-100"
-              />
-            </button>
+              <motion.span
+                layoutId={`wizard-branch-${item.id}`}
+                transition={labelTransition}
+                className="text-[clamp(1.05rem,1.8vw,1.35rem)] font-semibold tracking-tight text-ink"
+              >
+                {t(item.label)}
+              </motion.span>
+            </motion.button>
           ))}
         </div>
 
