@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from "lucide-react";
 import { MAILTO_HREF } from '@/modules/contact/data/channels';
 import { AI_USE_CASES } from '@/modules/ai/data/useCases';
 
@@ -7,7 +7,7 @@ export function AiIntegrationsPage() {
     <section className="pb-28 sm:pb-36">
       <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
         <header className="max-w-3xl border-b border-rule pb-14 pt-16 sm:pt-24">
-          <h1 className="max-w-4xl text-[clamp(2.8rem,6vw,5rem)] leading-[0.98] font-semibold tracking-[-0.035em] text-ink">
+          <h1 className="max-w-4xl text-[clamp(2.1rem,4vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-ink">
             AI integrada en flujos de trabajo
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-3">
@@ -60,7 +60,7 @@ export function AiIntegrationsPage() {
               className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-cta px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cta-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Conversemos sobre su flujo
-              <ArrowUpRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" />
             </a>
           </div>
         </div>

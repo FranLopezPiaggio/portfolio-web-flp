@@ -48,7 +48,7 @@ export function Hero({ onNavigate }: HeroProps) {
                   animate: { y: 0 },
                   transition: { duration: DUR.slow, ease: EASE_OUT_EXPO, delay: 0.06 },
                 })}
-            className="mt-7 text-[clamp(2.1rem,3.4vw,2.75rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-ink"
+            className="mt-7 text-[clamp(2.1rem,4vw,3rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-ink"
           >
             <span className="block">{t(HERO_COPY.h1Line1)}</span>
             <span className="block">{t(HERO_COPY.h1Line2)}</span>

@@ -3,7 +3,7 @@
 import { useCallback, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, MessageCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, MessageCircle } from 'lucide-react';
 import { DIAGNOSTIC_COPY } from '@/data/i18n/diagnostic';
 import { PAIN_BRANCHES, type PainBranchId, type ProjectReference } from '@/data/decisionTree';
 import { useI18n } from '@/shared/i18n';
@@ -62,7 +62,7 @@ export function DiagnosticSection() {
 
   return (
     <ScrollSection id="diagnostico" rhythm="tight" divider={false}>
-      <div className="mb-14 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <div className="mb-14 flex max-w-3xl flex-col gap-6">
         <div>
           <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             {t(DIAGNOSTIC_COPY.title)}
@@ -74,10 +74,10 @@ export function DiagnosticSection() {
 
         <Link
           href="/portfolio"
-          className="inline-flex min-h-[44px] items-center gap-2 self-start border-b border-rule-strong text-sm font-medium text-ink-2 transition-colors hover:border-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent lg:self-auto"
+          className="inline-flex min-h-[44px] w-fit items-center gap-2 self-start border-b border-rule-strong text-sm font-medium text-ink-2 transition-colors hover:border-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           {t(DIAGNOSTIC_COPY.allCases)}
-          <ArrowUpRight className="h-4 w-4" />
+          <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
 
@@ -101,7 +101,7 @@ export function DiagnosticSection() {
           </div>
         )}
 
-        <AnimatePresence mode="popLayout" initial={false}>
+        <AnimatePresence mode="wait" initial={false}>
           {!branch && (
             <motion.div key="step-branch" {...panelMotion} className="mt-2">
               <DiagnosticControls

@@ -4,14 +4,13 @@ interface ScrollSectionProps {
   id: string;
   children: ReactNode;
   className?: string;
-  rhythm?: 'default' | 'tight' | 'airy';
+  rhythm?: 'default' | 'tight';
   divider?: boolean;
 }
 
 const RHYTHM: Record<NonNullable<ScrollSectionProps['rhythm']>, string> = {
-  default: 'py-28 sm:py-36 lg:py-44',
-  tight: 'py-20 sm:py-24 lg:py-28',
-  airy: 'py-32 sm:py-44 lg:py-52',
+  default: 'py-20 sm:py-28',
+  tight: 'py-14 sm:py-20',
 };
 
 export function ScrollSection({

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from "lucide-react";
 import {
   BLOG_ARTICLES,
   type BlogArticle,
@@ -14,7 +14,7 @@ export function BlogIndexPage() {
     <section className="pb-28 sm:pb-36">
       <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
         <header className="max-w-3xl border-b border-rule pb-14 pt-16 sm:pt-24">
-          <h1 className="max-w-4xl text-[clamp(2.8rem,6vw,5rem)] leading-[0.98] font-semibold tracking-[-0.035em] text-ink">
+          <h1 className="max-w-4xl text-[clamp(2.1rem,4vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-ink">
             Notas de ingeniería
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-3">
@@ -59,7 +59,7 @@ function ArticleRow({ article, index }: { article: BlogArticle; index: number })
             className="inline-flex items-start gap-3 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           >
             {article.title}
-            <ArrowUpRight className="h-5 w-5 shrink-0 text-ink-4 transition-colors group-hover:text-accent" />
+            <ArrowRight className="h-5 w-5 shrink-0 text-ink-4 transition-colors group-hover:text-accent" />
           </Link>
         </h2>
         <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-2">

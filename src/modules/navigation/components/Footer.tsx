@@ -21,9 +21,9 @@ export function Footer({ onNavigate, homeHref = "" }: FooterProps) {
       <div className="mx-auto max-w-[1200px] px-6 py-20 lg:px-8 lg:py-24">
         <div className="grid gap-14 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <p className="max-w-2xl text-[clamp(1.9rem,4.2vw,3.4rem)] leading-[1.04] font-semibold tracking-[-0.03em] text-ink">
+            <h2 className="max-w-2xl text-[clamp(1.6rem,3vw,2.25rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-ink">
               {t(FOOTER_COPY.headline)}
-            </p>
+            </h2>
             <a
               href="mailto:francolp.dev@gmail.com"
               className="mt-8 inline-flex min-h-[44px] items-center font-mono text-sm text-ink-2 underline decoration-rule-strong underline-offset-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
