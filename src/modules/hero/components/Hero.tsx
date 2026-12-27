@@ -5,7 +5,7 @@ import { ArrowRight, ArrowDown } from 'lucide-react';
 import { HERO_COPY } from '@/data/i18n/hero';
 import { useI18n } from '@/shared/i18n';
 import { useReducedMotion } from '@/shared/motion/useReducedMotion';
-import { MaskedText, Magnetic } from '@/shared/motion';
+import { MaskedText, Magnetic, GlyphField } from '@/shared/motion';
 import { DUR, EASE_OUT_EXPO } from '@/shared/motion/physics';
 import type { SectionId } from '@/shared/types/section';
 
@@ -30,7 +30,8 @@ export function Hero({ onNavigate }: HeroProps) {
       id="inicio"
       className="relative flex min-h-[88svh] items-end pt-24 pb-32"
     >
-      <div className="mx-auto w-full max-w-[1200px] px-6 lg:px-8">
+      <GlyphField />
+      <div className="relative z-10 mx-auto w-full max-w-[1200px] px-6 lg:px-8">
         <div className="max-w-[1200px]" data-hero-reveal="true">
           <motion.p
             data-hero-reveal="true"
