@@ -1,3 +1,4 @@
+import { MaskedText } from '@/shared/motion';
 import { ScrollSection } from '@/shared/ui';
 
 const STATEMENTS = [
@@ -18,9 +19,11 @@ export function AboutSection() {
     <ScrollSection id="nosotros">
       <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-7">
-          <h2 className="max-w-xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Células compactas de ingenieros y diseñadores senior
-          </h2>
+          <MaskedText
+            as="h2"
+            lines={['Células compactas de ingenieros y diseñadores senior']}
+            className="max-w-xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl"
+          />
           <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-3">
             flp-dev es una agencia de desarrollo de software a medida para empresas en
             crecimiento. Entendemos el problema de negocio, diseñamos la arquitectura y dejamos
