@@ -36,7 +36,7 @@ export function ContactSection() {
                 <span className="font-mono text-[11px] tracking-[0.14em] text-ink-4 uppercase">
                   {t(CONTACT_COPY.email)}
                 </span>
-                <span className="mt-2 block truncate text-xl font-medium text-ink transition-colors group-hover:text-white sm:text-2xl">
+                <span className="mt-2 block truncate text-xl font-medium text-ink sm:text-2xl">
                   {CONTACT_EMAIL}
                 </span>
               </span>
@@ -53,7 +53,7 @@ export function ContactSection() {
                 <span className="font-mono text-[11px] tracking-[0.14em] text-ink-4 uppercase">
                   {t(CONTACT_COPY.whatsapp)}
                 </span>
-                <span className="mt-2 block text-xl font-medium tabular-nums text-ink transition-colors group-hover:text-white sm:text-2xl">
+                <span className="mt-2 block text-xl font-medium tabular-nums text-ink sm:text-2xl">
                   {WHATSAPP_DISPLAY}
                 </span>
               </span>
