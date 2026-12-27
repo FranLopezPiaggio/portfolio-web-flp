@@ -49,7 +49,7 @@ Locked design system. Future Hallmark runs read this file first; pages defer to 
 
 ## Typography
 
-Three committed faces: Plus Jakarta Sans (display), DM Sans (body), JetBrains Mono (labels, numbers, technical metadata). Display is roman only. Hero H1 `clamp(2.1rem, 4vw, 3rem)` at `-0.03em`; section H2 `3xl/4xl`; body 15–16px with 45–75 characters per line. Mono is reserved for indices, data, status badges and field labels — **one decorative eyebrow per page** (the Hero); never above every section.
+Three committed faces: Plus Jakarta Sans (display), DM Sans (body), JetBrains Mono (labels, numbers, technical metadata). Display is roman only. Hero H1 statement `clamp(2.4rem, 5.5vw, 4.75rem)` at `-0.035em` (display XL, only the home Hero); secondary H1 ≤ `3.5rem`; footer headline `h2` ≤ `2.25rem`; section H2 `3xl/4xl`; body 15–16px with 45–75 characters per line. Mono is reserved for indices, data, status badges and field labels — **one decorative eyebrow per page** (the Hero); never above every section.
 
 ## Layout
 

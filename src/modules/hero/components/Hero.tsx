@@ -5,6 +5,7 @@ import { ArrowRight, ArrowDown } from 'lucide-react';
 import { HERO_COPY } from '@/data/i18n/hero';
 import { useI18n } from '@/shared/i18n';
 import { useReducedMotion } from '@/shared/motion/useReducedMotion';
+import { MaskedText, Magnetic } from '@/shared/motion';
 import { DUR, EASE_OUT_EXPO } from '@/shared/motion/physics';
 import type { SectionId } from '@/shared/types/section';
 
@@ -39,20 +40,12 @@ export function Hero({ onNavigate }: HeroProps) {
             {t(HERO_COPY.eyebrow)}
           </motion.p>
 
-          <motion.h1
-            data-hero-reveal="true"
-            {...(prefersReducedMotion
-              ? {}
-              : {
-                  initial: { y: 10 },
-                  animate: { y: 0 },
-                  transition: { duration: DUR.slow, ease: EASE_OUT_EXPO, delay: 0.06 },
-                })}
-            className="mt-7 text-[clamp(2.1rem,4vw,3rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-ink"
-          >
-            <span className="block">{t(HERO_COPY.h1Line1)}</span>
-            <span className="block">{t(HERO_COPY.h1Line2)}</span>
-          </motion.h1>
+          <MaskedText
+            as="h1"
+            lines={[t(HERO_COPY.h1Line1), t(HERO_COPY.h1Line2)]}
+            delay={0.06}
+            className="mt-7 text-[clamp(2.4rem,5.5vw,4.75rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-ink"
+          />
 
           <motion.p
             data-hero-reveal="true"
@@ -67,14 +60,16 @@ export function Hero({ onNavigate }: HeroProps) {
             {...reveal(0.18)}
             className="mt-10 flex flex-wrap items-center gap-4"
           >
-            <button
-              type="button"
-              onClick={() => onNavigate('diagnostico')}
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-cta px-6 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-cta-hover active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
-            >
-              <span>{t(HERO_COPY.primaryCta)}</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
+            <Magnetic className="inline-flex">
+              <button
+                type="button"
+                onClick={() => onNavigate('diagnostico')}
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-cta px-6 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-cta-hover active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
+              >
+                <span>{t(HERO_COPY.primaryCta)}</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </Magnetic>
 
             <button
               type="button"
