@@ -252,3 +252,14 @@
 **Regla nueva:**
 - En `src/lib/auth/server.ts` la instancia se crea perezosa (`getAuth()`); el proxy y los handlers la resuelven por request. Sin env: build OK, sitio público 200, `/admin` redirige a login; los handlers tiran error (fail closed).
 - El matcher de `src/proxy.ts` excluye extensiones de archivo (`.*\\..*`) además de `_next/static`, `_next/image` y `favicon.ico`; al sumar rutas públicas, agregarlas a `publicRoutes` y a `PUBLIC_ROUTES`.
+
+## 2026-12-26 · Cartelera depth CSS-only · lección
+
+**Qué pasó:** TASK-020/021 convirtió el wizard del diagnóstico en cartelera con profundidad 3D solo CSS. Dos trampas: (1) `DIAGNOSTIC_COPY` termina en `satisfies Record<string, LocalizedText>` — cualquier propiedad nueva que no sea `{es,en,pt}` (arrays de pasos, por ejemplo) rompe el typecheck en la definición, no en el uso; (2) los pseudo-elementos de `.poster-stack` con `z-index:-1` pueden pintarse por detrás del fondo del ancestro si nadie crea stacking context — el wrapper necesita `isolation: isolate` (`isolate` en Tailwind).
+
+**Por qué:** el `satisfies` valida la forma completa del objeto literal en el lugar de la definición; y sin stacking context, el `z-index` negativo se pinta por debajo del background del primer ancestro que pinte uno.
+
+**Regla nueva:**
+- Copy i18n: si una pieza de copy no es `LocalizedText` (listas, arrays), va en un export propio junto al objeto `satisfies`, nunca dentro.
+- Depth CSS-only: `.poster-stack` siempre junto a `isolate`; el tilt va en `@media (hover:hover) and (prefers-reduced-motion: no-preference)`; profundidad sin sombras difusas = capas apiladas + inset hairline + texturas (grain feTurbulence, dot-grid).
+- Color de rama: solo vía `BRANCH_TOKENS` (var de tokens documentados en globals.css); franja 2px + chip + kicker + wash `color-mix` al 8%; nunca en bordes de CTA.
