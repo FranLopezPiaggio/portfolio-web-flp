@@ -4,6 +4,7 @@ import { ContactSection } from '@/modules/contact';
 import { DiagnosticSection } from '@/modules/diagnostic';
 import { ServicesSection } from '@/modules/services';
 import { AppShell } from '@/modules/shell';
+import { Marquee } from '@/shared/ui';
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <DiagnosticSection />
       <ServicesSection />
       <MethodologySection />
+      <Marquee />
       <ContactSection />
     </AppShell>
   );
