@@ -11,7 +11,7 @@ export default function Home() {
     <AppShell>
       <AboutSection />
       <DiagnosticSection />
-      <ServicesSection />
+      {/* <ServicesSection /> */}
       <MethodologySection />
       <Marquee />
       <ContactSection />
