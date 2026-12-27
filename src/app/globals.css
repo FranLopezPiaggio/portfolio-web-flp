@@ -23,6 +23,11 @@
   --color-cta: var(--cta);
   --color-cta-hover: var(--cta-hover);
 
+  --color-branch-vender: var(--branch-vender);
+  --color-branch-ordenar: var(--branch-ordenar);
+  --color-branch-presencia: var(--branch-presencia);
+  --color-branch-alcance: var(--branch-alcance);
+
   --font-display: var(--font-display-loaded), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: var(--font-sans-loaded), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: var(--font-mono-loaded), ui-monospace, SFMono-Regular, monospace;
@@ -50,6 +55,13 @@
   --accent-ink: #060607;
   --cta: #2563EB;
   --cta-hover: #1D4ED8;
+
+  /* Branch accents (diagnostic wizard). Documented tokens, AA over canvas.
+     Usage discipline: ≤10% area — side stripe, selected chip, kicker, 8% wash. Never CTA borders. */
+  --branch-vender: #F59E0B;
+  --branch-ordenar: var(--accent);
+  --branch-presencia: #14B8A6;
+  --branch-alcance: #16A34A;
 }
 
 html {
@@ -105,5 +117,58 @@ h1, h2, h3, h4 {
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
     animation: none;
+  }
+}
+
+/* --- Cartelera: texturas y profundidad (solo CSS, sin sombras difusas) --- */
+
+/* Grano sutil: SVG feTurbulence como data-URI, ~4% de opacidad */
+.texture-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Dot-grid editorial (patrón de puntos, no gradiente decorativo) */
+.texture-dots {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Luz en el borde superior: hairline, no sombra */
+.poster-highlight {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Pila de papel: dos capas desplazadas detrás del poster */
+.poster-stack {
+  position: relative;
+  isolation: isolate;
+}
+
+.poster-stack::before,
+.poster-stack::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  border: 1px solid var(--rule);
+  background: var(--surface-2);
+  transform: translate3d(0, 4px, 0) scale(0.995);
+}
+
+.poster-stack::after {
+  transform: translate3d(0, 8px, 0) scale(0.99);
+  opacity: 0.55;
+}
+
+/* Tilt suave: solo dispositivos con puntero y sin reduced-motion */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .poster-tilt {
+    transform-style: preserve-3d;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .poster-tilt:hover {
+    transform: perspective(800px) rotateX(1.5deg) rotateY(-2.5deg) translateY(-2px);
   }
 }

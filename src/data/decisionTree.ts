@@ -2,6 +2,15 @@ import type { LocalizedText } from '@/shared/i18n';
 
 export type PainBranchId = 'vender' | 'ordenar' | 'presencia' | 'alcance' | 'custom';
 
+/** Branch accent tokens (globals.css). Consumed as var(); never raw hex in components. */
+export const BRANCH_TOKENS: Record<PainBranchId, string> = {
+  vender: 'var(--branch-vender)',
+  ordenar: 'var(--branch-ordenar)',
+  presencia: 'var(--branch-presencia)',
+  alcance: 'var(--branch-alcance)',
+  custom: 'var(--accent)',
+};
+
 export interface SubOption {
   id: string;
   label: LocalizedText;

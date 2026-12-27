@@ -54,6 +54,12 @@ Three committed faces: Plus Jakarta Sans (display), DM Sans (body), JetBrains Mo
 ## Layout
 
 - One 1200px container, 4-pt spacing, hairline rules (`--rule`) instead of floating shadows.
+
+## Depth & texture (cartelera)
+
+- 3D depth is CSS-only: stacked-paper layers (`.poster-stack`, two offset `--surface-2` sheets), soft tilt (`.poster-tilt`, ≤2.5° rotate, `@media (hover:hover)` + `prefers-reduced-motion: no-preference` only), and inset hairline highlight (`.poster-highlight`). No diffuse shadows, no WebGL.
+- Textures: grain via inline SVG `feTurbulence` (`.texture-grain`, ~4%) and a 1px dot grid (`.texture-dots`). Patterns, not decorative gradients.
+- Branch accents (`--branch-vender/ordenar/presencia/alcance`, consumed via `BRANCH_TOKENS` in `decisionTree.ts`): ≤10% area — 2px side stripe, selected chip, kicker text, and an 8% `color-mix` wash on the service poster. **Never** on CTA borders or backgrounds; CTAs stay `bg-cta`.
 - Home order: Hero (`#inicio`) · `#diagnostico` · `#sobre-mi` (final Spec 02 position; en tránsito desde TASK-004) · `#servicios` · `#metodologia` · `#contacto` · Footer.
 - Section heads stack vertically (headline above explainer); no split header with a small paragraph floating in the right column.
 - Diagnostic: Level 1 (4 pain branches + `custom`) → Level 2 (3 sub-options) → service copy, outcomes, filtered project plates and 3 contextual actions + `#muestra-ig`. `layoutId` indicators, `AnimatePresence mode="wait"`, GPU-only transforms.
