@@ -20,9 +20,10 @@ interface NavbarProps {
   activeSection?: SectionId;
   onNavigate: (sectionId: SectionId) => void;
   homeHref?: string;
+  showProgress?: boolean;
 }
 
-export function Navbar({ activeSection, onNavigate, homeHref = '' }: NavbarProps) {
+export function Navbar({ activeSection, onNavigate, homeHref = '', showProgress = true }: NavbarProps) {
   const { locale, setLocale, t } = useI18n();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -143,11 +144,13 @@ export function Navbar({ activeSection, onNavigate, homeHref = '' }: NavbarProps
         </div>
       </div>
 
-      <motion.div
-        aria-hidden="true"
-        style={{ scaleX }}
-        className="h-px origin-left bg-accent/70"
-      />
+      {showProgress && (
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX }}
+          className="h-px origin-left bg-accent/70"
+        />
+      )}
 
       <AnimatePresence>
         {mobileOpen && (

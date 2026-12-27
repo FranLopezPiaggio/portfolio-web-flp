@@ -10,8 +10,8 @@ const POSTER_SRC = '/images/dune-bw-bg-poster.webp';
 export function ParallaxVideoBackground() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const shouldReduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll();
-  const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
+  const { scrollY } = useScroll();
+  const y = useTransform(scrollY, [0, 4000], [-54, 54], { clamp: true });
   const autoplay = shouldReduceMotion === false;
 
   useEffect(() => {

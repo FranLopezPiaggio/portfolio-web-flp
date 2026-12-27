@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'motion/react';
-import { ArrowUpRight, MessageCircle, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, MessageCircle, X } from 'lucide-react';
 import type {
   FeaturedProject,
   ProjectScreenshot,
@@ -55,9 +55,9 @@ export function ProjectModal({ project, onClose, returnFocusTo }: ProjectModalPr
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        initial={{ opacity: 0, y: 16, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 12, scale: 0.98 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
         transition={{ duration: DUR.base, ease: EASE_OUT_EXPO }}
         className="relative flex h-[90svh] w-[95vw] flex-col overflow-y-auto rounded-xl border border-rule-strong bg-surface text-ink lg:h-[80vh] lg:w-[80vw] lg:max-w-6xl lg:flex-row lg:overflow-hidden"
       >
@@ -183,7 +183,7 @@ export function ProjectModal({ project, onClose, returnFocusTo }: ProjectModalPr
                   className="inline-flex min-h-[44px] items-center gap-1.5 border-b border-rule-strong text-sm font-medium text-ink-2 transition-colors hover:border-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                 >
                   Leer caso técnico
-                  <ArrowUpRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
               )}
             </div>

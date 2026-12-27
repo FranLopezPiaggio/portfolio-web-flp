@@ -16,7 +16,7 @@ export function SecondaryPageShell({ children }: { children: ReactNode }) {
   return (
     <div className="relative min-h-screen overflow-x-clip text-ink">
       <ParallaxVideoBackground />
-      <Navbar onNavigate={navigateToSection} homeHref="/" />
+      <Navbar onNavigate={navigateToSection} homeHref="/" showProgress={false} />
 
       <main className="relative z-10 pt-16">{children}</main>
 
