@@ -1,7 +1,8 @@
 'use client';
 
+import { useRef } from 'react';
 import Image from 'next/image';
-import { motion } from 'motion/react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { SPRING_SNAPPY } from '@/shared/motion/physics';
 import { useReducedMotion } from '@/shared/motion/useReducedMotion';
@@ -28,6 +29,12 @@ export function ProjectCard({
   onOpen,
 }: SharedProjectCardProps) {
   const prefersReducedMotion = useReducedMotion();
+  const mediaRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: mediaRef,
+    offset: ['start end', 'end start'],
+  });
+  const mediaY = useTransform(scrollYProgress, [0, 1], ['-5%', '5%']);
 
   return (
     <motion.article
@@ -43,7 +50,7 @@ export function ProjectCard({
           wide ? 'grid gap-6 p-5 md:grid-cols-2 md:items-center' : 'flex flex-col'
         }`}
       >
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-canvas">
+        <div ref={mediaRef} className="relative aspect-[16/10] w-full overflow-hidden bg-canvas">
           <motion.div layoutId={layoutId} transition={{ layout: SPRING_SNAPPY }} className="absolute inset-0">
             <motion.div
               variants={{ rest: { scale: 1 }, hover: { scale: 1.03 } }}
@@ -51,14 +58,19 @@ export function ProjectCard({
               className="absolute inset-0"
             >
               {image ? (
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  sizes={image.sizes}
-                  loading="lazy"
-                  className={`object-cover ${image.objectPosition === 'top' ? 'object-top' : 'object-center'}`}
-                />
+                <motion.div
+                  style={prefersReducedMotion ? undefined : { y: mediaY }}
+                  className="absolute inset-[-7%]"
+                >
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    sizes={image.sizes}
+                    loading="lazy"
+                    className={`object-cover ${image.objectPosition === 'top' ? 'object-top' : 'object-center'}`}
+                  />
+                </motion.div>
               ) : (
                 <div className="flex h-full items-center justify-center p-6">
                   <p className="font-display text-xl font-semibold tracking-tight text-ink-2 sm:text-2xl">
