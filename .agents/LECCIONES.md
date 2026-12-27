@@ -263,3 +263,13 @@
 - Copy i18n: si una pieza de copy no es `LocalizedText` (listas, arrays), va en un export propio junto al objeto `satisfies`, nunca dentro.
 - Depth CSS-only: `.poster-stack` siempre junto a `isolate`; el tilt va en `@media (hover:hover) and (prefers-reduced-motion: no-preference)`; profundidad sin sombras difusas = capas apiladas + inset hairline + texturas (grain feTurbulence, dot-grid).
 - Color de rama: solo vía `BRANCH_TOKENS` (var de tokens documentados en globals.css); franja 2px + chip + kicker + wash `color-mix` al 8%; nunca en bordes de CTA.
+
+## 2026-12-27 · Debugging canvas con refs cruzadas · lección
+
+**Qué pasó:** TASK-015 (GlyphField) parecía "no correr": el canvas quedaba en 300×150 y el rAF no dibujaba. Debugging con markers secuenciales en `window` reveló que el efecto corría pero abortaba en `!section`: el componente tenía su **propio** `useRef` para medir la sección del Hero, un ref que nunca se adjuntaba a nada. El ref del `<section>` de Hero era otro objeto.
+
+**Por qué:** los refs no se comparten entre componentes por cercanía en el árbol; cada `useRef` es un objeto propio. Un efecto que depende del nodo de un componente ajeno y no lo recibe por props queda silenciosamente nulo (el efecto "corre" y sale temprano).
+
+**Regla nueva:**
+- Para medir el contenedor donde se monta, usar el propio nodo (`canvas.parentElement`) o recibir la ref por props explícita; nunca declarar un ref local esperando que "conecte" con el markup del padre.
+- Método de debugging que funcionó: markers incrementales en `window` (effect counter + refs callback con secuencia attach/detach) y comparar contra el nodo vivo del DOM; en dev, desconfiar de StrictMode (remounts) y validar en build de producción.
