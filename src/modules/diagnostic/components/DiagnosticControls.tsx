@@ -31,10 +31,9 @@ export function DiagnosticControls({
               key={item.id}
               type="button"
               onClick={() => onSelectBranch(item.id)}
-              style={{ borderColor: item.accent }}
-              className="inline-flex min-h-[52px] items-baseline gap-2 rounded-xl border bg-transparent px-4 py-2 text-left transition-colors hover:bg-surface-chat cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-[52px] items-baseline gap-2 rounded-xl border border-rule hover:border-rule-strong bg-transparent px-4 py-2 text-left transition-colors hover:bg-surface-chat cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              <span className="text-xs text-ink-4">{t(item.shortTag)}</span>
+              <span className="text-xs text-ink-3">{t(item.shortTag)}</span>
               <motion.span
                 layoutId={`wizard-branch-${item.id}`}
                 transition={labelTransition}
@@ -68,8 +67,7 @@ export function DiagnosticControls({
             key={option.id}
             type="button"
             onClick={() => onSelectSubOption(option.id)}
-            style={{ borderColor: branch.accent }}
-            className="flex min-h-[56px] w-full items-center rounded-xl border bg-transparent px-4 py-3 text-left transition-colors hover:bg-surface-chat cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="flex min-h-[56px] w-full items-center rounded-xl border border-rule hover:border-rule-strong bg-transparent px-4 py-3 text-left transition-colors hover:bg-surface-chat cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <motion.span
               layoutId={`wizard-sub-${option.id}`}

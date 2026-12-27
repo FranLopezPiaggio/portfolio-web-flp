@@ -17,12 +17,11 @@ interface WizardChipsProps {
 interface ChipProps {
   layoutId: string;
   label: string;
-  accent: string;
   onClick: () => void;
   transition: Transition;
 }
 
-function Chip({ layoutId, label, accent, onClick, transition }: ChipProps) {
+function Chip({ layoutId, label, onClick, transition }: ChipProps) {
   const { t } = useI18n();
   const tooltip = t(DIAGNOSTIC_COPY.goBack);
 
@@ -33,9 +32,8 @@ function Chip({ layoutId, label, accent, onClick, transition }: ChipProps) {
       layoutId={layoutId}
       transition={transition}
       exit={{ opacity: 0 }}
-      style={{ borderColor: accent }}
       aria-label={`${label}. ${tooltip}`}
-      className="group relative inline-flex max-w-[420px] min-h-[44px] items-center rounded-xl border bg-surface-chat px-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      className="group relative inline-flex max-w-[420px] min-h-[44px] items-center rounded-xl border border-rule-strong bg-surface-chat px-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       <span className="truncate text-xs font-medium text-ink-2">{label}</span>
       <span
@@ -59,7 +57,6 @@ export function WizardChips({ branch, subOption, onUndoBranch, onUndoSubOption }
         key={`chip-branch-${branch.id}`}
         layoutId={`wizard-branch-${branch.id}`}
         label={t(branch.label)}
-        accent={branch.accent}
         onClick={onUndoBranch}
         transition={chipTransition}
       />
@@ -69,7 +66,6 @@ export function WizardChips({ branch, subOption, onUndoBranch, onUndoSubOption }
             key={`chip-sub-${subOption.id}`}
             layoutId={`wizard-sub-${subOption.id}`}
             label={t(subOption.label)}
-            accent={branch.accent}
             onClick={onUndoSubOption}
             transition={chipTransition}
           />

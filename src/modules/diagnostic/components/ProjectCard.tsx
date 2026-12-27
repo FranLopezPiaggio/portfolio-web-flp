@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import { motion } from 'motion/react';
-import type { CSSProperties } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { DIAGNOSTIC_COPY } from '@/data/i18n/diagnostic';
 import type { ProjectReference } from '@/data/decisionTree';
@@ -12,11 +11,10 @@ import { useReducedMotion } from '@/shared/motion/useReducedMotion';
 
 interface ProjectCardProps {
   project: ProjectReference;
-  accent?: string;
   onSelect: (project: ProjectReference) => void;
 }
 
-export function ProjectCard({ project, accent, onSelect }: ProjectCardProps) {
+export function ProjectCard({ project, onSelect }: ProjectCardProps) {
   const { t } = useI18n();
   const prefersReducedMotion = useReducedMotion();
 
@@ -24,8 +22,7 @@ export function ProjectCard({ project, accent, onSelect }: ProjectCardProps) {
     <button
       type="button"
       onClick={() => onSelect(project)}
-      style={accent ? ({ '--branch-accent': accent } as CSSProperties) : undefined}
-      className={`group flex flex-col text-left rounded-lg border border-rule bg-surface/70 overflow-hidden transition-colors hover:border-rule-strong active:scale-[0.99] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${accent ? 'hover:border-[var(--branch-accent)]' : ''}`}
+      className="group flex flex-col text-left rounded-lg border border-rule bg-surface/70 overflow-hidden transition-colors hover:border-rule-strong active:scale-[0.99] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-canvas">
         {project.image ? (
