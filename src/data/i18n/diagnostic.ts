@@ -202,3 +202,9 @@ export const DIAGNOSTIC_COPY = {
     pt: 'Preencha os campos obrigatórios para continuar.',
   },
 } satisfies Record<string, LocalizedText>;
+
+export const PROGRESS_STEPS: LocalizedText[] = [
+  { es: 'Necesidad', en: 'Need', pt: 'Necessidade' },
+  { es: 'Escenario', en: 'Scenario', pt: 'Cenário' },
+  { es: 'Contacto', en: 'Contact', pt: 'Contato' },
+];
