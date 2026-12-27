@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Plus } from 'lucide-react';
 import { useI18n } from '@/shared/i18n';
+import { DUR, EASE_OUT_EXPO } from '@/shared/motion/physics';
 import { useReducedMotion } from '@/shared/motion/useReducedMotion';
 import { METHODOLOGY_COPY } from '@/data/i18n/methodology';
 import { WORK_FORMATS } from '@/modules/methodology/data/workFormats';
@@ -60,7 +61,7 @@ export function WorkFormatFaq() {
                     initial={prefersReducedMotion ? false : { opacity: 0, y: -4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-                    transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
+                    transition={{ duration: prefersReducedMotion ? 0 : DUR.fast, ease: EASE_OUT_EXPO }}
                   >
                     <p className="max-w-2xl pr-8 pb-6 text-sm leading-relaxed text-ink-3">
                       {t(item.answer)}

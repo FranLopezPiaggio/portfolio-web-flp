@@ -8,18 +8,17 @@ import { ArrowUpRight, MessageCircle, X } from 'lucide-react';
 import { DIAGNOSTIC_COPY } from '@/data/i18n/diagnostic';
 import type { ProjectReference } from '@/data/decisionTree';
 import { useI18n } from '@/shared/i18n';
-import { EASE_OUT_EXPO } from '@/shared/motion/physics';
+import { DUR, EASE_OUT_EXPO, SPRING_SNAPPY } from '@/shared/motion/physics';
 import { useReducedMotion } from '@/shared/motion/useReducedMotion';
 import { buildCaseWhatsAppHref } from '@/modules/diagnostic/lib/whatsapp';
 import { useModalFocus } from '@/modules/diagnostic/lib/useModalFocus';
 
 interface CaseModalProps {
   project: ProjectReference;
-  accent?: string;
   onClose: () => void;
 }
 
-export function CaseModal({ project, accent, onClose }: CaseModalProps) {
+export function CaseModal({ project, onClose }: CaseModalProps) {
   const { locale, t } = useI18n();
   const prefersReducedMotion = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -39,7 +38,7 @@ export function CaseModal({ project, accent, onClose }: CaseModalProps) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
+      transition={{ duration: prefersReducedMotion ? 0 : DUR.fast }}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -53,7 +52,7 @@ export function CaseModal({ project, accent, onClose }: CaseModalProps) {
         initial={prefersReducedMotion ? false : { opacity: 0, y: 16, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
-        transition={{ duration: prefersReducedMotion ? 0 : 0.24, ease: EASE_OUT_EXPO }}
+        transition={{ duration: prefersReducedMotion ? 0 : DUR.base, ease: EASE_OUT_EXPO }}
         className="relative flex h-[90svh] w-[95vw] flex-col overflow-y-auto rounded-xl border border-rule-strong bg-surface-chat text-ink lg:h-[80vh] lg:w-[80vw] lg:max-w-6xl lg:flex-row lg:overflow-hidden"
       >
         <button
@@ -69,7 +68,7 @@ export function CaseModal({ project, accent, onClose }: CaseModalProps) {
         <div className="flex min-h-0 flex-col bg-canvas lg:h-full lg:w-[62%]">
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-canvas lg:aspect-auto lg:min-h-0 lg:flex-1">
             {project.image ? (
-              <motion.div layoutId={`case-image-${project.id}`} className="absolute inset-0">
+              <motion.div layoutId={`case-image-${project.id}`} transition={{ layout: SPRING_SNAPPY }} className="absolute inset-0">
                 <Image
                   src={project.image}
                   alt={project.title}
@@ -114,8 +113,7 @@ export function CaseModal({ project, accent, onClose }: CaseModalProps) {
               href={buildCaseWhatsAppHref(locale, project.title)}
               target="_blank"
               rel="noopener noreferrer"
-              style={accent ? { borderColor: accent } : undefined}
-              className={`inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-cta px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cta-hover active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${accent ? 'border' : ''}`}
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-cta px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cta-hover active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <MessageCircle className="h-4 w-4" />
               {t(DIAGNOSTIC_COPY.whatsappCta)}

@@ -6,14 +6,13 @@ import { motion } from 'motion/react';
 import { X } from 'lucide-react';
 import { DIAGNOSTIC_COPY } from '@/data/i18n/diagnostic';
 import { useI18n } from '@/shared/i18n';
-import { EASE_OUT_EXPO } from '@/shared/motion/physics';
+import { DUR, EASE_OUT_EXPO } from '@/shared/motion/physics';
 import { useReducedMotion } from '@/shared/motion/useReducedMotion';
 import { submitInquiry } from '@/modules/diagnostic/lib/submitInquiry';
 import { useModalFocus } from '@/modules/diagnostic/lib/useModalFocus';
 
 interface InquiryModalProps {
   context: string;
-  accent?: string;
   onClose: () => void;
 }
 
@@ -21,7 +20,7 @@ const inputClass =
   'mt-2 min-h-[46px] w-full rounded-md border border-rule-strong bg-surface-input px-3 py-2.5 text-sm text-ink placeholder:text-ink-4 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent disabled:opacity-55 disabled:cursor-not-allowed';
 const labelClass = 'block font-mono text-[11px] tracking-[0.1em] text-ink-3 uppercase';
 
-export function InquiryModal({ context, accent, onClose }: InquiryModalProps) {
+export function InquiryModal({ context, onClose }: InquiryModalProps) {
   const { locale, t } = useI18n();
   const prefersReducedMotion = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -71,7 +70,7 @@ export function InquiryModal({ context, accent, onClose }: InquiryModalProps) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
+      transition={{ duration: prefersReducedMotion ? 0 : DUR.fast }}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -85,7 +84,7 @@ export function InquiryModal({ context, accent, onClose }: InquiryModalProps) {
         initial={prefersReducedMotion ? false : { opacity: 0, y: 16, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
-        transition={{ duration: prefersReducedMotion ? 0 : 0.24, ease: EASE_OUT_EXPO }}
+        transition={{ duration: prefersReducedMotion ? 0 : DUR.base, ease: EASE_OUT_EXPO }}
         className="relative max-h-[90svh] w-[95vw] max-w-xl overflow-y-auto rounded-xl border border-rule-strong bg-surface-chat p-6 text-ink sm:p-8"
       >
         <button
@@ -188,8 +187,7 @@ export function InquiryModal({ context, accent, onClose }: InquiryModalProps) {
 
             <button
               type="submit"
-              style={accent ? { borderColor: accent } : undefined}
-              className={`inline-flex min-h-[46px] w-full items-center justify-center rounded-md bg-cta px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cta-hover active:scale-[0.99] disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer ${accent ? 'border' : ''}`}
+              className="inline-flex min-h-[46px] w-full items-center justify-center rounded-md bg-cta px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cta-hover active:scale-[0.99] disabled:opacity-55 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
               disabled={submitting}
               aria-busy={submitting}
             >

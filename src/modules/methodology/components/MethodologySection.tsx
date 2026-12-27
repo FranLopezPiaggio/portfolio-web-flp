@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useI18n } from '@/shared/i18n';
+import { DUR, EASE_OUT_EXPO } from '@/shared/motion/physics';
 import { useReducedMotion } from '@/shared/motion/useReducedMotion';
 import { METHODOLOGY_COPY } from '@/data/i18n/methodology';
 import { METHODOLOGY_STEPS } from '@/modules/methodology/data/steps';
@@ -14,7 +15,7 @@ export function MethodologySection() {
   const [selectedStep, setSelectedStep] = useState(0);
   const prefersReducedMotion = useReducedMotion();
   const activeStepData = METHODOLOGY_STEPS[selectedStep];
-  const fadeDuration = prefersReducedMotion ? 0 : 0.18;
+  const fadeDuration = prefersReducedMotion ? 0 : DUR.fast;
 
   return (
     <ScrollSection id="metodologia">
@@ -87,7 +88,7 @@ export function MethodologySection() {
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
-                transition={{ duration: fadeDuration }}
+                transition={{ duration: fadeDuration, ease: EASE_OUT_EXPO }}
               >
                 <div className="flex items-center justify-between gap-4 text-xs text-ink-4">
                   <span className="font-mono tabular-nums">{t(METHODOLOGY_COPY.stepLabel)} {activeStepData.number}</span>

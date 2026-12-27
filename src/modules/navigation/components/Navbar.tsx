@@ -12,7 +12,7 @@ import { Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "@/modules/navigation/data/navItems";
 import { NAV_COPY } from "@/data/i18n/nav";
 import { LOCALES, useI18n } from "@/shared/i18n";
-import { SPRING_SNAPPY } from "@/shared/motion/physics";
+import { SPRING_SNAPPY, EASE_OUT_EXPO, DUR } from "@/shared/motion/physics";
 import { BrandLogo } from "@/shared/ui";
 import type { SectionId } from "@/shared/types/section";
 
@@ -28,8 +28,7 @@ export function Navbar({ activeSection, onNavigate, homeHref = '' }: NavbarProps
   const [scrolled, setScrolled] = useState(false);
   const { scrollY, scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 240,
-    damping: 32,
+    ...SPRING_SNAPPY,
     restDelta: 0.001,
   });
 
@@ -157,7 +156,7 @@ export function Navbar({ activeSection, onNavigate, homeHref = '' }: NavbarProps
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: DUR.fast, ease: EASE_OUT_EXPO }}
             className="border-b border-white/[0.09] bg-canvas/95 px-6 py-5 backdrop-blur-xl md:hidden"
           >
             <div className="flex flex-col gap-1">

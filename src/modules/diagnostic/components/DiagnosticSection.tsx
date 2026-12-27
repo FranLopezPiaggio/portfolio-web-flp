@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, MessageCircle } from 'lucide-react
 import { DIAGNOSTIC_COPY } from '@/data/i18n/diagnostic';
 import { PAIN_BRANCHES, type PainBranchId, type ProjectReference } from '@/data/decisionTree';
 import { useI18n } from '@/shared/i18n';
-import { EASE_OUT_EXPO } from '@/shared/motion/physics';
+import { DUR, EASE_OUT_EXPO } from '@/shared/motion/physics';
 import { useReducedMotion } from '@/shared/motion/useReducedMotion';
 import { ScrollSection } from '@/shared/ui';
 import { DiagnosticControls } from '@/modules/diagnostic/components/DiagnosticControls';
@@ -57,7 +57,7 @@ export function DiagnosticSection() {
     initial: prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 },
     animate: { opacity: 1, y: 0 },
     exit: prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 },
-    transition: { duration: prefersReducedMotion ? 0 : 0.3, ease: EASE_OUT_EXPO },
+    transition: { duration: prefersReducedMotion ? 0 : DUR.base, ease: EASE_OUT_EXPO },
   };
 
   return (
@@ -154,8 +154,7 @@ export function DiagnosticSection() {
                     href={buildDiagnosticWhatsAppHref(locale, branch, subOption)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ borderColor: branch.accent }}
-                    className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-md border bg-cta px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cta-hover active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-md border border-rule-strong bg-cta px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cta-hover active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     <MessageCircle className="h-4 w-4" />
                     {t(DIAGNOSTIC_COPY.whatsappCta)}
@@ -174,7 +173,7 @@ export function DiagnosticSection() {
               <div className="mt-10">
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                   {branch.projects.map((project) => (
-                    <ProjectCard key={project.id} project={project} accent={branch.accent} onSelect={setSelectedCase} />
+                    <ProjectCard key={project.id} project={project} onSelect={setSelectedCase} />
                   ))}
                 </div>
               </div>
@@ -186,10 +185,10 @@ export function DiagnosticSection() {
       <SampleBand />
 
       <AnimatePresence>
-        {selectedCase && <CaseModal project={selectedCase} accent={branch?.accent} onClose={closeCase} />}
+        {selectedCase && <CaseModal project={selectedCase} onClose={closeCase} />}
       </AnimatePresence>
       <AnimatePresence>
-        {inquiryOpen && <InquiryModal context={contextText} accent={branch?.accent} onClose={closeInquiry} />}
+        {inquiryOpen && <InquiryModal context={contextText} onClose={closeInquiry} />}
       </AnimatePresence>
     </ScrollSection>
   );

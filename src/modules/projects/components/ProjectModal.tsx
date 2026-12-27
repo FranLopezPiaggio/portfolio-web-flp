@@ -12,7 +12,7 @@ import type {
 } from '@/modules/projects/data/featuredProjects';
 import { WHATSAPP_HREF } from '@/modules/contact/data/channels';
 import { useModalFocus } from '@/modules/diagnostic/lib/useModalFocus';
-import { EASE_OUT_EXPO } from '@/shared/motion/physics';
+import { DUR, EASE_OUT_EXPO, SPRING_SNAPPY } from '@/shared/motion/physics';
 
 interface ProjectModalProps {
   project: FeaturedProject;
@@ -44,7 +44,7 @@ export function ProjectModal({ project, onClose, returnFocusTo }: ProjectModalPr
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.18 }}
+      transition={{ duration: DUR.fast }}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -58,7 +58,7 @@ export function ProjectModal({ project, onClose, returnFocusTo }: ProjectModalPr
         initial={{ opacity: 0, y: 16, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 12, scale: 0.98 }}
-        transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
+        transition={{ duration: DUR.base, ease: EASE_OUT_EXPO }}
         className="relative flex h-[90svh] w-[95vw] flex-col overflow-y-auto rounded-xl border border-rule-strong bg-surface text-ink lg:h-[80vh] lg:w-[80vw] lg:max-w-6xl lg:flex-row lg:overflow-hidden"
       >
         <button
@@ -75,6 +75,7 @@ export function ProjectModal({ project, onClose, returnFocusTo }: ProjectModalPr
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-canvas lg:aspect-auto lg:min-h-0 lg:flex-1">
             <motion.div
               layoutId={`project-card-${project.id}`}
+              transition={{ layout: SPRING_SNAPPY }}
               className="absolute inset-0"
             >
               <Image

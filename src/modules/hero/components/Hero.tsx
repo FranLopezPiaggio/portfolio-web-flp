@@ -5,7 +5,7 @@ import { ArrowRight, ArrowDown } from 'lucide-react';
 import { HERO_COPY } from '@/data/i18n/hero';
 import { useI18n } from '@/shared/i18n';
 import { useReducedMotion } from '@/shared/motion/useReducedMotion';
-import { EASE_OUT_EXPO } from '@/shared/motion/physics';
+import { DUR, EASE_OUT_EXPO } from '@/shared/motion/physics';
 import type { SectionId } from '@/shared/types/section';
 
 interface HeroProps {
@@ -21,7 +21,7 @@ export function Hero({ onNavigate }: HeroProps) {
       : {
           initial: { y: 10 },
           animate: { y: 0 },
-          transition: { duration: 0.45, ease: EASE_OUT_EXPO, delay },
+          transition: { duration: DUR.slow, ease: EASE_OUT_EXPO, delay },
         };
 
   return (
@@ -46,7 +46,7 @@ export function Hero({ onNavigate }: HeroProps) {
               : {
                   initial: { y: 10 },
                   animate: { y: 0 },
-                  transition: { duration: 0.45, ease: EASE_OUT_EXPO, delay: 0.06 },
+                  transition: { duration: DUR.slow, ease: EASE_OUT_EXPO, delay: 0.06 },
                 })}
             className="mt-7 text-[clamp(2.1rem,3.4vw,2.75rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-ink"
           >

@@ -29,6 +29,7 @@ export function ProjectCard({ project, wide, onOpen }: ProjectCardProps) {
       >
         <motion.div
           layoutId={`project-card-${project.id}`}
+          transition={{ layout: SPRING_SNAPPY }}
           className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-rule bg-surface"
         >
           <motion.div
